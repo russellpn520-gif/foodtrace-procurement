@@ -53,6 +53,11 @@ def route(request_route):
             config = {**response.json, "mode": "sepolia", "chainId": PRESENTED_ID,
                       "accounts": {}, "deployments": {}}
             request_route.fulfill(status=200, json=config)
+        elif url.path == "/api/finance" and response.status_code == 200:
+            # Keep the test double's advertised chain consistent on both reads.
+            snapshot = {**response.json, "mode": "sepolia", "chainId": PRESENTED_ID}
+            snapshot["asOf"] = str(PRESENTED_ID) + ":" + snapshot["asOf"].split(":", 1)[1]
+            request_route.fulfill(status=200, json=snapshot)
         else:
             request_route.fulfill(status=response.status_code, body=response.data,
                                   content_type=response.content_type)
@@ -190,6 +195,8 @@ def exercise(page):
     def submit(method, expected_count):
         previous = sent[-1] if sent else None
         page.locator(f'#tx[data-method="{method}"] button').click()
+        if method in ("confirmReceipt", "approvePayable"):
+            page.locator("#confirm-action").click()
         if previous:
             expect(page.locator("#main .note.good a.hash")).not_to_contain_text(previous)
         expect(page.locator("#main .note.good a.hash")).to_be_visible()

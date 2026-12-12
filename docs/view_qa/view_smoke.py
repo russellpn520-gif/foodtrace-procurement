@@ -71,6 +71,8 @@ def run_viewport(browser, service, width, height):
 
     def switch_views(number):
         for view in "cba":
+            if loc("#choose-view").is_visible():
+                press("#choose-view")
             press(f'.switcher a[href*="view={view}"]')
             loc("#pick").wait_for()
             check(f"Retain batch {number} in {view}",
@@ -93,7 +95,10 @@ def run_viewport(browser, service, width, height):
                   loc("body").get_attribute("data-view") == view
                   and "Shared demo" in loc(".samples").inner_text()
                   and loc(".samples a").count() == 2)
-            loc("#filter").select_option("Blocked")
+            if loc("#filter").is_visible():
+                loc("#filter").select_option("Blocked")
+            else:
+                press('[data-show="Blocked"]')
             check("Blocked filter and global total",
                   loc("#match-count").inner_text() == "Showing 1 of 4 batches"
                   and "all batches" in loc(".kicker").inner_text().lower()
@@ -140,11 +145,12 @@ def run_viewport(browser, service, width, height):
 
         note.fill("Synthetic evidence")
         press("#tx button")
+        press(".negative-tests summary")
         loc("#tx button.danger").first.wait_for()
         check("Failed inspection", batch(4)["status"] == "Failed"
               and loc("#tx button.danger").count() == 2)
         press("#tx button:last-child")
-        loc("#tx + .note.bad").wait_for()
+        loc(".work > .result-note.bad").wait_for()
         tomato = batch(4)
         check("Blocked approval", len(tomato["history"]) == 3 and not tomato["approved"])
 
@@ -162,9 +168,12 @@ def run_viewport(browser, service, width, height):
         kiwi = batch(5)
         check("Receipt still required", kiwi["status"] == "Passed" and not kiwi["approved"])
         press("#tx button")
+        press("#confirm-action")
         loc("[data-method=approvePayable]").wait_for()
         press("#tx button")
-        loc(".details .note.good").first.wait_for()
+        press("#confirm-action")
+        loc(".negative-tests summary").wait_for()
+        loc(".result-note.good").get_by_text("Payable approved", exact=True).wait_for()
         go("/", ".amt")
         check("Total after approval", loc(".amt").inner_text() == "S$682.50"
               and "Shared demo" in loc(".samples").inner_text())

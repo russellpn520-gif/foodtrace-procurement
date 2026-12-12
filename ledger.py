@@ -109,9 +109,9 @@ class Ledger:
         # Synthetic produce, fictional commercial terms. Use the current chain's clock.
         now = self.w3.eth.get_block("latest").timestamp
         samples = (
-            ("Strawberry", "Shandong, China", 50000, True, "Sample passed. Seal intact."),
-            ("Lettuce", "Lim Chu Kang, Singapore", 32000, False, "Sample failed the quality check."),
-            ("Blueberry", "Victoria, Australia", 76500, True, "Sample passed. Ready for receipt."),
+            ("Strawberry", "Shandong, China", 50000, True, "Seal intact. No soft spots."),
+            ("Lettuce", "Lim Chu Kang, Singapore", 32000, False, "Outer leaves wilted and bruised."),
+            ("Blueberry", "Victoria, Australia", 76500, True, "Firm berries. No crushed cartons."),
             ("Tomato", "Cameron Highlands, Malaysia", 0, None, ""),
         )
         for i, (name, origin, amount, passed, note) in enumerate(samples, 1):

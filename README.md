@@ -20,11 +20,17 @@ python -m venv .venv
 
 Open http://127.0.0.1:5000. If Python is installed as python3 on your system use that name to create the environment. Use one server process. A restart creates a fresh PyEVM chain and restores four synthetic batches.
 
-## Try the two decisions
+## Try the buyer’s workflow
+
+- [Receiving](https://foodtrace-sc6106.onrender.com/?view=a) shows the next step for each batch. Select **Check delivery** on FT-003. The blueberries passed inspection. Only confirm receipt after checking the label.
+- In [Accounts](https://foodtrace-sc6106.onrender.com/review), S$765 moves from Waiting to Ready to approve. Approval needs a separate decision. It records an obligation and moves no money.
+- In the [saved posting exercise](https://foodtrace-sc6106.onrender.com/example), compare two lists for S$1,182.50. Can you spot the unreceived peaches? This exercise uses its own seven-batch snapshot and cannot change the live site.
+
+## Reproduce the contract decisions
 
 1. Trace FT-001 and expand its approved event to inspect the transaction. Its S$500 order has five confirmed events.
-2. Open FT-002 in Operations. Select Buyer and test blocked approval. The EVM reverts. There is no new approval event.
-3. Register a new batch under Producer with a unique reference. Use fictional data. As Buyer, record an amount. Switch to Inspector, choose Pass, enter a note such as “Sample passed” and submit the inspection. Confirm receipt and approve as Buyer. Demo mode suggests the next role. Check the increased total and try a second approval.
+2. Open FT-002 in Operations. Select Buyer, expand **Test blocked actions** and choose **Test blocked approval**. The EVM reverts. There is no new approval event.
+3. Register a new batch under Producer with a unique reference. Use fictional data. As Buyer, record an amount. Switch to Inspector, choose Pass, enter a note such as “Sample passed” and submit the inspection. As Buyer, check delivery and confirm receipt. Select **Review approval**, verify the amount and approve. Demo mode suggests the next role. Check the increased total and try a second approval.
 4. A pass alone leaves the order open. A failed inspection is terminal. The approved total represents recorded obligations only. It is neither a bank balance nor proof of payment.
 
 ## Architecture and boundaries
@@ -43,11 +49,15 @@ Run `python -m pytest -q` with the virtual environment active. The tests exercis
 
 Deploy the repository root as a Python web service. Use Python 3.12, `python -m pip install -r requirements.txt` and `gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app`. Set CHAIN_MODE=demo, leave connection secrets unset, and probe /health for liveness. Check /ready to verify EVM and SQL access before a demonstration. See render.yaml. Cold starts may take time. Keep a local copy for class. This configuration is not appropriate for live purchase orders.
 
-Built with AI assistance for implementation, debugging, research and documentation. The repository uses no real invoices or identifiable procurement data.
-
 ## Three views, one ledger
 
-Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.com/?view=a), **B** for a searchable [event console](https://foodtrace-sc6106.onrender.com/?view=b), or **C** for illustrated [batch passports](https://foodtrace-sc6106.onrender.com/?view=c). All support the same read and write workflows. The choice is per browser tab. When a demo service wakes from idle, allow a minute for startup. Other visitors can change these sample records.
+Choose [Receiving](https://foodtrace-sc6106.onrender.com/?view=a) to check a delivery, [Activity](https://foodtrace-sc6106.onrender.com/?view=b) to follow events, or [Passports](https://foodtrace-sc6106.onrender.com/?view=c) to look up the origin, inspection and receipt. All support the same read and write workflows. The choice is per browser tab. When a demo service wakes from idle, allow a minute for startup. Other visitors can change these sample records.
+
+## Checking individual entries
+
+In **Accounts**, select **Check a list** and download the approved entries for one block. Compare a JSON file in this format in the same tab. Processing takes place in the browser. Missing, repeated or altered entries are flagged. A different chain, contract pair or block requires a new list. The limit is 1,000 batches and 1 MiB per input file. This is a reconciliation exercise. It does not connect to an accounting system.
+
+[Statement checks](docs/finance_qa/README.md) compare the indexed records with contract logs. [Browser checks](docs/finance_qa/review_smoke.md) test receipt, approval, stale balances, export and the printed evidence. [Ten proposed lists](docs/posting_cases/README.md) test how a wrong batch can leave the overall amount unchanged. The [multi-party replay](docs/accounting_model/README.md) processes 12 purchases in two different orders.
 
 ## Additional evidence
 
@@ -65,3 +75,7 @@ Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.
 ## Browser signing on a local network
 
 The [Anvil guide](docs/local_wallet.md) uses development chain 31337 and a dedicated test profile. Anvil and Sepolia modes both disable the demo signing endpoint. For the local mode, start a loopback node and use `python tools/setup_anvil.py --port 8545` with the public addresses of the three development accounts as described in the guide. Use `/deploy` only for Sepolia. The hosted classroom instance stays in demo mode.
+
+## Design credits
+
+The produce drawings come from the [USDA, Millot and other historical collections](static/botany/CREDITS.md). Interface type uses [Public Sans](static/type/publicsans-OFL.txt) and [Newsreader](static/type/newsreader-OFL.txt), both served locally.

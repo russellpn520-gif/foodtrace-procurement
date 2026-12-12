@@ -1,0 +1,717 @@
+{
+  "scope": {
+    "chainId": 131277322940537,
+    "foodAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+    "settlementAddress": "0x2946259E0334f33A064106302415aD3391BeD384",
+    "head": 31,
+    "blockHash": "0xbfd75080269f9f65fec2c9d62322c2de661dc3ba44b5539c3293e1fbb130ca70"
+  },
+  "items": [
+    {
+      "amountCents": 50000,
+      "approved": false,
+      "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+      "history": [
+        {
+          "actor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "blockNumber": 29,
+          "event": "FoodRegistered",
+          "gasUsed": 239482,
+          "timestamp": 1797097088,
+          "txHash": "0x28ab56c51c49c9ad1154b5800df07fa06b8a9f57464885767d79d768e4e253d7"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 30,
+          "event": "OrderCreated",
+          "gasUsed": 84292,
+          "timestamp": 1797097089,
+          "txHash": "0x0901bdd47dfc80feacede6be905e2a9484d8d580395df6a586df809ffb0fd2df"
+        },
+        {
+          "actor": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "blockNumber": 31,
+          "event": "FoodInspected",
+          "gasUsed": 84414,
+          "timestamp": 1797097090,
+          "txHash": "0xa5edeba3d59745176dcbeace01b43422a9007ec1e24cd57aacb182ad1ccb6440"
+        }
+      ],
+      "id": 7,
+      "inspector": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+      "name": "Peach",
+      "note": "Sample passed",
+      "orderHash": "0x341211a5f753e87fbb4c794be810874f33c1f10d56e78b7e8d7ca53a647b0740",
+      "origin": "Sample orchard",
+      "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+      "productionDate": 1704067200,
+      "status": "Passed"
+    },
+    {
+      "amountCents": 18250,
+      "approved": true,
+      "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+      "history": [
+        {
+          "actor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "blockNumber": 24,
+          "event": "FoodRegistered",
+          "gasUsed": 239482,
+          "timestamp": 1797097083,
+          "txHash": "0xa28e97bb0802867f09f913ae280242a2e0e579f0d27212a35550b4f6a73fc8d1"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 25,
+          "event": "OrderCreated",
+          "gasUsed": 84292,
+          "timestamp": 1797097084,
+          "txHash": "0xbd49184584601d5ba6259e50a6b67b09af850f307a2da0020d60e5f0659b1728"
+        },
+        {
+          "actor": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "blockNumber": 26,
+          "event": "FoodInspected",
+          "gasUsed": 84414,
+          "timestamp": 1797097085,
+          "txHash": "0xb695a06295972f7fe52f14b452ea16489ee5085cce682a8ef22f2714bed59b43"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 27,
+          "event": "ReceiptConfirmed",
+          "gasUsed": 34798,
+          "timestamp": 1797097086,
+          "txHash": "0x5e33d27d209e58a8ae05924e5623d5fca6d4c7b155500ae95b3d1d1c5503f4fd"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 28,
+          "event": "PayableApproved",
+          "gasUsed": 87141,
+          "timestamp": 1797097087,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        }
+      ],
+      "id": 6,
+      "inspector": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+      "name": "Mango",
+      "note": "Sample passed",
+      "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+      "origin": "Sample orchard",
+      "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+      "productionDate": 1704067200,
+      "status": "Received"
+    },
+    {
+      "amountCents": 50000,
+      "approved": true,
+      "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+      "history": [
+        {
+          "actor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "blockNumber": 19,
+          "event": "FoodRegistered",
+          "gasUsed": 239470,
+          "timestamp": 1797097078,
+          "txHash": "0xf512d569cc6c7ee4c269cd695f4ac9fc1a2febf2364ce93e0d4f92332ebb9cf4"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 20,
+          "event": "OrderCreated",
+          "gasUsed": 84292,
+          "timestamp": 1797097079,
+          "txHash": "0x8d7f7c70fd8a0662736af85882eb484c65c25e0b15c4f4bfb9575c7401f00b4b"
+        },
+        {
+          "actor": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "blockNumber": 21,
+          "event": "FoodInspected",
+          "gasUsed": 84414,
+          "timestamp": 1797097080,
+          "txHash": "0xe4f05ac762fcf024b705ab30a54e6c5ae737c517513bbb49feba9a21554314b1"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 22,
+          "event": "ReceiptConfirmed",
+          "gasUsed": 34798,
+          "timestamp": 1797097081,
+          "txHash": "0x6902272be23baba1a932b43a1b505c9e4bba34b95ce9b60144f0b8e21213db92"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 23,
+          "event": "PayableApproved",
+          "gasUsed": 87141,
+          "timestamp": 1797097082,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        }
+      ],
+      "id": 5,
+      "inspector": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+      "name": "Pear",
+      "note": "Sample passed",
+      "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+      "origin": "Sample orchard",
+      "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+      "productionDate": 1704067200,
+      "status": "Received"
+    },
+    {
+      "amountCents": 0,
+      "approved": false,
+      "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+      "history": [
+        {
+          "actor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "blockNumber": 18,
+          "event": "FoodRegistered",
+          "gasUsed": 239662,
+          "timestamp": 1797097077,
+          "txHash": "0x5bc87f70db07805d2e7470ecec78c2c9856e085679d3e6fec13ad6b6c7e97d10"
+        }
+      ],
+      "id": 4,
+      "inspector": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+      "name": "Tomato",
+      "note": "",
+      "orderHash": "0xace7e6a8237fdb5004e45691aa19fb9b6caa0acb0a11130901be221f65cc8f3b",
+      "origin": "Cameron Highlands, Malaysia",
+      "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+      "productionDate": 1797010665,
+      "status": "Pending"
+    },
+    {
+      "amountCents": 76500,
+      "approved": false,
+      "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+      "history": [
+        {
+          "actor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "blockNumber": 15,
+          "event": "FoodRegistered",
+          "gasUsed": 239590,
+          "timestamp": 1797097074,
+          "txHash": "0x1fe774c497db84e2fefc1b9370bd8d6894056d5202bde5bf20a5209448b5a2fa"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 16,
+          "event": "OrderCreated",
+          "gasUsed": 84304,
+          "timestamp": 1797097075,
+          "txHash": "0x059aa9054a28230d5b5df8efc40138ffd1f826bad86c9fa6aa187b1ed6f62ce4"
+        },
+        {
+          "actor": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "blockNumber": 17,
+          "event": "FoodInspected",
+          "gasUsed": 129429,
+          "timestamp": 1797097076,
+          "txHash": "0x4aa109e35c718b744734216e25f31a2f8538bd2a63051b737e1c6216a5292080"
+        }
+      ],
+      "id": 3,
+      "inspector": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+      "name": "Blueberry",
+      "note": "Sample passed. Ready for receipt.",
+      "orderHash": "0x3649b37e1603fae25949a9783235041d394ea9d800e0efe7a542b82107a3882e",
+      "origin": "Victoria, Australia",
+      "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+      "productionDate": 1796924265,
+      "status": "Passed"
+    },
+    {
+      "amountCents": 32000,
+      "approved": false,
+      "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+      "history": [
+        {
+          "actor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "blockNumber": 12,
+          "event": "FoodRegistered",
+          "gasUsed": 239626,
+          "timestamp": 1797097071,
+          "txHash": "0xc24a988c3917cef2bdbca4d3b35d7c2d2450d3287313c22b1585da715ee276d2"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 13,
+          "event": "OrderCreated",
+          "gasUsed": 84280,
+          "timestamp": 1797097072,
+          "txHash": "0x3677d1cef148435c40b8cd13f57f7187b96d9e5860de928cc8b1c19c7ac69dba"
+        },
+        {
+          "actor": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "blockNumber": 14,
+          "event": "FoodInspected",
+          "gasUsed": 106880,
+          "timestamp": 1797097073,
+          "txHash": "0x2203f9c244264a0636c7d9e55de866f377350dabdcac89e8ffdfd73ea91d1e3d"
+        }
+      ],
+      "id": 2,
+      "inspector": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+      "name": "Lettuce",
+      "note": "Sample failed the quality check.",
+      "orderHash": "0xf04c6519c25401136ba1d211eb60d9d54deaa8eb77fab0b6dedaf65027664a49",
+      "origin": "Lim Chu Kang, Singapore",
+      "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+      "productionDate": 1796837865,
+      "status": "Failed"
+    },
+    {
+      "amountCents": 50000,
+      "approved": true,
+      "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+      "history": [
+        {
+          "actor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "blockNumber": 7,
+          "event": "FoodRegistered",
+          "gasUsed": 256666,
+          "timestamp": 1797097066,
+          "txHash": "0x2fa443f9880f1f30280ebc751acdb042530b181088423830ac737844cccf0759"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 8,
+          "event": "OrderCreated",
+          "gasUsed": 84292,
+          "timestamp": 1797097067,
+          "txHash": "0x3eb6aff04099fc37c1c5bf5431d31e4feb7670a9ecb017e13bba41165ce9e0c5"
+        },
+        {
+          "actor": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "blockNumber": 9,
+          "event": "FoodInspected",
+          "gasUsed": 84582,
+          "timestamp": 1797097068,
+          "txHash": "0xc848c9ca05ba4c9db49dd3f047f2fab3d1f23b83f5ecab6533bc6fa3b1b93b51"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 10,
+          "event": "ReceiptConfirmed",
+          "gasUsed": 34798,
+          "timestamp": 1797097069,
+          "txHash": "0x015d8336e56de92c7376cfc3a4d01b91c05fa8aa4cd2258146c84dd5b95a48ea"
+        },
+        {
+          "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "blockNumber": 11,
+          "event": "PayableApproved",
+          "gasUsed": 87141,
+          "timestamp": 1797097070,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        }
+      ],
+      "id": 1,
+      "inspector": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+      "name": "Strawberry",
+      "note": "Sample passed. Seal intact.",
+      "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+      "origin": "Shandong, China",
+      "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+      "productionDate": 1796751465,
+      "status": "Received"
+    }
+  ],
+  "cases": [
+    {
+      "id": "complete",
+      "title": "All approved rows",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 18250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        }
+      ],
+      "expectedMatch": true,
+      "totalMatch": true,
+      "lineMatch": true,
+      "deltaCents": 0,
+      "issues": []
+    },
+    {
+      "id": "reordered",
+      "title": "Same rows in another order",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 18250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        }
+      ],
+      "expectedMatch": true,
+      "totalMatch": true,
+      "lineMatch": true,
+      "deltaCents": 0,
+      "issues": []
+    },
+    {
+      "id": "substitution",
+      "title": "Replace FT-001 with equally priced FT-007",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x341211a5f753e87fbb4c794be810874f33c1f10d56e78b7e8d7ca53a647b0740",
+          "batch_id": 7,
+          "amountCents": 50000,
+          "txHash": null
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 18250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        }
+      ],
+      "expectedMatch": false,
+      "totalMatch": true,
+      "lineMatch": false,
+      "deltaCents": 0,
+      "issues": [
+        "FT-007 awaits receipt and has no approval.",
+        "FT-001 is missing."
+      ]
+    },
+    {
+      "id": "duplicate",
+      "title": "Repeat FT-001 in place of FT-005",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 18250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        }
+      ],
+      "expectedMatch": false,
+      "totalMatch": true,
+      "lineMatch": false,
+      "deltaCents": 0,
+      "issues": [
+        "FT-001 appears more than once.",
+        "FT-005 is missing."
+      ]
+    },
+    {
+      "id": "unreceived",
+      "title": "Add FT-003 before receipt",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 18250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x3649b37e1603fae25949a9783235041d394ea9d800e0efe7a542b82107a3882e",
+          "batch_id": 3,
+          "amountCents": 76500,
+          "txHash": null
+        }
+      ],
+      "expectedMatch": false,
+      "totalMatch": false,
+      "lineMatch": false,
+      "deltaCents": 76500,
+      "issues": [
+        "FT-003 awaits receipt and has no approval."
+      ]
+    },
+    {
+      "id": "failed",
+      "title": "Add FT-002 after a failed inspection",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 18250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xf04c6519c25401136ba1d211eb60d9d54deaa8eb77fab0b6dedaf65027664a49",
+          "batch_id": 2,
+          "amountCents": 32000,
+          "txHash": null
+        }
+      ],
+      "expectedMatch": false,
+      "totalMatch": false,
+      "lineMatch": false,
+      "deltaCents": 32000,
+      "issues": [
+        "FT-002 failed inspection and has no approval."
+      ]
+    },
+    {
+      "id": "offset",
+      "title": "Add S$50 to FT-001 and deduct S$50 from FT-006",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 55000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 13250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        }
+      ],
+      "expectedMatch": false,
+      "totalMatch": true,
+      "lineMatch": false,
+      "deltaCents": 0,
+      "issues": [
+        "FT-001 has the wrong amount.",
+        "FT-006 has the wrong amount."
+      ]
+    },
+    {
+      "id": "omission",
+      "title": "Omit FT-006",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        }
+      ],
+      "expectedMatch": false,
+      "totalMatch": false,
+      "lineMatch": false,
+      "deltaCents": -18250,
+      "issues": [
+        "FT-006 is missing."
+      ]
+    },
+    {
+      "id": "hashes",
+      "title": "Swap the approval hashes of FT-001 and FT-005",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 18250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        }
+      ],
+      "expectedMatch": false,
+      "totalMatch": true,
+      "lineMatch": false,
+      "deltaCents": 0,
+      "issues": [
+        "FT-001 has the wrong approval transaction.",
+        "FT-005 has the wrong approval transaction."
+      ]
+    },
+    {
+      "id": "producer",
+      "title": "Change the producer for FT-005",
+      "rows": [
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xa698f6da4bd43f69853ef1b7ccaec56bdff573672b59f15ebaeade8f512dcb5f",
+          "batch_id": 1,
+          "amountCents": 50000,
+          "txHash": "0x3875a55ac9b2b9d6ece69f5695f01445d1f960c5e6a0dd028c21ea58539a1b9d"
+        },
+        {
+          "producer": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0xacfee0ab98275dd7bbe139b5877820d36d658ee08dda82f2bb25955010ba415f",
+          "batch_id": 5,
+          "amountCents": 50000,
+          "txHash": "0x5f813b62ae238d41dd2934751eb2f3e3eb332e7c5be920f8236b3ef95233d18b"
+        },
+        {
+          "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "orderHash": "0x5f6c183b86465562ca6768d6064b4a05d52d03660faed8afae8d076dbc54f648",
+          "batch_id": 6,
+          "amountCents": 18250,
+          "txHash": "0x1a700fdf601c8993df639b4335d4996d004976b9549c91f44e5679183268bd67"
+        }
+      ],
+      "expectedMatch": false,
+      "totalMatch": true,
+      "lineMatch": false,
+      "deltaCents": 0,
+      "issues": [
+        "FT-005 does not match the producer, buyer and order reference."
+      ]
+    }
+  ],
+  "summary": {
+    "approvedRows": 3,
+    "approvedCents": 118250,
+    "validLists": 2,
+    "invalidLists": 8,
+    "totalMatch": {
+      "falseAccepts": 5,
+      "falseRejects": 0
+    },
+    "lineMatch": {
+      "falseAccepts": 0,
+      "falseRejects": 0
+    }
+  }
+}

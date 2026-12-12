@@ -32,3 +32,9 @@ The script prints JSON on success and exits with a nonzero status on the first f
 | 44–49 | A new kiwi batch keeps its ID across views. A passing inspection leaves approval pending until receipt. One S$182.50 approval brings the total to S$682.50. No uncaught page error occurs. |
 
 Each checkpoint also checks for horizontal page overflow. The results describe browser behaviour on synthetic examples. They do not establish usability on physical phones, extension signing or performance on a public network.
+
+## Confirming the right action
+
+Run `python docs/view_qa/consent.py` in the same environment. This additional test uses a controlled browser clock to repeat the opening gesture at 291 ms, then verifies that the confirmation becomes available after 650 ms. It checks cancellation, a stale record and separate receipt and approval decisions. The EVM and Flask service run locally.
+
+In an earlier mobile design the receipt button could turn into an approval under a second tap. A separate review now names the batch and amount, starts with Cancel focused and reads the verified record before submitting. The preflight check can still race another write. The contracts remain responsible for enforcing the state transition.

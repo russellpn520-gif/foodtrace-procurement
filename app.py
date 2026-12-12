@@ -5,10 +5,11 @@ import threading
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_file
 from werkzeug.exceptions import HTTPException
 from web3 import Web3
 
+import finance
 from ledger import InvalidRequest, Ledger
 from projection import Projection
 
@@ -35,9 +36,20 @@ def create_app(overrides=None):
     @service.get("/")
     @service.get("/manage")
     @service.get("/trace")
+    @service.get("/review")
     @service.get("/deploy")
     def page():
         return render_template("index.html")
+
+    @service.get("/example")
+    def example():
+        # A standalone exercise, with no connection to the running ledger.
+        return render_template("example.html")
+
+    @service.get("/example/entries.json")
+    def example_entries():
+        data = Path(__file__).parent / "docs" / "posting_cases" / "posting-cases.json"
+        return send_file(data, mimetype="application/json", max_age=0)
 
     @service.get("/health")
     def health():
@@ -54,6 +66,15 @@ def create_app(overrides=None):
     @service.get("/api/config")
     def public_config():
         return jsonify(ledger.public_config())
+
+    @service.get("/api/finance")
+    def finance_statement():
+        # The verified journal and the SQL snapshot share one chain head.
+        with lock:
+            try:
+                return jsonify(finance.statement(ledger, projection))
+            except finance.ReconciliationError:
+                return jsonify(error="Could not verify the ledger. Refresh to try again."), 503
 
     @service.get("/api/foods")
     def foods():
