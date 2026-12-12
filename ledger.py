@@ -48,7 +48,7 @@ def artifact(name):
 
 
 class Ledger:
-    """Either a fresh PyEVM chain or a read-only connection to a linked Sepolia pair."""
+    """A demo chain or a read-only connection to a linked Anvil or Sepolia pair."""
 
     def __init__(self, config):
         self.mode = config["CHAIN_MODE"]
@@ -65,18 +65,22 @@ class Ledger:
             for number, name in enumerate(("producer", "inspector", "buyer"), 1):
                 self._send(self.food.functions.setRole(self.accounts[name], number), "admin")
             self._seed()
-        elif self.mode == "sepolia":
-            if not config["RPC_URL"].startswith("https://"):
+        elif self.mode in ("anvil", "sepolia"):
+            if self.mode == "anvil":
+                match = re.fullmatch(r"http://127\.0\.0\.1:([0-9]{1,5})/?", config["RPC_URL"])
+                if not match or not 1 <= int(match[1]) <= 65535:
+                    raise RuntimeError("Anvil requires http://127.0.0.1:PORT on this machine.")
+            elif not config["RPC_URL"].startswith("https://"):
                 raise RuntimeError("Configure an HTTPS Sepolia RPC_URL.")
             self.w3 = Web3(Web3.HTTPProvider(config["RPC_URL"], request_kwargs={"timeout": 12}))
-            self.chain_id = SEPOLIA
+            self.chain_id = 31337 if self.mode == "anvil" else SEPOLIA
             self.start = int(config["DEPLOY_BLOCK"])
             if self.start <= 0:
                 raise RuntimeError("Set DEPLOY_BLOCK to the FoodTrace deployment block.")
             self.food = self._at("FoodTrace", config["FOOD_ADDRESS"])
             self.settlement = self._at("Settlement", config["SETTLEMENT_ADDRESS"])
         else:
-            raise RuntimeError("CHAIN_MODE must be demo or sepolia.")
+            raise RuntimeError("CHAIN_MODE must be demo, anvil or sepolia.")
 
     def _at(self, name, address):
         return self.w3.eth.contract(address=Web3.to_checksum_address(address), abi=artifact(name)["abi"])

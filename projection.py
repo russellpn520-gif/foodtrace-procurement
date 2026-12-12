@@ -44,8 +44,8 @@ cursors = Table(
 
 
 def engine_for(mode, url):
-    if mode == "demo":
-        # The in-memory EVM and its read model deliberately share one lifecycle.
+    if mode in ("demo", "anvil"):
+        # A temporary index. The Anvil adapter rebuilds from local events after restart.
         return create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
     parsed = make_url(url)
     if parsed.get_backend_name() not in ("postgres", "postgresql"):

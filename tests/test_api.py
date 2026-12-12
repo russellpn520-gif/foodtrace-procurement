@@ -141,7 +141,7 @@ def test_rpc_failure_is_redacted(client, demo, monkeypatch):
     assert failed.status_code == 503 and "credential" not in failed.json["error"]
 
 
-def test_sepolia_config_never_exposes_credentials_or_signing(client):
+def test_wallet_modes_never_expose_credentials_or_server_signing(client):
     settings = client.get("/api/config").json
     remote = create_app({
         "CHAIN_MODE": "sepolia", "DEPLOY_BLOCK": "10",
@@ -156,3 +156,21 @@ def test_sepolia_config_never_exposes_credentials_or_signing(client):
     assert not config.json["accounts"] and b"private-test" not in config.data
     assert post(test, "buyer", "confirmReceipt", 3).status_code == 404
     remote.extensions["projection"].engine.dispose()
+
+    # A separately configured development network must use loopback RPC only.
+    local = {
+        "CHAIN_MODE": "anvil", "DEPLOY_BLOCK": "1",
+        "FOOD_ADDRESS": settings["foodAddress"],
+        "SETTLEMENT_ADDRESS": settings["settlementAddress"],
+        "RPC_URL": "http://127.0.0.1:8545", "DATABASE_URL": "",
+    }
+    isolated = create_app(local)
+    test = isolated.test_client()
+    config = test.get("/api/config")
+    assert config.json["mode"] == "anvil" and config.json["chainId"] == 31337
+    assert not config.json["accounts"] and b"127.0.0.1" not in config.data
+    assert post(test, "buyer", "confirmReceipt", 3).status_code == 404
+    isolated.extensions["projection"].engine.dispose()
+    for invalid in ("http://example.invalid:8545", "http://127.0.0.1:65536", "http://127.0.0.1:0"):
+        with pytest.raises(RuntimeError, match="Anvil requires"):
+            create_app({**local, "RPC_URL": invalid})

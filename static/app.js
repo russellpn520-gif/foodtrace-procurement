@@ -20,7 +20,8 @@ const pill=(s,k='')=>`<span class="pill ${k}">${esc(s)}</span>`;
 const status=f=>f.approved?['Approved','good']:f.status==='Failed'?['Blocked','bad']:f.status==='Received'?['To approve','blue']:f.status==='Passed'?['Awaiting receipt','blue']:f.amountCents?['Inspect next','wait']:['No order',''];
 const check=f=>f.status==='Failed'?pill('Failed','bad'):f.status==='Pending'?pill('Pending','wait'):pill('Passed','good');
 const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
-const code=(s,type='tx')=>!demo?`<a class="hash link" rel="noopener" target="_blank" href="https://sepolia.etherscan.io/${type}/${esc(s)}">${esc(s)} ↗</a>`:`<span class="hash">${esc(s)}</span>`;
+const networkName=()=>demo?'Demo EVM':C.mode==='anvil'?'Anvil (local)':'Sepolia';
+const code=(s,type='tx')=>C.mode==='sepolia'?`<a class="hash link" rel="noopener" target="_blank" href="https://sepolia.etherscan.io/${type}/${esc(s)}">${esc(s)} ↗</a>`:`<span class="hash">${esc(s)}</span>`;
 const title=(a,b,c='')=>`<div class="row title"><div><h1>${a}</h1><p>${b}</p></div>${c}</div>`;
 function toast(s,err=false){const n=$('#notice'); n.textContent=s;n.className=err?'error':'';n.hidden=false;clearTimeout(timer);timer=setTimeout(()=>n.hidden=true,4500)}
 function warn(e){toast(e.code==='ACTION_REJECTED'?'Wallet request cancelled.':e.reason||e.shortMessage||e.message||'Connection failed.',true)}
@@ -29,8 +30,8 @@ async function req(path,data){
  const j=await r.json(); if(!r.ok)throw Object.assign(new Error(j.error||'Request failed.'),j);return j;
 }
 function showNetwork(){
- const d=$('#modal');d.className='';d.innerHTML=`<div class="row"><h2>${demo?'Demo EVM':'Sepolia'} · ${C.chainId}</h2><button id="close">Close</button></div>
- <p>${demo?'Each role uses a disposable test account on this instance. A restart resets this ledger.':'Writes require a Sepolia wallet signature. Anyone can read the ledger.'}</p>`+
+ const d=$('#modal');d.className='';d.innerHTML=`<div class="row"><h2>${networkName()} · ${C.chainId}</h2><button id="close">Close</button></div>
+ <p>${demo?'Each role uses a disposable test account on this instance. A restart resets this ledger.':C.mode==='anvil'?'Use only a disposable local test account on chain 31337.':'Writes require a Sepolia wallet signature. Anyone can read the ledger.'}</p>`+
  ['FoodTrace','Settlement'].map((x,i)=>kv(x,code(i?C.settlementAddress:C.foodAddress,'address')+(C.deployments?.[x]?'<small>Deployment · block '+C.deployments[x].blockNumber+'</small>'+code(C.deployments[x].txHash):''))).join('')+
  '<a class="btn spaced" href="/deploy">Sepolia setup ↗</a>';d.showModal();$('#close').onclick=()=>d.close();
 }
@@ -71,11 +72,12 @@ async function trace(){
  catch(e){main.insertAdjacentHTML('beforeend','<div class="panel">'+esc(e.message)+' <a class="link" href="/">Back to ledger</a></div>')}
 }
 let fresh=q.has('new');
-async function wallet(){
+async function wallet(forDeployment=false){
  if(!window.ethereum)throw Error('Install or enable MetaMask in this browser.');
  const provider=new ethers.BrowserProvider(window.ethereum);
  await provider.send('eth_requestAccounts',[]);
- if((await provider.getNetwork()).chainId!==11155111n) throw Error('Choose Sepolia in MetaMask, then reconnect.');
+ const local=!forDeployment&&C.mode==='anvil';
+ if((await provider.getNetwork()).chainId!==(local?31337n:11155111n)) throw Error(local?'Select local Anvil (31337) in MetaMask, then reconnect.':'Choose Sepolia in MetaMask, then reconnect.');
  return provider.getSigner();
 }
 async function connect(){
@@ -118,7 +120,7 @@ function manage(){
  const f=fresh?null:items.find(b=>b.id===pick)||items[0];pick=f?.id||0;
  if(demo&&!roles.slice(1).includes(role))role='buyer';
  const addr=demo?C.accounts[role]:account;
- main.innerHTML=title('Batch operations',demo?'Test a workflow using disposable accounts on this demo EVM.':'Sign with your assigned Sepolia account in MetaMask.',fresh?'<a class="btn" href="/">← Ledger</a>':'<a class="btn" href="/manage?new=1&role=producer">+ Register batch</a>')+
+ main.innerHTML=title('Batch operations',demo?'Test a workflow using disposable accounts on this demo EVM.':C.mode==='anvil'?'Sign with a disposable Anvil account in MetaMask. Local chain 31337.':'Sign with your assigned Sepolia account in MetaMask.',fresh?'<a class="btn" href="/">← Ledger</a>':'<a class="btn" href="/manage?new=1&role=producer">+ Register batch</a>')+
  `<div class="details"><section class="panel stack">
  ${!fresh?`<label>Selected batch<select id="pick">${items.map(b=>`<option value="${b.id}" ${pick===b.id?'selected':''}>${fmt(b.id)} · ${esc(b.name)}</option>`).join('')}</select></label>`:'<h2>Register a batch</h2>'}
  ${demo?`<div class="tabs">${roles.slice(1).map(r=>`<button class="${role===r?'sel':''}" data-role="${r}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')}</div>`:''}
@@ -168,7 +170,7 @@ async function setup(){
  async function operate(grant){
  if(busy)return;busy=true;const buttons=document.querySelectorAll('main button');buttons.forEach(b=>b.disabled=true);
  try{
- const w=await wallet(),addr=await w.getAddress();
+ const w=await wallet(true),addr=await w.getAddress();
  if(state.admin&&state.admin!==addr)throw Error('Reconnect the deploying administrator.');
  const food=await req('/static/abi/FoodTrace.json');
  if(grant){
@@ -198,8 +200,8 @@ async function start(){
  const path=location.pathname;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.pathname===path));
  C=await req('/api/config');demo=C.mode==='demo';
- $('#network').innerHTML='<span class="dot"></span>'+(demo?'Demo EVM':'Sepolia')+' ⌄';$('#network').onclick=showNetwork;
- $('#mode').textContent=demo?'Demo EVM · Synthetic records reset on restart · No funds move':'Sepolia · Public testnet · No funds move';
+ $('#network').innerHTML='<span class="dot"></span>'+(networkName())+' ⌄';$('#network').onclick=showNetwork;
+ $('#mode').textContent=demo?'Demo EVM · Synthetic records reset on restart · No funds move':C.mode==='anvil'?'Anvil · Local development chain · Test accounts only':'Sepolia · Public testnet · No funds move';
  if(path==='/trace')return trace();
  if(path==='/deploy')return setup();
  items=(await req('/api/foods')).items;

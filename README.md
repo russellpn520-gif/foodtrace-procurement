@@ -2,6 +2,8 @@
 
 An educational procurement DApp for fresh produce. An assigned buyer can approve an SGD payable once, after an independent inspection has passed and the buyer has recorded receipt. The contracts neither hold nor move funds. Use only synthetic data.
 
+[Open the classroom demo](https://foodtrace-sc6106.onrender.com/) · [Sign on a disposable local chain with MetaMask](docs/local_wallet.md) · [Read the API guide](docs/backend.md)
+
 ## Run locally
 
 Use 64-bit CPython 3.10–3.12 and a clean environment. Precompiled contract artifacts and the ethers browser library are included. No RPC token, extension or database server is needed for the demo.
@@ -51,3 +53,9 @@ Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.
 
 - [Control comparison](docs/control_study/README.md) replays seven preselected approval decisions. All six ineligible attempts reverted. The two simplified decision rules are hypothetical.
 - [Wallet integration](docs/wallet_qa/README.md) covers 14 browser checkpoints and five local EVM writes with an EIP-1193 test double. These checks are separate from the 32 pytest cases.
+
+- [Measurement script](docs/report_src/measure.py) and [archived observations](docs/report_src/observations.json) document 100 paired reads, gas use and six negative writes. Run `python docs/report_src/measure.py` for a fresh replay. The recorded source fingerprints match Git revision `3e11892`, before the optional Anvil adapter. Timings vary by machine.
+
+## Browser signing on a local network
+
+The [Anvil guide](docs/local_wallet.md) uses development chain 31337 and a dedicated test profile. Anvil and Sepolia modes both disable the demo signing endpoint. For the local mode, start a loopback node and use `python tools/setup_anvil.py --port 8545` with the public addresses of the three development accounts as described in the guide. Use `/deploy` only for Sepolia. The hosted classroom instance stays in demo mode.

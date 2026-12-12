@@ -23,4 +23,6 @@ docs/*.mp4
 docs/*.txt
 docs/*.docx
 docs/*.html
-docs/report_src/
+docs/report_src/*
+!docs/report_src/measure.py
+!docs/report_src/observations.json
