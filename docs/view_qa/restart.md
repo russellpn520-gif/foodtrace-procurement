@@ -1,5 +1,7 @@
 # Browser regressions for the shared demo
 
+The published results on this page were captured on [8132e7d](https://github.com/russellpn520-gif/foodtrace-procurement/tree/8132e7d2dd5b17db032cb1744643947879ccb86f). Later code also checks the record when a user prints it from Trace. See the [print check](print.md).
+
 The two checks use disposable in-memory PyEVM and SQLite instances, a loopback Flask server and a fresh headless Chromium context. They never contact the public demonstration, a wallet extension or an external RPC service. They deliberately exercise synthetic writes only on the private fixtures.
 
 Install the application requirements and Playwright with Chromium. From the project root, keep Python assertions enabled and run these commands.

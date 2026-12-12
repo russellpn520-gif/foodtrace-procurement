@@ -35,6 +35,8 @@ Open http://127.0.0.1:5000. If Python is installed as python3 on your system use
 
 ## Architecture and boundaries
 
+On Trace, use **Print batch record** to check the current state before printing. If another user changed the batch, reload and review it first. The browser’s own Print menu can still reproduce an older screen. See the [print checks](docs/view_qa/print.md).
+
 - [Solidity source, build and deployment](contracts/README.md). FoodTrace checks the linked order before inspection. Settlement reads the registry before creating orders or approving payables. The reference fingerprint is scoped to the producer/buyer pair. A predictable identifier can be guessed.
 - [Flask, SQL indexing and deployment](docs/backend.md). Web3.py verifies events and transaction receipts, then SQLAlchemy maintains a derived read model in SQLite or PostgreSQL.
 - [Browser](static/app.js). MetaMask signs in local Anvil and Sepolia modes. Local demo accounts are disposable, shared by visitors, and deliberately selectable. They demonstrate contract transitions, not user authentication. Only use these accounts on this temporary chain.

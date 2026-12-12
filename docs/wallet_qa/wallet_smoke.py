@@ -200,6 +200,8 @@ def exercise(page):
         if previous:
             expect(page.locator("#main .note.good a.hash")).not_to_contain_text(previous)
         expect(page.locator("#main .note.good a.hash")).to_be_visible()
+        # A mined success must never appear next to a pending wallet message.
+        assert not notice.is_visible() or "Waiting for confirmation" not in notice.inner_text()
         assert len(sent) == expected_count
         assert sent[-1] in page.locator('#main .note.good a.hash').inner_text()
         assert eth.get_transaction_receipt(sent[-1]).status == 1

@@ -223,7 +223,11 @@ function adaptDetail(f) {
       'beforeend',
       `<button class="print-pass">${glyph('print')} Print batch record</button>`,
     );
-    $('.print-pass').onclick = () => print();
+    $('.print-pass').insertAdjacentHTML(
+      'afterend',
+      '<div id="print-feedback" class="note bad" role="alert" hidden></div>',
+    );
+    $('.print-pass').onclick = (e) => printCurrentBatch(e.currentTarget, f);
     pane.insertAdjacentHTML(
       'beforebegin',
       `<p class="print-id">FoodTrace · ${networkName()} · chain ${C.chainId} · ${fmt(f.id)} · ${new Date().toUTCString().replace('GMT', 'UTC')}<br>FoodTrace ${C.foodAddress}<br>Settlement ${C.settlementAddress}</p>`,

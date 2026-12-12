@@ -1,0 +1,185 @@
+{
+  "distinctSessions": true,
+  "sameTransactions": true,
+  "sha256": {
+    "app.py": "9edc3ca67c6b049415797f8d3487ef33177866de450ecd35eddee032c9b70937",
+    "ledger.py": "14b3dcc4ef0aa7ff6736ae66850d3e248dc395e5b90dc353c40f7c6efd243a94",
+    "projection.py": "fff2b990d1931c5d6929ccdf897c5cfdde492d9b6b7ae055024733534f06b1c0",
+    "static/app.js": "a440852dd4891302e74fe094c2c5eac17e477ba6a4c4a8ac44dddff0b2fde332",
+    "static/views.js": "267de6098c0f4abe2539cf76f521e765a069668b8f28be1fd21de946cce06cb6",
+    "static/views.css": "3d06c67bb224407e13770c51b13cf83792480d2d16be6f97c22aedd14b171049"
+  },
+  "cases": [
+    {
+      "case": "normal",
+      "view": "a",
+      "reads": 1,
+      "prints": 1,
+      "passed": true,
+      "pdf": "A4",
+      "pages": 1,
+      "matchedHashes": 3,
+      "received": false
+    },
+    {
+      "case": "normal",
+      "view": "b",
+      "reads": 1,
+      "prints": 1,
+      "passed": true,
+      "pdf": "A4",
+      "pages": 1,
+      "matchedHashes": 3,
+      "received": false
+    },
+    {
+      "case": "normal",
+      "view": "c",
+      "reads": 1,
+      "prints": 1,
+      "passed": true,
+      "pdf": "A4",
+      "pages": 1,
+      "matchedHashes": 3,
+      "received": false
+    },
+    {
+      "case": "offline",
+      "view": "a",
+      "reads": 0,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "offline",
+      "view": "b",
+      "reads": 0,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "offline",
+      "view": "c",
+      "reads": 0,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "view": "a",
+      "reads": 1,
+      "prints": 1,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "view": "b",
+      "reads": 1,
+      "prints": 1,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "view": "c",
+      "reads": 1,
+      "prints": 1,
+      "passed": true
+    },
+    {
+      "case": "double",
+      "view": "a",
+      "reads": 1,
+      "prints": 1,
+      "passed": true
+    },
+    {
+      "case": "double",
+      "view": "b",
+      "reads": 1,
+      "prints": 1,
+      "passed": true
+    },
+    {
+      "case": "double",
+      "view": "c",
+      "reads": 1,
+      "prints": 1,
+      "passed": true
+    },
+    {
+      "case": "restart",
+      "view": "a",
+      "reads": 1,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "restart",
+      "view": "b",
+      "reads": 1,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "restart",
+      "view": "c",
+      "reads": 1,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "changed",
+      "view": "a",
+      "reads": 1,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "changed",
+      "view": "b",
+      "reads": 1,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "changed",
+      "view": "c",
+      "reads": 1,
+      "prints": 0,
+      "passed": true
+    },
+    {
+      "case": "reloaded",
+      "view": "a",
+      "reads": 1,
+      "prints": 1,
+      "passed": true,
+      "pdf": "A4",
+      "pages": 1,
+      "matchedHashes": 4,
+      "received": true
+    },
+    {
+      "case": "reloaded",
+      "view": "b",
+      "reads": 1,
+      "prints": 1,
+      "passed": true,
+      "pdf": "A4",
+      "pages": 1,
+      "matchedHashes": 4,
+      "received": true
+    },
+    {
+      "case": "reloaded",
+      "view": "c",
+      "reads": 1,
+      "prints": 1,
+      "passed": true,
+      "pdf": "A4",
+      "pages": 1,
+      "matchedHashes": 4,
+      "received": true
+    }
+  ]
+}

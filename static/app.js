@@ -76,6 +76,13 @@ function toast(s, err = false) {
   n.hidden = false;
   clearTimeout(timer);
   timer = setTimeout(() => (n.hidden = true), 4500);
+  const current = timer;
+  return () => {
+    if (timer !== current) return;
+    clearTimeout(current);
+    n.hidden = true;
+    n.textContent = '';
+  };
 }
 function warn(e) {
   toast(
@@ -207,8 +214,8 @@ async function submit(method, args) {
   const abi = (await req('/static/abi/' + (settle ? 'Settlement' : 'FoodTrace') + '.json')).abi;
   const target = new ethers.Contract(settle ? C.settlementAddress : C.foodAddress, abi, signer);
   const t = await target[method](...args);
-  toast('Transaction sent. Waiting for confirmation…');
-  const mined = await t.wait();
+  const done = toast('Transaction sent. Waiting for confirmation…');
+  const mined = await t.wait().finally(done);
   if (mined.status !== 1) throw Error('Transaction failed.');
   const id =
     method === 'registerFood'
@@ -418,6 +425,36 @@ function sameBatch(a, b) {
     a.history.length === b.history.length &&
     a.history.every((e, i) => e.txHash === b.history[i]?.txHash)
   );
+}
+async function printCurrentBatch(button, batch) {
+  if (button.disabled) return;
+  button.disabled = true;
+  const prompt = button.innerHTML;
+  button.textContent = 'Checking the record…';
+  const status = $('#print-feedback');
+  status.replaceChildren();
+  status.hidden = true;
+  try {
+    // In demo mode, read the session and the events in the same response.
+    const snapshot = demo ? await req('/api/foods') : null;
+    const current = demo
+      ? snapshot.items.find((row) => row.id === batch.id)
+      : await req('/api/foods/' + batch.id);
+    if ((demo && snapshot.demoSession !== C.demoSession) || !sameBatch(batch, current)) {
+      status.innerHTML =
+        'This record has changed. <a class="link" href="">Reload batch</a> and review it before printing.';
+      status.hidden = false;
+      status.querySelector('a').focus();
+      return;
+    }
+    window.print();
+  } catch {
+    status.textContent = 'Could not check the latest record. Try printing again when connected.';
+    status.hidden = false;
+  } finally {
+    button.innerHTML = prompt;
+    button.disabled = false;
+  }
 }
 function fieldError(form, name, message) {
   const field = form.elements.namedItem(name);
