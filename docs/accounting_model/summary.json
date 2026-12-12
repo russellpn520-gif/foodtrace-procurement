@@ -1,0 +1,49 @@
+{
+  "paired_record_checks_by_run": [
+    682,
+    652
+  ],
+  "distinct_accepted_edges": 6,
+  "distinct_denied_combinations": 15,
+  "seeds": [
+    6106,
+    20261213
+  ],
+  "same_purchases_per_run": 12,
+  "changed_batch_ids": 12,
+  "requests_per_run": 67,
+  "success_events": {
+    "FoodRegistered": 12,
+    "OrderCreated": 11,
+    "FoodInspected": 10,
+    "ReceiptConfirmed": 8,
+    "PayableApproved": 7
+  },
+  "reverted_by_action": {
+    "pass": 3,
+    "register": 2,
+    "revise": 2,
+    "approve": 7,
+    "receive": 4,
+    "order": 1
+  },
+  "final_states": {
+    "approved": 7,
+    "received": 1,
+    "failed": 1,
+    "registered": 1,
+    "passed": 1,
+    "ordered": 1
+  },
+  "ordered_cents": 247633,
+  "approved_cents": 183935,
+  "approved_by_pair_cents": {
+    "P1/B1": 18250,
+    "P1/B2": 18250,
+    "P1/B3": 31420,
+    "P2/B1": 22345,
+    "P2/B2": 9680,
+    "P2/B3": 83990
+  },
+  "identical_per_purchase_records_and_event_sequences": true
+}
