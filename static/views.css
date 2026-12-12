@@ -67,4 +67,10 @@ dialog.inspector .kv{padding:7px 0}
 [data-view=c] .ledger tr{min-width:0}
 [data-view=c] .ledger tbody{grid-template-columns:repeat(auto-fill,minmax(min(246px,100%),1fr))}
 td strong,.event,.note,.row h2{overflow-wrap:anywhere}
+.samples,.filter-summary:not([hidden]){display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
+.samples .link{color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.filter-summary{padding:0 22px 14px}
+.filter-summary button{padding:5px 10px;font-size:13px}
+[data-view=c] .filter-summary{padding-inline:0}
+@media(max-width:710px){.samples{font-size:12px;column-gap:9px}.filter-summary{padding-inline:14px;column-gap:10px}.hero .kicker{letter-spacing:1px}}
 @media(max-width:710px){[data-view=c] .ledger tbody{display:block}[data-view=c] .ledger tr{margin-bottom:18px}.ledger .inline td{justify-self:stretch;width:100%!important}}

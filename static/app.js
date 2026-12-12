@@ -7,7 +7,14 @@ const short=s=>s?s.slice(0,7)+'…'+s.slice(-5):'—', fmt=id=>'FT-'+String(id).
 const label={FoodRegistered:'Batch registered',OrderCreated:'Order recorded',FoodInspected:'Quality inspection',ReceiptConfirmed:'Receipt confirmed',PayableApproved:'Payable approved'};
 const roles=['none','producer','inspector','buyer'];
 let C,items=[],demo,signer,account,role=q.get('role')||'buyer',busy=false,timer;
-let pick=Number(q.get('id'))||0, receipt=null;
+// Only an omitted ID can default to the first batch.
+function operationId(){
+ const ids=q.getAll('id');
+ if(!ids.length)return null;
+ const id=Number(ids[0]);
+ return ids.length===1&&/^[0-9]+$/.test(ids[0])&&Number.isSafeInteger(id)&&id>0?id:NaN;
+}
+let pick=operationId(),receipt=null;
 const art=n=>{
   const shape=/strawber/i.test(n)?'<path fill="#df5544" d="M6 15C3 3 34 2 30 15Q19 46 6 15"/><path fill="#478048" d="M17 8L11 2L19 5L26 1L24 7L32 9L21 11L17 15L15 11L6 8Z"/><path stroke="#ffe488" stroke-width="2" d="M11 14l1 3m11 -3 -1 3m-5 1v3m2 3v2m-5 -4v2"/>'
   :/lettuce|cabbage/i.test(n)?'<path fill="#91bd52" d="M5 21Q-2 7 10 9Q16 -3 23 6Q35 3 32 19L16 31Z"/><path fill="#609843" d="M2 14Q25 18 24 32Q2 30 2 14"/><path fill="#37855c" d="M33 12Q34 28 16 32Q14 21 33 12"/><path stroke="#e0f8b7" fill="none" d="M25 20L16 32L10 22M18 16L15 8"/>'
@@ -37,21 +44,26 @@ function showNetwork(){
 }
 function overview(){
  const approved=items.filter(f=>f.approved),blocked=items.filter(f=>f.status==='Failed');
- main.innerHTML=title('Procurement overview','Track produce from registration to payable approval.','<a class="btn primary" href="/manage?new=1&role=producer"><span class="plus">+</span> Register batch</a>')+
- `<section class="hero"><div class="kicker">Approved payables</div><div class="amt">${money(approved.reduce((s,f)=>s+f.amountCents,0))}</div>
+ const intro=demo?'<span class="samples"><strong>Shared demo</strong><a class="link" href="/trace?id=1">FT-001 approved</a><a class="link" href="/trace?id=2">FT-002 failed</a></span>':'Track produce from registration to payable approval.';
+ main.innerHTML=title('Procurement overview',intro,'<a class="btn primary" href="/manage?new=1&role=producer"><span class="plus">+</span> Register batch</a>')+
+ `<section class="hero"><div class="kicker">Approved total · all batches</div><div class="amt">${money(approved.reduce((s,f)=>s+f.amountCents,0))}</div>
  <div class="flex"><b>${items.length} batches</b><span>${approved.length} approved</span><span>${items.length-approved.length-blocked.length} open</span><span>${blocked.length} blocked</span></div></section>
  <section class="panel ledger"><div class="row toolbar"><h2>Batch ledger</h2><div class="filters">
  <input type="search" id="search" placeholder="Search ID, crop or origin" aria-label="Search batches">
  <select id="filter" aria-label="Approval status"><option>All statuses</option><option>Open</option><option>Approved</option><option>Blocked</option></select></div></div>
+ <div id="results" class="filter-summary" hidden><span id="match-count" role="status"></span><button type="button" id="clear-filters">Clear filters</button></div>
  <div class="table"><table><thead><tr><th>Produce</th><th>Origin</th><th>Order value</th><th>Inspection</th><th>Payable status</th><th></th></tr></thead><tbody></tbody></table><div id="none" class="empty" hidden>No matching batches.</div></div></section>`;
  viewOverview(items);
  function filter(){
  const text=$('#search').value.toLowerCase().trim(),sel=$('#filter').value;
  const list=items.filter(f=>(fmt(f.id)+' '+f.name+' '+f.origin).toLowerCase().includes(text)&&[f.approved?'Approved':f.status==='Failed'?'Blocked':'Open','All statuses'].includes(sel));
+ $('#results').hidden=!text&&sel==='All statuses';
+ $('#match-count').textContent='Showing '+list.length+' of '+items.length+' batches';
  $('tbody').innerHTML=list.map(f=>`<tr data-id="${f.id}"><td><a class="flex" href="/trace?id=${f.id}">${art(f.name)}<div><strong>${esc(f.name)}</strong><small>${fmt(f.id)}</small></div></a></td><td>${esc(f.origin)}</td><td class="num">${f.amountCents?money(f.amountCents):'—'}</td><td>${check(f)}</td><td>${pill(...status(f))}</td><td class="arrow">→</td></tr>`).join('');
  viewList(list);$('#none').hidden=!!list.length;
  }
  filter();$('#search').oninput=filter;$('#filter').onchange=filter;
+ $('#clear-filters').onclick=()=>{$('#search').value='';$('#filter').selectedIndex=0;filter();$('#search').focus()};
  $('tbody').onclick=e=>{const t=e.target.closest('tr');if(t?.dataset.id&&!e.target.closest('a,button')){if(view==='a')location.href='/trace?id='+t.dataset.id;else inspectBatch(Number(t.dataset.id))}};
 }
 function historyPanel(f){
@@ -71,7 +83,18 @@ async function trace(){
  try{if(!Number.isSafeInteger(id)||id<1)throw Error('Invalid batch number.');const f=await req('/api/foods/'+id);main.insertAdjacentHTML('beforeend',`<div class="details"><div class="stack">${detail(f)}<a class="btn primary" href="/manage?id=${id}">Open in operations →</a></div>${historyPanel(f)}</div>`);adaptDetail(f)}
  catch(e){main.insertAdjacentHTML('beforeend','<div class="panel">'+esc(e.message)+' <a class="link" href="/">Back to ledger</a></div>')}
 }
-let fresh=q.has('new');
+let fresh=q.get('new')==='1'&&pick===null;
+function selectedBatch(){
+ return fresh?null:pick===null?items[0]:items.find(b=>b.id===pick);
+}
+function syncOperationUrl(){
+ const url=new URL(location.href);
+ url.searchParams.set('id',String(pick));
+ url.searchParams.delete('new');
+ url.searchParams.delete('role');
+ history.replaceState(null,'',url);
+ syncSwitcher();
+}
 async function wallet(forDeployment=false){
  if(!window.ethereum)throw Error('Install or enable MetaMask in this browser.');
  const provider=new ethers.BrowserProvider(window.ethereum);
@@ -111,13 +134,23 @@ function actions(f){
  (demo&&role==='buyer'?`<form id="tx" class="stack" data-method="approvePayable">${f.status==="Failed"?'<button class="danger" data-attempt="confirmReceipt">Test blocked receipt</button>':""}<button class="danger">Test blocked approval</button></form>`:'');
  if(role!==chooseRole(f))return `<p class="note meta">Next signer: assigned ${chooseRole(f)}. ${demo?'Select the role above.':'Switch accounts in MetaMask.'}</p>`;
  if(!f.amountCents)return `<form id="tx" class="stack action" data-method="createOrder">${input('amount','Order amount (SGD)','type="number" min="0.01" step="0.01" max="9999999999.99" placeholder="0.00"')}<small>The amount is fixed once the order is recorded.</small><button class="primary">Record order</button></form>`;
- if(f.status==='Pending')return `<form id="tx" class="stack action" data-method="inspectFood"><label>Inspection result<select name="result"><option value="pass">Pass</option><option value="fail">Fail</option></select></label>${input('note','Inspection note','maxlength="120" placeholder="Summarise the check"')}<button class="primary">Submit inspection</button></form>`;
+ if(f.status==='Pending')return `<form id="tx" class="stack action" data-method="inspectFood"><label>Inspection result<select name="result" required><option value="" disabled selected>Choose Pass or Fail</option><option value="pass">Pass</option><option value="fail">Fail</option></select></label>${input('note','Inspection note','maxlength="120" placeholder="Summarise the check"')}<button class="primary">Submit inspection</button></form>`;
  if(f.status==='Passed')return '<form id="tx" class="stack action" data-method="confirmReceipt"><p>Confirm only after the goods have arrived.</p><button class="primary">Confirm receipt</button></form>';
  return `<form id="tx" class="stack action" data-method="approvePayable"><p>Record an obligation for ${money(f.amountCents)}. This does not move funds.</p><button class="primary">Approve payable</button></form>`;
 }
 function manage(){
- if(!items.length)fresh=true;
- const f=fresh?null:items.find(b=>b.id===pick)||items[0];pick=f?.id||0;
+ const f=selectedBatch();
+ if(!f&&pick!==null){
+  const invalid=!Number.isSafeInteger(pick);
+  const message=invalid?'Use one positive integer as the batch ID.':fmt(pick)+' was not found in this ledger.';
+  main.innerHTML=title(invalid?'Invalid batch ID':'Batch not found',message)+
+   '<section class="panel stack" role="alert">'+
+   (receipt&&!receipt.failed?'<p>Transaction confirmed. Reload to refresh the index.</p>'+code(receipt.txHash):'<p>No batch selected. Choose a batch from the ledger to continue.</p>')+
+   '<a class="link" href="/">Back to ledger</a></section>';
+  return;
+ }
+ if(!f)fresh=true;
+ else if(pick===null){pick=f.id;syncOperationUrl()}
  if(demo&&!roles.slice(1).includes(role))role='buyer';
  const addr=demo?C.accounts[role]:account;
  main.innerHTML=title('Batch operations',demo?'Test a workflow using disposable accounts on this demo EVM.':C.mode==='anvil'?'Sign with a disposable Anvil account in MetaMask. Local chain 31337.':'Sign with your assigned Sepolia account in MetaMask.',fresh?'<a class="btn" href="/">← Ledger</a>':'<a class="btn" href="/manage?new=1&role=producer">+ Register batch</a>')+
@@ -130,7 +163,7 @@ function manage(){
  </section><div class="stack">${f?detail(f)+`<a class="btn" href="/trace?id=${f.id}">View transaction history →</a>`:
  '<div class="panel stack"><h2>Before registration</h2><p>Use synthetic data only. The order reference is trimmed, converted to uppercase and hashed. A predictable reference can still be guessed.</p><p>Assign an inspector and a buyer. Only the selected parties may act on this batch. All order amounts are visible on the ledger.</p><div class="note meta">Register → Record order → Inspect → Receive → Approve</div></div>'}</div></div>`;
  adaptDetail(f);const rerender=()=>{receipt=null;manage()};
- if($('#pick'))$('#pick').onchange=e=>{pick=Number(e.target.value);if(demo)role=chooseRole(items.find(b=>b.id===pick));rerender()};
+ if($('#pick'))$('#pick').onchange=e=>{pick=Number(e.target.value);syncOperationUrl();if(demo)role=chooseRole(selectedBatch());rerender()};
  document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(!busy){role=b.dataset.role;rerender()}});
  if($('#connect'))$('#connect').onclick=()=>connect().catch(warn);
  if($('#tx'))$('#tx').onsubmit=onTx;
@@ -142,13 +175,17 @@ async function onTx(e){
  if(!v.ref.trim()||!v.name.trim()||!v.origin.trim())return toast('Please complete all fields.',true);
  args=[v.name.trim(),v.origin.trim(),Date.parse(v.date+'T00:00:00Z')/1000,demo?C.accounts.buyer:v.buyer.trim(),demo?C.accounts.inspector:v.inspector.trim(),ethers.id(v.ref.trim().toUpperCase())];
  }else if(m==='createOrder')args.push(Math.round(Number(v.amount)*100));
- else if(m==='inspectFood')args.push(v.result==='pass',v.note.trim());
+ else if(m==='inspectFood'){
+  if(!['pass','fail'].includes(v.result))return toast('Choose Pass or Fail.',true);
+  if(!v.note?.trim())return toast('Enter an inspection note.',true);
+  args.push(v.result==='pass',v.note.trim());
+ }
  if(form.nextElementSibling?.classList.contains('note'))form.nextElementSibling.remove();
  busy=true;document.querySelectorAll('#main button,#pick').forEach(b=>b.disabled=true);(e.submitter||form.querySelector('button')).textContent='Awaiting confirmation…';
  let r;
  try{
  r=await submit(m,args);pick=r.id;fresh=false;
- history.replaceState(null,'','/manage?id='+pick);
+ syncOperationUrl();
  items=(await req('/api/foods')).items;
  const f=items.find(b=>b.id===pick);if(demo)role=chooseRole(f);
  receipt={...r,msg:label[Object.keys(label)[['registerFood','createOrder','inspectFood','confirmReceipt','approvePayable'].indexOf(m)]]};
@@ -206,7 +243,7 @@ async function start(){
  if(path==='/deploy')return setup();
  items=(await req('/api/foods')).items;
  if(path==='/manage'){
- if(demo&&!q.has('role'))role=chooseRole(items.find(b=>b.id===pick)||items[0]);
+ if(demo&&!q.has('role'))role=chooseRole(selectedBatch());
  if(!demo&&window.ethereum?.on){for(const event of ['accountsChanged','chainChanged'])window.ethereum.on(event,()=>{signer=null;account=null;role='none';receipt=null;manage()})}
  return manage();
  }

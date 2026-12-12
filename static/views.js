@@ -4,10 +4,13 @@ const view=(['a','b','c'].includes(q.get('view'))?q.get('view'):sessionStorage.g
 sessionStorage.setItem('ft-view',view);
 document.body.dataset.view=view;
 const switcher=document.createElement('div');switcher.className='switcher';
+function syncSwitcher(){
 switcher.innerHTML=[['a','Field ledger'],['b','Console'],['c','Passports']].map(([key,name])=>{
  const url=new URL(location.href);url.searchParams.set('view',key);
  return `<a href="${esc(url.pathname+url.search)}" class="${key===view?'chosen':''}" title="${name}" aria-label="${name}">${key.toUpperCase()}</a>`
 }).join('');
+}
+syncSwitcher();
 $('#network').before(switcher);
 function inspectBatch(id){
  const f=items.find(x=>x.id===id);if(!f)return;
@@ -24,12 +27,12 @@ function auditStream(data){
 function viewOverview(data){
  if(view==='c'){
   $('.title h1').textContent='Produce passports';
-  $('.title p').textContent='Open a passport to inspect its origin, signers and purchase status.';
+  if(!demo)$('.title p').textContent='Open a passport to inspect its origin, signers and purchase status.';
   $('.toolbar h2').textContent='The collection';
  }
  if(view==='b'){
   $('.title h1').textContent='Operations console';
-  $('.title p').textContent='Check approvals and inspect the latest contract events.';
+  if(!demo)$('.title p').textContent='Check approvals and inspect the latest contract events.';
   const workspace=document.createElement('div');workspace.className='workspace';
   $('.ledger').before(workspace);workspace.append($('.ledger'));
   workspace.insertAdjacentHTML('beforeend',auditStream(data));
