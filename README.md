@@ -52,7 +52,9 @@ Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.
 ## Additional evidence
 
 - [Control comparison](docs/control_study/README.md) replays seven preselected approval decisions. All six ineligible attempts reverted. The two simplified decision rules are hypothetical.
-- [Wallet integration](docs/wallet_qa/README.md) covers 14 browser checkpoints and five local EVM writes with an EIP-1193 test double. These checks are separate from the 32 pytest cases.
+- [Wallet integration](docs/wallet_qa/README.md) records five MetaMask signatures from three development accounts per order on Anvil 31337, plus 14 separate browser checkpoints using an EIP-1193 test double.
+- [User journey](docs/view_qa/README.md) verifies batch selection, rejection handling and switching views at three viewport sizes.
+- [Read scaling](docs/scale_study/README.md) compares single-batch and full-list responses on 4, 24 and 64 synthetic batches.
 
 - [Measurement script](docs/report_src/measure.py) and [archived observations](docs/report_src/observations.json) document 100 paired reads, gas use and six negative writes. Run `python docs/report_src/measure.py` for a fresh replay. The recorded source fingerprints match Git revision `3e11892`, before the optional Anvil adapter. Timings vary by machine.
 

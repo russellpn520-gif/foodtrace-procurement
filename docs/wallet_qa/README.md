@@ -1,4 +1,22 @@
-# FoodTrace wallet integration test
+# Browser signing evidence
+
+## MetaMask on local Anvil
+
+The official MetaMask 13.61.0 extension signed transactions inside an isolated Chromium profile. Anvil 1.7.1 ran a private development chain with ID 31337. Its test addresses and balances are synthetic. The extension's external safety check was unavailable in the offline fixture. No real wallet profile, public network or real funds were used.
+
+[Setup receipts](anvil-setup.json) cover deployment, binding and role grants by a separate local development administrator. The five actions for each batch were signed by three MetaMask accounts. We checked the mined receipt, hash of the signed payload, recovered sender, role, destination, event order and indexed history. Each transaction carried zero value. Balance changes reflect local gas only.
+
+| Test batch | Blocks | Gas | Evidence |
+| --- | --- | --- | --- |
+| FT-001 Pear | 7–11 | 547,155 | [First run](verified-anvil.json) using revision 5190e3e, shown in the slides |
+| FT-002 Strawberry | 12–16 | 530,127 | [Intermediate run](verified-anvil-second.json) during a UI change. A stale local copy of views.js required a refresh after registration. |
+| FT-003 Mango | 17–21 | 530,079 | [Full repeat](verified-anvil-final.json) on revision 6f16b73, including the current view switcher, without a refresh |
+
+Each order was for S$500. An approval records a payable. No contractual currency transfer takes place. The public Render demonstration, this local Anvil run and the Python benchmark are different ledgers. Batch numbers are local to each deployment.
+
+Follow the [local MetaMask walkthrough](../local_wallet.md) to reproduce the steps. The setup helper and the recorded test can use different development administrators. Addresses and hashes will vary. These are archived observations, not public explorer records. The files include public test addresses and verification results, with no private keys or wallet backup included.
+
+## EIP-1193 adapter checks
 
 The recorded run passed **14 browser checkpoints**. This is one additional browser scenario, separate from the 32 automated contract and API tests. It used a local EIP-1193 provider double and disposable PyEVM accounts. It did not use a real MetaMask extension, connect to a public RPC endpoint or submit anything on Sepolia.
 

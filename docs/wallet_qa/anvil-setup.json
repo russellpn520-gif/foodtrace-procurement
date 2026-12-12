@@ -1,0 +1,60 @@
+{
+  "chainId": 31337,
+  "source": "Anvil local test fixture setup via unlocked development administrator. These six setup operations were separate from the five extension signatures.",
+  "transactions": [
+    {
+      "block": 1,
+      "method": "deploy FoodTrace",
+      "actor": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "contractAddress": "0x700b6A60ce7EaaEA56F065753d8dcB9653dbAD35",
+      "txHash": "0x7f44207528235ea1b3deafccc287345b81222e14cc73afd602918e96c5ecd04f",
+      "receiptStatus": 1,
+      "gasUsed": 1228090
+    },
+    {
+      "block": 2,
+      "method": "deploy Settlement",
+      "actor": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "contractAddress": "0xA15BB66138824a1c7167f5E85b957d04Dd34E468",
+      "txHash": "0x715d68d47384d71674b64d6a2b3b44a86aa8a1ced718d8f5647858f5d8f32653",
+      "receiptStatus": 1,
+      "gasUsed": 673369
+    },
+    {
+      "block": 3,
+      "method": "bindSettlement",
+      "actor": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "contractAddress": null,
+      "txHash": "0x693111aa6807408590053b0570e36cd94ac3cf6662b6dd17ee450a4f3384085b",
+      "receiptStatus": 1,
+      "gasUsed": 48559
+    },
+    {
+      "block": 4,
+      "method": "setRole",
+      "actor": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "contractAddress": null,
+      "txHash": "0x231a846fafdd63cb436c29533c57d8f64baa655fdecb79af6983c024104c2629",
+      "receiptStatus": 1,
+      "gasUsed": 45865
+    },
+    {
+      "block": 5,
+      "method": "setRole",
+      "actor": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "contractAddress": null,
+      "txHash": "0xac0ce3cc74c94cd4b855bdb6522f97ce21c269e5dbcf6d9f0023046011ce6872",
+      "receiptStatus": 1,
+      "gasUsed": 45865
+    },
+    {
+      "block": 6,
+      "method": "setRole",
+      "actor": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+      "contractAddress": null,
+      "txHash": "0x2ee86d6d081f93a42336f1ec78da1de8864e03701d74385eef1d34fc5c8dc427",
+      "receiptStatus": 1,
+      "gasUsed": 45853
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Local Flask test client, SQLite and PyEVM. Same 49 checks per viewport.",
+  "playwright": "1.66.0",
+  "channel": "chrome",
+  "browser": "158.0.8127.108",
+  "runs": [
+    {
+      "viewport": [
+        320,
+        844
+      ],
+      "touch": true,
+      "passed": 49
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "passed": 49
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "touch": false,
+      "passed": 49
+    }
+  ]
+}
