@@ -1,0 +1,12 @@
+{
+  "name": "foodtrace-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "node compile.cjs",
+    "check": "node compile.cjs --check"
+  },
+  "devDependencies": {
+    "solc": "0.8.30"
+  }
+}
