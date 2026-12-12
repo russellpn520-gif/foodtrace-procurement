@@ -1,0 +1,44 @@
+# FoodTrace
+
+An educational procurement DApp for fresh produce. An assigned buyer can approve an SGD payable once, after an independent inspection has passed and the buyer has recorded receipt. The contracts neither hold nor move funds. Use only synthetic data.
+
+## Run locally
+
+Use 64-bit CPython 3.10–3.12 and a clean environment. Precompiled contract artifacts and the ethers browser library are included. No RPC token, extension or database server is needed for the demo.
+
+```sh
+python -m venv .venv
+# Windows PowerShell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+# macOS / Linux
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app.py
+```
+
+Open http://127.0.0.1:5000. If Python is installed as python3 on your system use that name to create the environment. Use one server process. A restart creates a fresh PyEVM chain and restores four synthetic batches.
+
+## Try the two decisions
+
+1. Trace FT-001 and expand its approved event to inspect the transaction. Its S$500 order has five confirmed events.
+2. Open FT-002 in Operations. Select Buyer and test blocked approval. The EVM reverts. There is no new approval event.
+3. Register a new batch under Producer with a unique reference. Use fictional data. With the buyer record an amount, switch to Inspector, submit Pass, then confirm receipt and approve as Buyer. Demo mode suggests the next role. Check the increased total and try a second approval.
+4. A pass alone leaves the order open. A failed inspection is terminal. The approved total represents recorded obligations only. It is neither a bank balance nor proof of payment.
+
+## Architecture and boundaries
+
+- [Solidity source, build and deployment](contracts/README.md). FoodTrace checks the linked order before inspection. Settlement reads the registry before creating orders or approving payables. The reference fingerprint is scoped to the producer/buyer pair. A predictable identifier can be guessed.
+- [Flask, SQL indexing and deployment](docs/backend.md). Web3.py verifies events and transaction receipts, then SQLAlchemy maintains a derived read model in SQLite or PostgreSQL.
+- [Browser](static/app.js). MetaMask signs in Sepolia mode. Local demo accounts are disposable, shared by visitors, and deliberately selectable. They demonstrate contract transitions, not user authentication. Only use these accounts on this temporary chain.
+- For Sepolia, follow the contract guide or use /deploy with a separate test-only wallet. The deployment tool stores public deployment notes in the browser. Set the server variables listed in .env.example and restart. The server signing route does not exist in Sepolia mode. Never commit an RPC key or share a private key.
+- The public classroom demo is for synthetic data. Information, amounts and wallet addresses can be read by other users. A signed result is an assertion by an account, not verification of the delivered goods. The buyer sets the amount. There is no supplier price countersignature, invoice matching, dispute handling or off-chain payment integration.
+
+## Reproduce tests
+
+Run `python -m pytest -q` with the virtual environment active. The tests exercise deployed bytecode, order sequence, role isolation and revocation, failure cases, the API and database projection. To check the artifact build run `npm ci --ignore-scripts` followed by `npm run check` inside contracts (Node.js 22). The vendored ethers 6.15.0 library is covered by [its MIT license](static/vendor/ethers-LICENSE.md).
+
+## Free web demo configuration
+
+Deploy the repository root as a Python web service. Use Python 3.12, `python -m pip install -r requirements.txt` and `gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app`. Set CHAIN_MODE=demo, leave connection secrets unset, and probe /health. See render.yaml. Cold starts may take time. Keep a local copy for class. This configuration is not appropriate for live purchase orders.
+
+Built with AI assistance for implementation, debugging, research and documentation. The repository uses no real invoices or identifiable procurement data.
