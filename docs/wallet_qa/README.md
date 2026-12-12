@@ -53,6 +53,10 @@ The normal command prints the results without changing the saved evidence. To re
 | 6–13 | The producer registers a batch, the buyer records an order, the inspector passes it and the buyer confirms receipt and approves the payable. Three account switches clear the old signer and require reconnection. The browser checks each new receipt against Flask history. |
 | 14 | The role sequence, order digest, exact amount and event order match the ledger. The trace page displays five events and S$129.95 for FT-005. |
 
+## Assignment checks
+
+Run `python docs/wallet_qa/assigned_account.py` with the same browser dependencies. On PyEVM, two additional addresses hold valid buyer and inspector roles. Neither is the assigned signer for FT-004. The UI withholds the order and inspection forms for those addresses and shows them for the assigned accounts. These four checks use the browser adapter. The contracts independently enforce assignment.
+
 ## What runs locally
 
 1. Playwright intercepts the page’s HTTP requests. The Flask test client serves the actual HTML, JavaScript, ethers library, contract artifacts and read API. The script rejects external page requests and calls to the demo transaction endpoint.

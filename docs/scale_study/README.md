@@ -28,6 +28,10 @@ The list includes complete histories for all rows. A practical next step is to p
 
 The experiment used one sequential client and three ascending data sizes on one machine. It excludes initial indexing, setup writes, network transport, wallet confirmation, browser rendering and concurrency. The sizes ran in a fixed order. Cache effects, background build activity and scheduler noise may affect timing, especially p95. The figures do not determine production throughput, maximum capacity or an asymptotic complexity bound. This run is independent of the four-batch API-versus-direct-contract experiment in the technical report, which used a rotating set of IDs and a different comparator.
 
+## Follow-up
+
+The API now accepts a page limit and exclusive cursor. An [eight-page check](pages.md) compares records, event histories and totals with the full ledger. The original timing sample above covers the complete list and a single batch.
+
 ## Replay
 
 Use the application’s Python environment with its pinned dependencies already installed. From the repository root run the following command.

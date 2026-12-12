@@ -27,12 +27,16 @@ The initial approved total is SGD 500.00. A listed price by itself creates no ap
 | Request | Response |
 | --- | --- |
 | `GET /health` | Process liveness and mode. This endpoint does not probe the chain. |
+| `GET /ready` | Synchronise the index and read one batch through SQL. Returns 200 even on a valid empty ledger, or 503 on an unavailable dependency. |
 | `GET /api/config` | Mode, chain ID, contract addresses and any demo accounts and deployment receipts. |
 | `GET /api/foods` | An `items` array, newest batch first, with ordered business events. |
+| `GET /api/foods?limit=2` | Return up to two rows with full event histories. Continue with `?limit=2&before=3` if `nextBefore` is 3. Stop at null. |
 | `GET /api/foods/1` | One batch with the confirmed amount in integer cents, approval flag and receipt history. Unknown IDs return 404. |
 | `POST /api/demo/tx` | Local demo only. Accepts a named role, one of five actions and its positional arguments. Returns the batch ID and transaction hash on success. |
 
-For example, the following JSON records the buyer's order on the fourth seeded batch.
+For a page, supply one integer limit from 1 to 100 and, optionally, a positive exclusive batch ID as the cursor. The database reads one extra row to detect the last page. The page query restricts history to the selected IDs. Newer registrations do not shift older pages. Separate requests can still see updates to existing batches or chain reorganisations. The classroom UI uses the full list to calculate totals for all batches.
+
+The following JSON records the buyer's order on the fourth seeded batch.
 
 ```json
 {"role":"buyer","method":"createOrder","args":[4,18250]}
@@ -53,7 +57,7 @@ Follow the [contract instructions](../contracts/README.md) with a test wallet. T
 | `DEPLOY_BLOCK` | Original FoodTrace deployment height in decimal |
 | `DATABASE_URL` | PostgreSQL connection URL for a dedicated database, with TLS on remote connections |
 
-The application database role needs permission to create the three tables on first use and read and write their rows. No wallet key belongs in the environment. The public mode has no signing route. The browser signs transactions and the backend only reads the contracts. The deployment command uses one worker with four threads so all index refreshes pass through the same lock.
+The application database role needs permission to create the three tables on first use and read and write their rows. No wallet key belongs in the environment. In Sepolia mode there is no server signing route. The browser signs transactions and the backend only reads the contracts. The deployment command uses one worker with four threads so all index refreshes pass through the same lock.
 
 ```sh
 gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app

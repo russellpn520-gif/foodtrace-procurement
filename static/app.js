@@ -127,12 +127,15 @@ function actions(f){
  ${input('date','Production date (UTC)','type="date" value="'+new Date().toISOString().slice(0,10)+'" max="'+new Date().toISOString().slice(0,10)+'"')}
  ${input('ref','Purchase order reference','placeholder="e.g. PO-184" maxlength="64"')}
  ${demo?'':input('buyer','Buyer address')+input('inspector','Inspector address')}
- <button class="primary">Register batch</button></form>`:'Select Producer to register a new batch.';
+ <button class="primary">Register batch</button></form>`:demo?'Select Producer to register a new batch.':'Connect a producer account in MetaMask to register a batch.';
  if(!f)return 'Register a batch to begin.';
  const reject=f.status==='Failed'||f.approved;
  if(reject) return `<div class="note ${f.approved?'good':'bad'}">${f.approved?'Approval is final. A second approval will revert.':'Inspection failed. Receipt and approval are blocked.'}</div>`+
  (demo&&role==='buyer'?`<form id="tx" class="stack" data-method="approvePayable">${f.status==="Failed"?'<button class="danger" data-attempt="confirmReceipt">Test blocked receipt</button>':""}<button class="danger">Test blocked approval</button></form>`:'');
  if(role!==chooseRole(f))return `<p class="note meta">Next signer: assigned ${chooseRole(f)}. ${demo?'Select the role above.':'Switch accounts in MetaMask.'}</p>`;
+ if(!demo&&account.toLowerCase()!==f[role].toLowerCase()){
+  return '<p class="note meta" role="alert">This account is not assigned to this batch. Switch to the assigned '+role+' in MetaMask and reconnect.</p>';
+ }
  if(!f.amountCents)return `<form id="tx" class="stack action" data-method="createOrder">${input('amount','Order amount (SGD)','type="number" min="0.01" step="0.01" max="9999999999.99" placeholder="0.00"')}<small>The amount is fixed once the order is recorded.</small><button class="primary">Record order</button></form>`;
  if(f.status==='Pending')return `<form id="tx" class="stack action" data-method="inspectFood"><label>Inspection result<select name="result" required><option value="" disabled selected>Choose Pass or Fail</option><option value="pass">Pass</option><option value="fail">Fail</option></select></label>${input('note','Inspection note','maxlength="120" placeholder="Summarise the check"')}<button class="primary">Submit inspection</button></form>`;
  if(f.status==='Passed')return '<form id="tx" class="stack action" data-method="confirmReceipt"><p>Confirm only after the goods have arrived.</p><button class="primary">Confirm receipt</button></form>';

@@ -24,14 +24,14 @@ Open http://127.0.0.1:5000. If Python is installed as python3 on your system use
 
 1. Trace FT-001 and expand its approved event to inspect the transaction. Its S$500 order has five confirmed events.
 2. Open FT-002 in Operations. Select Buyer and test blocked approval. The EVM reverts. There is no new approval event.
-3. Register a new batch under Producer with a unique reference. Use fictional data. With the buyer record an amount, switch to Inspector, submit Pass, then confirm receipt and approve as Buyer. Demo mode suggests the next role. Check the increased total and try a second approval.
+3. Register a new batch under Producer with a unique reference. Use fictional data. As Buyer, record an amount. Switch to Inspector, choose Pass, enter a note such as “Sample passed” and submit the inspection. Confirm receipt and approve as Buyer. Demo mode suggests the next role. Check the increased total and try a second approval.
 4. A pass alone leaves the order open. A failed inspection is terminal. The approved total represents recorded obligations only. It is neither a bank balance nor proof of payment.
 
 ## Architecture and boundaries
 
 - [Solidity source, build and deployment](contracts/README.md). FoodTrace checks the linked order before inspection. Settlement reads the registry before creating orders or approving payables. The reference fingerprint is scoped to the producer/buyer pair. A predictable identifier can be guessed.
 - [Flask, SQL indexing and deployment](docs/backend.md). Web3.py verifies events and transaction receipts, then SQLAlchemy maintains a derived read model in SQLite or PostgreSQL.
-- [Browser](static/app.js). MetaMask signs in Sepolia mode. Local demo accounts are disposable, shared by visitors, and deliberately selectable. They demonstrate contract transitions, not user authentication. Only use these accounts on this temporary chain.
+- [Browser](static/app.js). MetaMask signs in local Anvil and Sepolia modes. Local demo accounts are disposable, shared by visitors, and deliberately selectable. They demonstrate contract transitions, not user authentication. Only use these accounts on this temporary chain.
 - For Sepolia, follow the contract guide or use /deploy with a separate test-only wallet. The deployment tool stores public deployment notes in the browser. Set the server variables listed in .env.example and restart. The server signing route does not exist in Sepolia mode. Never commit an RPC key or share a private key.
 - The public classroom demo is for synthetic data. Information, amounts and wallet addresses can be read by other users. A signed result is an assertion by an account, not verification of the delivered goods. The buyer sets the amount. There is no supplier price countersignature, invoice matching, dispute handling or off-chain payment integration.
 
@@ -41,7 +41,7 @@ Run `python -m pytest -q` with the virtual environment active. The tests exercis
 
 ## Free web demo configuration
 
-Deploy the repository root as a Python web service. Use Python 3.12, `python -m pip install -r requirements.txt` and `gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app`. Set CHAIN_MODE=demo, leave connection secrets unset, and probe /health. See render.yaml. Cold starts may take time. Keep a local copy for class. This configuration is not appropriate for live purchase orders.
+Deploy the repository root as a Python web service. Use Python 3.12, `python -m pip install -r requirements.txt` and `gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app`. Set CHAIN_MODE=demo, leave connection secrets unset, and probe /health for liveness. Check /ready to verify EVM and SQL access before a demonstration. See render.yaml. Cold starts may take time. Keep a local copy for class. This configuration is not appropriate for live purchase orders.
 
 Built with AI assistance for implementation, debugging, research and documentation. The repository uses no real invoices or identifiable procurement data.
 
@@ -55,8 +55,7 @@ Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.
 - [Control comparison](docs/control_study/README.md) replays seven preselected approval decisions. All six ineligible attempts reverted. The two simplified decision rules are hypothetical.
 - [Wallet integration](docs/wallet_qa/README.md) records five MetaMask signatures from three development accounts per order on Anvil 31337, plus 14 separate browser checkpoints using an EIP-1193 test double.
 - [User journey](docs/view_qa/README.md) verifies batch selection, rejection handling and switching views at three viewport sizes.
-- [Read scaling](docs/scale_study/README.md) compares single-batch and full-list responses on 4, 24 and 64 synthetic batches.
-
+- [Read scaling](docs/scale_study/README.md) compares single-batch and full-list responses on 4, 24 and 64 synthetic batches. The [pagination check](docs/scale_study/pages.md) recovers all 64 batches, 192 events and S$8,000 of approved orders across eight pages.
 - [Measurement script](docs/report_src/measure.py) and [archived observations](docs/report_src/observations.json) document 100 paired reads, gas use and six negative writes. Run `python docs/report_src/measure.py` for a fresh replay. The recorded source fingerprints match Git revision `3e11892`, before the optional Anvil adapter. Timings vary by machine.
 
 [GitHub Actions](https://github.com/russellpn520-gif/foodtrace-procurement/actions) compiles both contracts and checks bytecode, Python tests, approval policies and browser workflows on every push to main. The extension exercise uses a separate local network.

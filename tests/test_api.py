@@ -31,6 +31,9 @@ def post(client, role, method, *args):
 
 def test_demo_config_and_liveness(client):
     assert client.get("/health").json == {"status": "ok", "mode": "demo"}
+    ready = client.get("/ready")
+    assert ready.json == {"status": "ready", "mode": "demo"}
+    assert ready.headers["Cache-Control"] == "no-store"
     public = client.get("/api/config").json
     assert public["mode"] == "demo" and public["chainId"] != 11155111
     assert set(public["accounts"]) == {"producer", "buyer", "inspector", "admin"}
@@ -45,6 +48,12 @@ def test_seeded_cases_and_sql_replay(client, demo):
     assert [len(item["history"]) for item in items] == [1, 3, 3, 5]
     assert sum(item["amountCents"] for item in items if item["approved"]) == 50000
     assert client.get("/api/foods").json["items"] == items
+    assert client.get("/api/foods?limit=2").json == {"items": items[:2], "nextBefore": 3}
+    assert client.get("/api/foods?limit=2&before=3").json == {"items": items[2:], "nextBefore": None}
+    assert client.get("/api/foods?limit=100&before=1").json == {"items": [], "nextBefore": None}
+    for query in ("before=4", "limit=0", "limit=101", "limit=x", "limit=5&limit=1",
+                  "limit=-2", "limit=2&before=9007199254740992", "limit=1&before="):
+        assert client.get("/api/foods?" + query).status_code == 400
     with demo.extensions["projection"].engine.connect() as conn:
         assert [conn.scalar(select(func.count()).select_from(table))
                 for table in (batches, events, cursors)] == [4, 12, 1]
@@ -137,6 +146,9 @@ def test_rpc_failure_is_redacted(client, demo, monkeypatch):
     def fail():
         raise RuntimeError("https://example.invalid/private-RPC-credential")
     monkeypatch.setattr(demo.extensions["projection"], "sync", fail)
+    assert client.get("/health").status_code == 200
+    down = client.get("/ready")
+    assert down.status_code == 503 and b"credential" not in down.data
     failed = client.get("/api/foods/1")
     assert failed.status_code == 503 and "credential" not in failed.json["error"]
 

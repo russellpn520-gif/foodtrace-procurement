@@ -44,14 +44,39 @@ def create_app(overrides=None):
         # Liveness only. RPC and SQL readiness are checked on a batch read.
         return jsonify(status="ok", mode=ledger.mode)
 
+    @service.get("/ready")
+    def ready():
+        # An empty deployment is valid. Exercise chain sync and SQL without a write.
+        with lock:
+            projection.read(1)
+        return jsonify(status="ready", mode=ledger.mode)
+
     @service.get("/api/config")
     def public_config():
         return jsonify(ledger.public_config())
 
     @service.get("/api/foods")
     def foods():
+        # Preserve the complete classroom ledger unless a page was requested.
+        if "limit" not in request.args and "before" not in request.args:
+            with lock:
+                return jsonify(items=projection.read())
+
+        def number(key, maximum):
+            values = request.args.getlist(key)
+            if len(values) == 1:
+                value = values[0]
+                if (len(value) <= len(str(maximum)) and value.isascii()
+                        and value.isdecimal() and 1 <= int(value) <= maximum):
+                    return int(value)
+            raise InvalidRequest(f"Supply one {key} between 1 and {maximum}.")
+
+        limit = number("limit", 100)
+        before = number("before", 2**53 - 1) if "before" in request.args else None
         with lock:
-            return jsonify(items=projection.read())
+            rows = projection.read(limit=limit + 1, before=before)
+        cursor = rows[limit - 1]["id"] if len(rows) > limit else None
+        return jsonify(items=rows[:limit], nextBefore=cursor)
 
     @service.get("/api/foods/<int:batch_id>")
     def food(batch_id):
@@ -93,7 +118,7 @@ def create_app(overrides=None):
     def headers(response):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
-        if request.path.startswith("/api/"):
+        if request.path.startswith("/api/") or request.path in ("/health", "/ready"):
             response.headers["Cache-Control"] = "no-store"
         return response
 

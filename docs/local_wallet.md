@@ -47,11 +47,11 @@ Open [the local site](http://127.0.0.1:5000) and verify **Anvil (local)**. The [
 
 ## 4. Verify one approval
 
-Connect the three test accounts to the local site. In **Operations**, select the correct MetaMask account before each action. Check the network, account and target contract before confirming. Wait for each receipt before continuing.
+Connect the three test accounts to the local site. In **Operations**, select the correct MetaMask account before each action. Click **Connect MetaMask** again after switching accounts. Check the network, account and target contract before confirming. Wait for each receipt before continuing.
 
 | Signer | Action |
 | --- | --- |
-| Producer | Register a strawberry batch with a past date, reference `LAB-001`, and the buyer and inspector addresses printed by setup. Save the batch ID. |
+| Producer | Register Pear from Singapore with a past date, reference `LAB-001`, and the buyer and inspector addresses printed by setup. Save the batch ID. |
 | Buyer | Record an order for S$500.00. |
 | Inspector | Record a passing inspection with a short synthetic note. |
 | Buyer | Confirm receipt. |
@@ -59,4 +59,4 @@ Connect the three test accounts to the local site. In **Operations**, select the
 
 Open **Trace a batch** using the saved ID. Expect five events, confirmed receipt and S$500 approved. No money moves. Repeat with a different reference and a failed inspection to see a blocked batch.
 
-If the wallet shows the wrong role, compare its active address with the script output and reconnect. If Anvil restarts, stop Flask, rerun setup and use its newly printed settings. Each setup run deploys a fresh pair. Stop both local processes with Ctrl+C when finished.
+If the wallet shows the wrong role, compare its active address with the script output and reconnect. If Anvil restarts, stop Flask, rerun setup and use its newly printed settings. Each setup run deploys a fresh pair. Addresses and hashes can differ. The public classroom ledger starts separately with Strawberry at FT-001. Stop both local processes with Ctrl+C when finished.

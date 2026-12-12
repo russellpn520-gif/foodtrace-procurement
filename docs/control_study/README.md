@@ -33,6 +33,8 @@ The two comparison rules are fictional Python predicates on the same pre-attempt
 
 Of the six ineligible attempts, the order-only rule would allow five and the pass-only rule three. Both include a duplicate request and a wrong-role request. Adding the assigned-buyer, active-role and no-repeat checks to both leaves three false allowances for the order rule and one for the pass rule. That remaining case is a passing inspection without delivery confirmation. All rules allow the sole eligible request.
 
+Every priced order is S$500. With the same caller and repeat checks, the ineligible requests admitted by each rule therefore represent S$1,500, S$500 and S$0 in order value respectively. These amounts describe deliberately chosen test cases. They do not estimate actual loss, savings or payments.
+
 The contract admitted only batch 5. Its one approval event increased approved payables by S$500, from S$500 to S$1,000. Batch 6 had already been approved during setup. Each rejection produced receipt status 0, zero logs and no state change across the seven orders. No currency moved. The script gets rejection reasons from a separate read-only call and checks the outcomes against actual mined transactions.
 
 `decisions.csv` lists each decision, receipt, transaction hash and total in SGD cents. `results.json` adds build information, deployment transactions and summary counts. Hashes refer to this local chain.

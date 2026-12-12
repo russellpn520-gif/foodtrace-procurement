@@ -138,19 +138,25 @@ class Projection:
         if records:
             conn.execute(insert(events), records)
 
-    def read(self, batch_id=None):
+    def read(self, batch_id=None, *, limit=None, before=None):
         self.sync()
         query = select(batches).where(self._where(batches)).order_by(batches.c.id.desc())
         history = select(events).where(self._where(events)).order_by(events.c.blockNumber, events.c.logIndex)
         if batch_id is not None:
             query = query.where(batches.c.id == batch_id)
             history = history.where(events.c.batchId == batch_id)
+        if before is not None:
+            query = query.where(batches.c.id < before)
+        if limit is not None:
+            query = query.limit(limit)
         with self.engine.connect() as conn:
             items = {
                 row.id: {**row.details, "amountCents": row.amountCents, "approved": row.approved,
                          "status": row.status, "history": []}
                 for row in conn.execute(query)
             }
+            if limit is not None:
+                history = history.where(events.c.batchId.in_(items.keys()))
             for row in conn.execute(history).mappings():
                 items[row["batchId"]]["history"].append({
                     k: v for k, v in row.items() if k not in ("batchId", "network", "logIndex")
