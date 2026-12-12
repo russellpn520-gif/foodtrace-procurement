@@ -29,7 +29,7 @@ async function req(path,data){
  const j=await r.json(); if(!r.ok)throw Object.assign(new Error(j.error||'Request failed.'),j);return j;
 }
 function showNetwork(){
- const d=$('#modal');d.innerHTML=`<div class="row"><h2>${demo?'Demo EVM':'Sepolia'} · ${C.chainId}</h2><button id="close">Close</button></div>
+ const d=$('#modal');d.className='';d.innerHTML=`<div class="row"><h2>${demo?'Demo EVM':'Sepolia'} · ${C.chainId}</h2><button id="close">Close</button></div>
  <p>${demo?'Each role uses a disposable test account on this instance. A restart resets this ledger.':'Writes require a Sepolia wallet signature. Anyone can read the ledger.'}</p>`+
  ['FoodTrace','Settlement'].map((x,i)=>kv(x,code(i?C.settlementAddress:C.foodAddress,'address')+(C.deployments?.[x]?'<small>Deployment · block '+C.deployments[x].blockNumber+'</small>'+code(C.deployments[x].txHash):''))).join('')+
  '<a class="btn spaced" href="/deploy">Sepolia setup ↗</a>';d.showModal();$('#close').onclick=()=>d.close();
@@ -43,14 +43,15 @@ function overview(){
  <input type="search" id="search" placeholder="Search ID, crop or origin" aria-label="Search batches">
  <select id="filter" aria-label="Approval status"><option>All statuses</option><option>Open</option><option>Approved</option><option>Blocked</option></select></div></div>
  <div class="table"><table><thead><tr><th>Produce</th><th>Origin</th><th>Order value</th><th>Inspection</th><th>Payable status</th><th></th></tr></thead><tbody></tbody></table><div id="none" class="empty" hidden>No matching batches.</div></div></section>`;
+ viewOverview(items);
  function filter(){
  const text=$('#search').value.toLowerCase().trim(),sel=$('#filter').value;
  const list=items.filter(f=>(fmt(f.id)+' '+f.name+' '+f.origin).toLowerCase().includes(text)&&[f.approved?'Approved':f.status==='Failed'?'Blocked':'Open','All statuses'].includes(sel));
  $('tbody').innerHTML=list.map(f=>`<tr data-id="${f.id}"><td><a class="flex" href="/trace?id=${f.id}">${art(f.name)}<div><strong>${esc(f.name)}</strong><small>${fmt(f.id)}</small></div></a></td><td>${esc(f.origin)}</td><td class="num">${f.amountCents?money(f.amountCents):'—'}</td><td>${check(f)}</td><td>${pill(...status(f))}</td><td class="arrow">→</td></tr>`).join('');
- $('#none').hidden=!!list.length;
+ viewList(list);$('#none').hidden=!!list.length;
  }
  filter();$('#search').oninput=filter;$('#filter').onchange=filter;
- $('tbody').onclick=e=>{const t=e.target.closest('tr');if(t&&!e.target.closest('a'))location.href='/trace?id='+t.dataset.id};
+ $('tbody').onclick=e=>{const t=e.target.closest('tr');if(t?.dataset.id&&!e.target.closest('a,button')){if(view==='a')location.href='/trace?id='+t.dataset.id;else inspectBatch(Number(t.dataset.id))}};
 }
 function historyPanel(f){
  return `<section class="panel"><div class="row"><h2>Chain of events</h2>${pill(f.history.length+' confirmed','good')}</div><div class="spaced">${f.history.map(h=>`<div class="event"><div class="row"><strong>${label[h.event]}</strong><small>Block ${h.blockNumber}</small></div>
@@ -66,7 +67,7 @@ function detail(f){
 async function trace(){
  const id=Number((q.get('id')||'').replace(/^ft-0*/i,''));main.innerHTML=title('Trace a batch','Read a batch history without a wallet.',`<form class="searchform" action="/trace"><input aria-label="Batch ID" name="id" placeholder="e.g. FT-001" required value="${id>0?fmt(id):''}"><button class="primary">Find batch</button></form>`);
  if(!id&&!q.get('id')){main.insertAdjacentHTML('beforeend','<div class="panel">Enter a batch number or <a class="link" href="/">browse the ledger</a>.</div>');return}
- try{if(!Number.isSafeInteger(id)||id<1)throw Error('Invalid batch number.');const f=await req('/api/foods/'+id);main.insertAdjacentHTML('beforeend',`<div class="details"><div class="stack">${detail(f)}<a class="btn primary" href="/manage?id=${id}">Open in operations →</a></div>${historyPanel(f)}</div>`)}
+ try{if(!Number.isSafeInteger(id)||id<1)throw Error('Invalid batch number.');const f=await req('/api/foods/'+id);main.insertAdjacentHTML('beforeend',`<div class="details"><div class="stack">${detail(f)}<a class="btn primary" href="/manage?id=${id}">Open in operations →</a></div>${historyPanel(f)}</div>`);adaptDetail(f)}
  catch(e){main.insertAdjacentHTML('beforeend','<div class="panel">'+esc(e.message)+' <a class="link" href="/">Back to ledger</a></div>')}
 }
 let fresh=q.has('new');
@@ -105,7 +106,7 @@ function actions(f){
  if(!f)return 'Register a batch to begin.';
  const reject=f.status==='Failed'||f.approved;
  if(reject) return `<div class="note ${f.approved?'good':'bad'}">${f.approved?'Approval is final. A second approval will revert.':'Inspection failed. Receipt and approval are blocked.'}</div>`+
- (demo&&role==='buyer'?`<form id="tx" data-method="approvePayable"><button class="danger">Test blocked approval</button></form>`:'');
+ (demo&&role==='buyer'?`<form id="tx" class="stack" data-method="approvePayable">${f.status==="Failed"?'<button class="danger" data-attempt="confirmReceipt">Test blocked receipt</button>':""}<button class="danger">Test blocked approval</button></form>`:'');
  if(role!==chooseRole(f))return `<p class="note meta">Next signer: assigned ${chooseRole(f)}. ${demo?'Select the role above.':'Switch accounts in MetaMask.'}</p>`;
  if(!f.amountCents)return `<form id="tx" class="stack action" data-method="createOrder">${input('amount','Order amount (SGD)','type="number" min="0.01" step="0.01" max="9999999999.99" placeholder="0.00"')}<small>The amount is fixed once the order is recorded.</small><button class="primary">Record order</button></form>`;
  if(f.status==='Pending')return `<form id="tx" class="stack action" data-method="inspectFood"><label>Inspection result<select name="result"><option value="pass">Pass</option><option value="fail">Fail</option></select></label>${input('note','Inspection note','maxlength="120" placeholder="Summarise the check"')}<button class="primary">Submit inspection</button></form>`;
@@ -126,7 +127,7 @@ function manage(){
  ${receipt?`<div class="note ${receipt.failed?'bad':'good'}"><b>${receipt.failed?'Reverted · no state change':'Confirmed · '+fmt(receipt.id)}</b><p>${esc(receipt.msg)}</p>${receipt.txHash?code(receipt.txHash):''}</div>`:''}
  </section><div class="stack">${f?detail(f)+`<a class="btn" href="/trace?id=${f.id}">View transaction history →</a>`:
  '<div class="panel stack"><h2>Before registration</h2><p>Use synthetic data only. The order reference is trimmed, converted to uppercase and hashed. A predictable reference can still be guessed.</p><p>Assign an inspector and a buyer. Only the selected parties may act on this batch. All order amounts are visible on the ledger.</p><div class="note meta">Register → Record order → Inspect → Receive → Approve</div></div>'}</div></div>`;
- const rerender=()=>{receipt=null;manage()};
+ adaptDetail(f);const rerender=()=>{receipt=null;manage()};
  if($('#pick'))$('#pick').onchange=e=>{pick=Number(e.target.value);if(demo)role=chooseRole(items.find(b=>b.id===pick));rerender()};
  document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(!busy){role=b.dataset.role;rerender()}});
  if($('#connect'))$('#connect').onclick=()=>connect().catch(warn);
@@ -134,13 +135,13 @@ function manage(){
 }
 async function onTx(e){
  e.preventDefault();if(busy)return;
- const form=e.currentTarget,m=form.dataset.method,v=Object.fromEntries(new FormData(form));let args=[pick];
+ const form=e.currentTarget,m=e.submitter?.dataset.attempt||form.dataset.method,v=Object.fromEntries(new FormData(form));let args=[pick];
  if(m==='registerFood'){
  if(!v.ref.trim()||!v.name.trim()||!v.origin.trim())return toast('Please complete all fields.',true);
  args=[v.name.trim(),v.origin.trim(),Date.parse(v.date+'T00:00:00Z')/1000,demo?C.accounts.buyer:v.buyer.trim(),demo?C.accounts.inspector:v.inspector.trim(),ethers.id(v.ref.trim().toUpperCase())];
  }else if(m==='createOrder')args.push(Math.round(Number(v.amount)*100));
  else if(m==='inspectFood')args.push(v.result==='pass',v.note.trim());
- busy=true;document.querySelectorAll('#main button,#pick').forEach(b=>b.disabled=true);form.querySelector('button').textContent='Awaiting confirmation…';
+ busy=true;document.querySelectorAll('#main button,#pick').forEach(b=>b.disabled=true);(e.submitter||form.querySelector('button')).textContent='Awaiting confirmation…';
  let r;
  try{
  r=await submit(m,args);pick=r.id;fresh=false;
@@ -151,7 +152,7 @@ async function onTx(e){
  manage();
  }catch(err){
  if(err.txHash||r){receipt={...(r||err),failed:!r,msg:r?'Transaction confirmed. Reload to refresh the index.':err.message};manage()}
- else{warn(err);form.querySelector('button').textContent='Retry';document.querySelectorAll('#main button,#pick').forEach(b=>b.disabled=false)}
+ else{warn(err);(e.submitter||form.querySelector('button')).textContent='Retry';document.querySelectorAll('#main button,#pick').forEach(b=>b.disabled=false)}
  }finally{busy=false}
 }
 async function setup(){
@@ -208,4 +209,4 @@ async function start(){
  }
  overview();
 }
-start().catch(e=>{main.innerHTML='<div class="panel">Unable to read the ledger. '+esc(e.message)+' <a href="" class="link">Retry</a></div>'});
+window.addEventListener("DOMContentLoaded",()=>start().catch(e=>{main.innerHTML='<div class="panel">Unable to read the ledger. '+esc(e.message)+' <a href="" class="link">Retry</a></div>'}));

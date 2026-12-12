@@ -42,3 +42,7 @@ Run `python -m pytest -q` with the virtual environment active. The tests exercis
 Deploy the repository root as a Python web service. Use Python 3.12, `python -m pip install -r requirements.txt` and `gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app`. Set CHAIN_MODE=demo, leave connection secrets unset, and probe /health. See render.yaml. Cold starts may take time. Keep a local copy for class. This configuration is not appropriate for live purchase orders.
 
 Built with AI assistance for implementation, debugging, research and documentation. The repository uses no real invoices or identifiable procurement data.
+
+## Three views, one ledger
+
+Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.com/?view=a), **B** for a searchable [event console](https://foodtrace-sc6106.onrender.com/?view=b), or **C** for illustrated [batch passports](https://foodtrace-sc6106.onrender.com/?view=c). All support the same read and write workflows. The choice is per browser tab. When a demo service wakes from idle, allow a minute for startup. Other visitors can change these sample records.
