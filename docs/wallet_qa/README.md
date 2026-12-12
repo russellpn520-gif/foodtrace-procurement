@@ -16,6 +16,8 @@ Each order was for S$500. An approval records a payable. No contractual currency
 
 Follow the [local MetaMask walkthrough](../local_wallet.md) to reproduce the steps. The setup helper and the recorded test can use different development administrators. Addresses and hashes will vary. These are archived observations, not public explorer records. The files include public test addresses and verification results, with no private keys or wallet backup included.
 
+The [cancelled extension request](declined-request.json) preserved the head, batch count, nonce and simulated balance. The user could retry. The missing-ID and wrong-role screens exposed no relevant transaction form.
+
 ## EIP-1193 adapter checks
 
 The recorded run passed **14 browser checkpoints**. This is one additional browser scenario, separate from the 32 automated contract and API tests. It used a local EIP-1193 provider double and disposable PyEVM accounts. It did not use a real MetaMask extension, connect to a public RPC endpoint or submit anything on Sepolia.

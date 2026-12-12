@@ -37,6 +37,8 @@ jobs:
         run: python -m pytest -q
       - name: Replay the seven preselected approval requests
         run: python docs/control_study/run.py
+      - name: Check the approval state table and changes in role assignment
+        run: python docs/policy_checks/run.py
       - name: Check browser adapter with a local EIP-1193 test double
         run: python docs/wallet_qa/wallet_smoke.py
       - name: Check touch and desktop views on fresh in-memory chains

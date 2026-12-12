@@ -51,12 +51,15 @@ Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.
 
 ## Additional evidence
 
+- [Policy checks](docs/policy_checks/README.md) vary the caller across six batch states and check what happens after a role is revoked and restored.
 - [Control comparison](docs/control_study/README.md) replays seven preselected approval decisions. All six ineligible attempts reverted. The two simplified decision rules are hypothetical.
 - [Wallet integration](docs/wallet_qa/README.md) records five MetaMask signatures from three development accounts per order on Anvil 31337, plus 14 separate browser checkpoints using an EIP-1193 test double.
 - [User journey](docs/view_qa/README.md) verifies batch selection, rejection handling and switching views at three viewport sizes.
 - [Read scaling](docs/scale_study/README.md) compares single-batch and full-list responses on 4, 24 and 64 synthetic batches.
 
 - [Measurement script](docs/report_src/measure.py) and [archived observations](docs/report_src/observations.json) document 100 paired reads, gas use and six negative writes. Run `python docs/report_src/measure.py` for a fresh replay. The recorded source fingerprints match Git revision `3e11892`, before the optional Anvil adapter. Timings vary by machine.
+
+[GitHub Actions](https://github.com/russellpn520-gif/foodtrace-procurement/actions) compiles both contracts and checks bytecode, Python tests, approval policies and browser workflows on every push to main. The extension exercise uses a separate local network.
 
 ## Browser signing on a local network
 

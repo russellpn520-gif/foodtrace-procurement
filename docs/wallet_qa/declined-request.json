@@ -1,0 +1,20 @@
+{
+  "chainId": 31337,
+  "missingBatch999NoForm": true,
+  "buyerNoRegisterForm": true,
+  "action": "Cancel registration request in official extension",
+  "retryEnabled": true,
+  "before": {
+    "head": 21,
+    "foodCount": 3,
+    "producerNonce": 3,
+    "balanceWei": "9999999061498509488512"
+  },
+  "after": {
+    "head": 21,
+    "foodCount": 3,
+    "producerNonce": 3,
+    "balanceWei": "9999999061498509488512"
+  },
+  "unchanged": true
+}

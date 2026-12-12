@@ -1,0 +1,33 @@
+scenario,batch,step,signer,assigned,active_role,status_before,order_cents,approved_before,expected,receipt,logs,checked_reason
+registered,1,approve,buyer,1,1,Pending,0,0,deny,0,0,Order required
+ordered,2,approve,buyer,1,1,Pending,50000,0,deny,0,0,Buyer receipt required
+failed,3,approve,buyer,1,1,Failed,50000,0,deny,0,0,Buyer receipt required
+passed,4,approve,buyer,1,1,Passed,50000,0,deny,0,0,Buyer receipt required
+received,5,approve,buyer,1,1,Received,50000,0,allow,1,1,
+approved,6,approve,buyer,1,1,Received,50000,1,deny,0,0,Already approved
+registered,1,approve,buyer2,0,1,Pending,0,0,deny,0,0,Assigned buyer only
+ordered,2,approve,buyer2,0,1,Pending,50000,0,deny,0,0,Assigned buyer only
+failed,3,approve,buyer2,0,1,Failed,50000,0,deny,0,0,Assigned buyer only
+passed,4,approve,buyer2,0,1,Passed,50000,0,deny,0,0,Assigned buyer only
+received,5,approve,buyer2,0,1,Received,50000,0,deny,0,0,Assigned buyer only
+approved,6,approve,buyer2,0,1,Received,50000,1,deny,0,0,Assigned buyer only
+registered,1,approve,buyer,1,0,Pending,0,0,deny,0,0,Assigned buyer only
+ordered,2,approve,buyer,1,0,Pending,50000,0,deny,0,0,Assigned buyer only
+failed,3,approve,buyer,1,0,Failed,50000,0,deny,0,0,Assigned buyer only
+passed,4,approve,buyer,1,0,Passed,50000,0,deny,0,0,Assigned buyer only
+received,5,approve,buyer,1,0,Received,50000,0,deny,0,0,Assigned buyer only
+approved,6,approve,buyer,1,0,Received,50000,1,deny,0,0,Assigned buyer only
+changes,1,order,buyer,1,0,Pending,0,0,deny,0,0,Assigned buyer only
+changes,1,order,buyer2,0,1,Pending,0,0,deny,0,0,Assigned buyer only
+changes,2,order,buyer2,1,1,Pending,0,0,allow,1,1,
+changes,1,order,buyer,1,1,Pending,0,0,allow,1,1,
+changes,1,inspect,inspector,1,0,Pending,50000,0,deny,0,0,Assigned inspector only
+changes,1,inspect,inspector2,0,1,Pending,50000,0,deny,0,0,Assigned inspector only
+changes,2,inspect,inspector2,1,1,Pending,50000,0,allow,1,1,
+changes,1,inspect,inspector,1,1,Pending,50000,0,allow,1,1,
+changes,1,receive,buyer,1,0,Passed,50000,0,deny,0,0,Assigned buyer only
+changes,1,receive,buyer2,0,1,Passed,50000,0,deny,0,0,Assigned buyer only
+changes,2,receive,buyer2,1,1,Passed,50000,0,allow,1,1,
+changes,1,receive,buyer,1,1,Passed,50000,0,allow,1,1,
+changes,1,approve,buyer,1,1,Received,50000,0,allow,1,1,
+changes,2,approve,buyer2,1,1,Received,50000,0,allow,1,1,
