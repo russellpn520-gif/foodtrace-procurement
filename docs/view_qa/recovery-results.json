@@ -1,0 +1,20 @@
+{
+  "chromium": "158.0.8127.108",
+  "sha256": {
+    "app.py": "9edc3ca67c6b049415797f8d3487ef33177866de450ecd35eddee032c9b70937",
+    "ledger.py": "14b3dcc4ef0aa7ff6736ae66850d3e248dc395e5b90dc353c40f7c6efd243a94",
+    "projection.py": "fff2b990d1931c5d6929ccdf897c5cfdde492d9b6b7ae055024733534f06b1c0",
+    "static/app.js": "de20a0cbb66e13edaea010712cc1f766805836b107a85f23fbfba04162f083c1",
+    "static/style.css": "e482f1e31d7ba468ee10b27b6b0e8a37c88e135e47dfea26ba7598fb385fdb6d"
+  },
+  "passed": [
+    "Mined transaction requires review after replay, hash retained and reload sends no write",
+    "Mined transaction requires review after restart, hash retained and reload sends no write",
+    "Mined transaction requires review after 503, hash retained and reload sends no write",
+    "Mined transaction requires review after old snapshot, hash retained and reload sends no write",
+    "Known duplicate and 33-character name/origin blocked locally, corrected 32-character values saved",
+    "65-character note blocked locally, choice retained and corrected 64-character note recorded",
+    "Concurrent duplicate mined one registration and one rejection, preserved the draft and allowed correction",
+    "Same normalized order reference accepted after changing only the assigned buyer, local adapter"
+  ]
+}

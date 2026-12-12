@@ -28,7 +28,7 @@ The initial approved total is SGD 500.00. A listed price by itself creates no ap
 | --- | --- |
 | `GET /health` | Process liveness and mode. This endpoint does not probe the chain. |
 | `GET /ready` | Synchronise the index and read one batch through SQL. Returns 200 even on a valid empty ledger, or 503 on an unavailable dependency. |
-| `GET /api/config` | Mode, chain ID, contract addresses and any demo accounts and deployment receipts. |
+| `GET /api/config` | Mode, chain ID, contract addresses and any demo accounts and deployment receipts. In demo mode, `demoSession` identifies this temporary ledger. |
 | `GET /api/finance` | A complete [SGD statement](finance_qa/README.md) at one verified block. Unverified rows or an unavailable chain return 503 and no balances. |
 | `GET /example/entries.json` | A saved seven-batch teaching example, independent of the running chain. |
 | `GET /api/foods` | An `items` array, newest batch first, with ordered business events. |
@@ -38,13 +38,30 @@ The initial approved total is SGD 500.00. A listed price by itself creates no ap
 
 For a page, supply one integer limit from 1 to 100 and, optionally, a positive exclusive batch ID as the cursor. The database reads one extra row to detect the last page. The page query restricts history to the selected IDs. Newer registrations do not shift older pages. Separate requests can still see updates to existing batches or chain reorganisations. The classroom UI uses the full list to calculate totals for all batches.
 
-The following JSON records the buyer's order on the fourth seeded batch.
+The following JSON records the buyer's order on the fourth seeded batch in a direct, unconditional API exercise.
 
 ```json
 {"role":"buyer","method":"createOrder","args":[4,18250]}
 ```
 
 Send this once with the content type `application/json`. A rejected mined transaction returns HTTP 400 with its hash, block and gas cost. A malformed request returns 400 before execution. The server rejects payloads over 8 KiB with 413. Read failures return 503 without exposing provider credentials. Read the batch again after a network interruption before attempting another write.
+
+### A second tab or a restarted demo
+
+The same batch number can refer to another delivery after a demo restart. A buyer leaving an order open must check both the ledger and the batch again. The browser sends an extra `expected` object with its write. These values come from the ledger that the user reviewed.
+
+```js
+const expected = {
+  demoSession: config.demoSession,
+  lastEvent: batch.history.at(-1).txHash
+}
+```
+
+For registration the last event is null. The server compares the instance marker and the selected batch’s latest event under the same lock used to submit the transaction. Another batch may change independently. An outdated form gets HTTP 409 and no transaction. Reload the batch, check its label and review its history before acting. A failed contract check instead has a mined transaction and returns 400 with a hash.
+
+Direct test clients can omit the condition to exercise the contracts. Requests carrying the browser fetch metadata header `Sec-Fetch-Mode` must include it. The marker is public. This check helps a user avoid a stale submission. It does not authenticate the caller. The shared demo remains open to all, and the wallet path signs directly on the selected network.
+
+Run `python docs/view_qa/conditional_write.py` to exercise the precondition against two independent deployments.
 
 ## Sepolia and cloud deployment
 

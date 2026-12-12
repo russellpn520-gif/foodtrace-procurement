@@ -502,6 +502,12 @@ footer a {
 #tx small {
   margin-top: -9px;
 }
+#tx #field-error {
+  display: block;
+  margin-top: 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
 #tx .danger {
   min-height: 40px;
 }

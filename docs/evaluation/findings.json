@@ -1,0 +1,251 @@
+{
+  "revision": "c6cab91be3fc3d77fe4fbb1dbb6d2a39659e0405",
+  "review": {
+    "pytest": true,
+    "finance": true,
+    "accounting": true,
+    "match": true,
+    "postings": true,
+    "wallet": true,
+    "assigned": true,
+    "journey": true,
+    "consent": true,
+    "examples": true,
+    "reports": true,
+    "sequence": true,
+    "control": true,
+    "parallel": true,
+    "orders": true,
+    "pages": true
+  },
+  "pytest": 39,
+  "approval": [
+    {
+      "case": "No order",
+      "order": 0,
+      "passed": 0,
+      "actual": 0,
+      "delta": 0
+    },
+    {
+      "case": "Uninspected",
+      "order": 1,
+      "passed": 0,
+      "actual": 0,
+      "delta": 0
+    },
+    {
+      "case": "Failed inspection",
+      "order": 1,
+      "passed": 0,
+      "actual": 0,
+      "delta": 0
+    },
+    {
+      "case": "Passed, no receipt",
+      "order": 1,
+      "passed": 1,
+      "actual": 0,
+      "delta": 0
+    },
+    {
+      "case": "Received, first approval",
+      "order": 1,
+      "passed": 1,
+      "actual": 1,
+      "delta": 50000
+    },
+    {
+      "case": "Already approved",
+      "order": 0,
+      "passed": 0,
+      "actual": 0,
+      "delta": 0
+    },
+    {
+      "case": "Wrong role",
+      "order": 0,
+      "passed": 0,
+      "actual": 0,
+      "delta": 0
+    }
+  ],
+  "posting": [
+    {
+      "id": "complete",
+      "deltaCents": 0,
+      "totalMatch": true,
+      "lineMatch": true,
+      "expectedMatch": true
+    },
+    {
+      "id": "reordered",
+      "deltaCents": 0,
+      "totalMatch": true,
+      "lineMatch": true,
+      "expectedMatch": true
+    },
+    {
+      "id": "substitution",
+      "deltaCents": 0,
+      "totalMatch": true,
+      "lineMatch": false,
+      "expectedMatch": false
+    },
+    {
+      "id": "duplicate",
+      "deltaCents": 0,
+      "totalMatch": true,
+      "lineMatch": false,
+      "expectedMatch": false
+    },
+    {
+      "id": "unreceived",
+      "deltaCents": 76500,
+      "totalMatch": false,
+      "lineMatch": false,
+      "expectedMatch": false
+    },
+    {
+      "id": "failed",
+      "deltaCents": 32000,
+      "totalMatch": false,
+      "lineMatch": false,
+      "expectedMatch": false
+    },
+    {
+      "id": "offset",
+      "deltaCents": 0,
+      "totalMatch": true,
+      "lineMatch": false,
+      "expectedMatch": false
+    },
+    {
+      "id": "omission",
+      "deltaCents": -18250,
+      "totalMatch": false,
+      "lineMatch": false,
+      "expectedMatch": false
+    },
+    {
+      "id": "hashes",
+      "deltaCents": 0,
+      "totalMatch": true,
+      "lineMatch": false,
+      "expectedMatch": false
+    },
+    {
+      "id": "producer",
+      "deltaCents": 0,
+      "totalMatch": true,
+      "lineMatch": false,
+      "expectedMatch": false
+    }
+  ],
+  "wallet": [
+    {
+      "method": "registerFood",
+      "block": 8,
+      "gasUsed": 256534,
+      "role": "producer",
+      "event": "FoodRegistered",
+      "tx": "0xf018467…2f2aaa"
+    },
+    {
+      "method": "createOrder",
+      "block": 9,
+      "gasUsed": 84292,
+      "role": "buyer",
+      "event": "OrderCreated",
+      "tx": "0xc0dc9b5…2f92ca"
+    },
+    {
+      "method": "inspectFood",
+      "block": 10,
+      "gasUsed": 84414,
+      "role": "inspector",
+      "event": "FoodInspected",
+      "tx": "0xe9978aa…ee5e84"
+    },
+    {
+      "method": "confirmReceipt",
+      "block": 11,
+      "gasUsed": 34798,
+      "role": "buyer",
+      "event": "ReceiptConfirmed",
+      "tx": "0x74779fc…ce576a"
+    },
+    {
+      "method": "approvePayable",
+      "block": 12,
+      "gasUsed": 87141,
+      "role": "buyer",
+      "event": "PayableApproved",
+      "tx": "0xf968c41…9d6fe2"
+    }
+  ],
+  "interface": [
+    {
+      "name": "Receiving",
+      "before": 702,
+      "after": 301,
+      "lettuce_bottom": 581,
+      "tap_ms": 291.9
+    },
+    {
+      "name": "Activity",
+      "before": 666,
+      "after": 530,
+      "lettuce_bottom": 810,
+      "tap_ms": 288.1
+    },
+    {
+      "name": "Passports",
+      "before": 874,
+      "after": 327,
+      "lettuce_bottom": 751,
+      "tap_ms": 299.9
+    }
+  ],
+  "a320_ms": 289.7,
+  "deployment_check": {
+    "checkedUTC": "2026-12-12 18:11:53",
+    "routes_by_layout_and_width": 54,
+    "assets": 14,
+    "status": "ready",
+    "business_events": 12,
+    "approved_cents": 50000,
+    "block": 18
+  },
+  "direct_mango": [
+    {
+      "blockNumber": 19,
+      "event": "FoodRegistered"
+    },
+    {
+      "blockNumber": 20,
+      "event": "OrderCreated"
+    },
+    {
+      "blockNumber": 21,
+      "event": "FoodInspected"
+    },
+    {
+      "blockNumber": 22,
+      "event": "ReceiptConfirmed"
+    },
+    {
+      "blockNumber": 23,
+      "event": "PayableApproved"
+    }
+  ],
+  "provenance": {
+    "review": "Local check groups, test report, pages 1 and 10",
+    "approval": "docs/control_study/decisions.csv, hypothetical comparisons hold authorisation and repeat checks constant",
+    "posting": "docs/posting_cases/posting-cases.json, ten saved proposals",
+    "wallet": "docs/wallet_qa/sprint2/README.md, local extension run, abbreviated transaction hashes",
+    "interface": "docs/view_qa/receiving.md and Test_Report.pdf, page 8. Distances in CSS pixels. Tap intervals are independent development observations.",
+    "direct_mango": "b-steps.png, the direct route without prior lettuce reverts",
+    "deployment_check": "Test_Report.pdf, page 10, point-in-time observation only"
+  }
+}

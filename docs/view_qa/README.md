@@ -1,5 +1,7 @@
 # FoodTrace browser walkthrough
 
+The [receiving study](receiving.md) shows the mobile layout and the actions recorded after a second tap. To test concurrent writes and restarted instances, run `python docs/view_qa/restart.py` with the same browser dependencies. The test opens two temporary in-memory chains and a loopback HTTP listener. It does not contact a public deployment.
+
 [Recorded result](replay.json) shows **49 of 49 checkpoints passed at each viewport**. The same journey runs at 320 × 844 and 390 × 844 with emulated touch, then at 1440 × 900 with a mouse. These are repeated UI checks, separate from the pytest suite and the wallet integration test.
 
 ## Reproduce

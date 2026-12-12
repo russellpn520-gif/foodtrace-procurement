@@ -1,0 +1,266 @@
+{
+  "testedCommit": "c6cab91be3fc3d77fe4fbb1dbb6d2a39659e0405",
+  "release": {
+    "readOnlyScan": {
+      "head": 18,
+      "axeVersion": "4.14.1",
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "viewportHeights": {
+        "1440": 900,
+        "768": 1024,
+        "390": 844
+      },
+      "loads": 45,
+      "observations": 63,
+      "documentOverflows": 0,
+      "pageErrors": 0,
+      "confirmedViolations": 0,
+      "incompleteContrastNodes": {
+        "a-1440-example": 1,
+        "a-1440-example-checked": 1,
+        "a-1440-example-corrected": 2,
+        "a-1440-home": 4,
+        "c-1440-example": 3,
+        "c-1440-example-checked": 3,
+        "c-1440-example-corrected": 6,
+        "c-1440-home": 2,
+        "c-768-home": 3,
+        "c-390-home": 6
+      },
+      "positionsCssPx": {
+        "a-1440": {
+          "blueberryTop": 326,
+          "lettuceBottom": 529,
+          "receiveTop": 355,
+          "receiveHeight": 44
+        },
+        "b-1440": {
+          "blueberryTop": 324,
+          "lettuceBottom": 519,
+          "receiveTop": 349,
+          "receiveHeight": 44
+        },
+        "c-1440": {
+          "blueberryTop": 361,
+          "lettuceBottom": 688,
+          "receiveTop": 412,
+          "receiveHeight": 44
+        },
+        "a-768": {
+          "blueberryTop": 382,
+          "lettuceBottom": 584,
+          "receiveTop": 410,
+          "receiveHeight": 44
+        },
+        "b-768": {
+          "blueberryTop": 656,
+          "lettuceBottom": 857,
+          "receiveTop": 684,
+          "receiveHeight": 44
+        },
+        "c-768": {
+          "blueberryTop": 349,
+          "lettuceBottom": 676,
+          "receiveTop": 400,
+          "receiveHeight": 44
+        },
+        "a-390": {
+          "blueberryTop": 301,
+          "lettuceBottom": 581,
+          "receiveTop": 376,
+          "receiveHeight": 44
+        },
+        "b-390": {
+          "blueberryTop": 530,
+          "lettuceBottom": 810,
+          "receiveTop": 605,
+          "receiveHeight": 44
+        },
+        "c-390": {
+          "blueberryTop": 327,
+          "lettuceBottom": 751,
+          "receiveTop": 484,
+          "receiveHeight": 44
+        }
+      }
+    },
+    "separateJourneyRuns": [
+      {
+        "viewport": [
+          320,
+          844
+        ],
+        "touch": true,
+        "passed": 49
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "touch": true,
+        "passed": 49
+      },
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "touch": false,
+        "passed": 49
+      }
+    ],
+    "separateConsentRun": {
+      "batch": "FT-003",
+      "writes": [
+        "confirmReceipt",
+        "approvePayable"
+      ],
+      "repeatedTapMs": 291,
+      "passed": true
+    }
+  },
+  "earlierDevelopmentOnly": {
+    "layout": {
+      "scriptSha256": "2b3ced8205d9b3807aa7d215b256e7fbc7a27dc54c334489d1522339d36dfc31",
+      "FT003TopAt390": {
+        "a": 702,
+        "b": 666,
+        "c": 874
+      }
+    },
+    "unprotected": {
+      "appJsSha256": "c692a5894b7710f6d3c009532f887ade9dd5518c15a9bd8e4aa293edf3c21acb",
+      "view": "a390",
+      "elapsedBeforeTap2Ms": 291,
+      "before": {
+        "batch": 3,
+        "status": "Passed",
+        "approved": false,
+        "eventCount": 3
+      },
+      "after": {
+        "batch": 3,
+        "status": "Received",
+        "approved": true,
+        "eventCount": 5
+      },
+      "eventsAdded": [
+        "ReceiptConfirmed",
+        "PayableApproved"
+      ]
+    },
+    "dialogOverlap": {
+      "appJsSha256": "141cf5b80355e66061220354fcc018e27e24e673dea17d26aa45e84a35428047",
+      "view": "a390",
+      "point": [
+        294,
+        603
+      ],
+      "firstPairIntervalMs": 293.1,
+      "afterTwoTaps": {
+        "batch": 3,
+        "status": "Received",
+        "approved": false,
+        "eventCount": 4
+      },
+      "afterFourTaps": {
+        "batch": 3,
+        "status": "Received",
+        "approved": true,
+        "eventCount": 5
+      }
+    },
+    "guardedOpening": {
+      "appJsSha256": "bfcf903835953726b47538e0ed64c183485b9f8c917906fb45b1f3b770b5dcfe",
+      "viewsCssSha256": "be695607e06ca2a767eb5e0c9543fafdaaadd5e37d3d691f2163ec06142672c7",
+      "runs": {
+        "a390": {
+          "point": [
+            294,
+            603
+          ],
+          "intervalMs": 297.8,
+          "eventCount": 3
+        },
+        "b390": {
+          "point": [
+            294,
+            603
+          ],
+          "intervalMs": 292.6,
+          "eventCount": 3
+        },
+        "c390": {
+          "point": [
+            294,
+            603
+          ],
+          "intervalMs": 299.6,
+          "eventCount": 3
+        },
+        "a320": {
+          "point": [
+            227,
+            603
+          ],
+          "intervalMs": 296.3,
+          "eventCount": 3
+        }
+      }
+    },
+    "guardedReceipt": {
+      "appJsSha256": "bfcf903835953726b47538e0ed64c183485b9f8c917906fb45b1f3b770b5dcfe",
+      "viewsCssSha256": "8d8b85ad6ee470f9e30a29d66a3533822e218a2843d11210c14c741d85b84a2a",
+      "runs": {
+        "a390": {
+          "intervalMs": 291.9,
+          "eventsAdded": [
+            "ReceiptConfirmed"
+          ],
+          "approved": false,
+          "staleTabPosts": 0
+        },
+        "b390": {
+          "intervalMs": 288.1,
+          "eventsAdded": [
+            "ReceiptConfirmed"
+          ],
+          "approved": false,
+          "staleTabPosts": 0
+        },
+        "c390": {
+          "intervalMs": 299.9,
+          "eventsAdded": [
+            "ReceiptConfirmed"
+          ],
+          "approved": false,
+          "staleTabPosts": 0
+        },
+        "a320": {
+          "intervalMs": 289.7,
+          "eventsAdded": [
+            "ReceiptConfirmed"
+          ],
+          "approved": false,
+          "staleTabPosts": 0
+        }
+      }
+    }
+  },
+  "sourceSha256": {
+    "static/app.js": "1852c0f3f40a9e45d8f0e6c4eb0b5f19490532ddf40e09b59f7caf416d9c0c74",
+    "static/views.js": "d7bc2db21eb86dd6763700375a51c3915136ff081b3ad32c1e4eeb5de2595408",
+    "static/views.css": "3d06c67bb224407e13770c51b13cf83792480d2d16be6f97c22aedd14b171049",
+    "static/style.css": "e501cb60db5f8b8f1594c6733c92bd98196e29a9b5b71e5641c3441012675393",
+    "templates/index.html": "97af0631d0ea0d9bc201ce5a95e68d666fcf265bba446bb99be0b4902f6993bb",
+    "docs/view_qa/consent.py": "c83f5bb4d04d860c61a545366ff2468c1d0612d570154f47b11715544c387b1b",
+    "docs/view_qa/view_smoke.py": "8d076ce5721baf9617d927ec5352a0d8560fb12aa8abfe8b4f2768c77531ab06"
+  }
+}

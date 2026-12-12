@@ -1,5 +1,7 @@
 # Browser signing evidence
 
+Start with [the S$500 mango order](sprint2/README.md). Three MetaMask accounts signed at blocks 8–12 on an isolated Anvil network. The examples below come from earlier deployments, each with its own block and batch numbers.
+
 ## MetaMask on local Anvil
 
 The official MetaMask 13.61.0 extension signed transactions inside an isolated Chromium profile. Anvil 1.7.1 ran a private development chain with ID 31337. Its test addresses and balances are synthetic. The extension's external safety check was unavailable in the offline fixture. No real wallet profile, public network or real funds were used.
@@ -8,9 +10,9 @@ The official MetaMask 13.61.0 extension signed transactions inside an isolated C
 
 | Test batch | Blocks | Gas | Evidence |
 | --- | --- | --- | --- |
-| FT-001 Pear | 7–11 | 547,155 | [First run](verified-anvil.json) using revision 5190e3e, shown in the slides |
+| FT-001 Pear | 7–11 | 547,155 | [First run](verified-anvil.json) using revision 5190e3e |
 | FT-002 Strawberry | 12–16 | 530,127 | [Intermediate run](verified-anvil-second.json) during a UI change. A stale local copy of views.js required a refresh after registration. |
-| FT-003 Mango | 17–21 | 530,079 | [Full repeat](verified-anvil-final.json) on revision 6f16b73, including the current view switcher, without a refresh |
+| FT-003 Mango | 17–21 | 530,079 | [Full repeat](verified-anvil-final.json) on revision 6f16b73 without a refresh |
 
 Each order was for S$500. An approval records a payable. No contractual currency transfer takes place. The public Render demonstration, this local Anvil run and the Python benchmark are different ledgers. Batch numbers are local to each deployment.
 

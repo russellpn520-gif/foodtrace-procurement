@@ -48,7 +48,9 @@ function operationId() {
   const ids = q.getAll('id');
   if (!ids.length) return null;
   const id = Number(ids[0]);
-  return ids.length === 1 && /^[0-9]+$/.test(ids[0]) && Number.isSafeInteger(id) && id > 0 ? id : NaN;
+  return ids.length === 1 && /^[0-9]+$/.test(ids[0]) && Number.isSafeInteger(id) && id > 0
+    ? id
+    : NaN;
 }
 let pick = operationId(),
   receipt = null;
@@ -65,7 +67,8 @@ const code = (s, type = 'tx') =>
   C.mode === 'sepolia' && type !== 'order'
     ? `<a class="hash link" rel="noopener" target="_blank" href="https://sepolia.etherscan.io/${type}/${esc(s)}">${esc(s)} ↗</a>`
     : `<span class="hash">${esc(s)}</span>`;
-const title = (a, b, c = '') => `<div class="row title"><div><h1>${a}</h1><p>${b}</p></div>${c}</div>`;
+const title = (a, b, c = '') =>
+  `<div class="row title"><div><h1>${a}</h1><p>${b}</p></div>${c}</div>`;
 function toast(s, err = false) {
   const n = $('#notice');
   n.textContent = s;
@@ -86,7 +89,11 @@ async function req(path, data) {
   const r = await fetch(
     path,
     data
-      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
+      ? {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        }
       : {},
   );
   const j = await r.json();
@@ -189,7 +196,13 @@ async function connect() {
   manage();
 }
 async function submit(method, args) {
-  if (demo) return req('/api/demo/tx', { method, args, role });
+  if (demo) {
+    const expected = {
+      demoSession: C.demoSession,
+      lastEvent: method === 'registerFood' ? null : selectedBatch()?.history.at(-1)?.txHash,
+    };
+    return req('/api/demo/tx', { method, args, role, expected });
+  }
   const settle = ['createOrder', 'approvePayable'].includes(method);
   const abi = (await req('/static/abi/' + (settle ? 'Settlement' : 'FoodTrace') + '.json')).abi;
   const target = new ethers.Contract(settle ? C.settlementAddress : C.foodAddress, abi, signer);
@@ -243,7 +256,7 @@ function actions(f) {
   if (!f.amountCents)
     return `<form id="tx" class="stack action" data-method="createOrder">${input('amount', 'Order amount (SGD)', 'type="number" min="0.01" step="0.01" max="9999999999.99" placeholder="0.00"')}<small>The amount is fixed once the order is recorded.</small><button class="primary">Record order</button></form>`;
   if (f.status === 'Pending')
-    return `<form id="tx" class="stack action" data-method="inspectFood"><label>Inspection result<select name="result" required><option value="" disabled selected>Choose Pass or Fail</option><option value="pass">Pass</option><option value="fail">Fail</option></select></label>${input('note', 'Inspection note', 'maxlength="120" placeholder="Summarise the check"')}<button class="primary">Submit inspection</button></form>`;
+    return `<form id="tx" class="stack action" data-method="inspectFood"><label>Inspection result<select name="result" required><option value="" disabled selected>Choose Pass or Fail</option><option value="pass">Pass</option><option value="fail">Fail</option></select></label>${input('note', 'Inspection note (public)', 'maxlength="120" placeholder="Summarise the check"')}<button class="primary">Submit inspection</button></form>`;
   if (f.status === 'Passed')
     return (
       '<form id="tx" class="stack action" data-method="confirmReceipt" data-review="yes"><p>Check the delivery against ' +
@@ -406,6 +419,27 @@ function sameBatch(a, b) {
     a.history.every((e, i) => e.txHash === b.history[i]?.txHash)
   );
 }
+function fieldError(form, name, message) {
+  const field = form.elements.namedItem(name);
+  const hint = document.createElement('small');
+  hint.id = 'field-error';
+  hint.className = 'bad';
+  hint.setAttribute('role', 'alert');
+  hint.textContent = message;
+  field.after(hint);
+  field.setAttribute('aria-invalid', 'true');
+  field.setAttribute('aria-describedby', hint.id);
+  field.focus();
+  form.addEventListener(
+    'input',
+    () => {
+      hint.remove();
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    },
+    { once: true },
+  );
+}
 async function onTx(e) {
   e.preventDefault();
   if (busy) return;
@@ -413,6 +447,23 @@ async function onTx(e) {
     m = e.submitter?.dataset.attempt || form.dataset.method,
     v = Object.fromEntries(new FormData(form));
   let args = [pick];
+  // HTML maxlength counts code units. Solidity checks the number of UTF-8 bytes.
+  const invalid = form.querySelector('[aria-invalid="true"]');
+  if (invalid) return invalid.focus();
+  for (const [field, limit] of [
+    ['name', 96],
+    ['origin', 96],
+    ['note', 192],
+  ]) {
+    if (!v[field]) continue;
+    const size = new TextEncoder().encode(v[field].trim()).length;
+    if (size > limit)
+      return fieldError(
+        form,
+        field,
+        'Shorten this entry. It uses ' + size + ' of ' + limit + ' allowed UTF-8 bytes.',
+      );
+  }
   if (m === 'registerFood') {
     if (!v.ref.trim() || !v.name.trim() || !v.origin.trim())
       return toast('Please complete all fields.', true);
@@ -424,6 +475,21 @@ async function onTx(e) {
       demo ? C.accounts.inspector : v.inspector.trim(),
       ethers.id(v.ref.trim().toUpperCase()),
     ];
+    const producer = demo ? C.accounts.producer : account;
+    const previous = items.find(
+      (f) =>
+        f.producer.toLowerCase() === producer.toLowerCase() &&
+        f.buyer.toLowerCase() === args[3].toLowerCase() &&
+        f.orderHash === args[5],
+    );
+    if (previous)
+      return fieldError(
+        form,
+        'ref',
+        'This order reference is already used for ' +
+          fmt(previous.id) +
+          '. Check the purchase order.',
+      );
   } else if (m === 'createOrder') args.push(Math.round(Number(v.amount) * 100));
   else if (m === 'inspectFood') {
     if (!['pass', 'fail'].includes(v.result)) return toast('Choose Pass or Fail.', true);
@@ -442,7 +508,7 @@ async function onTx(e) {
   (e.submitter || form.querySelector('button')).textContent = 'Awaiting confirmation…';
   let r;
   try {
-    if (form.dataset.review) {
+    if (form.dataset.review || (demo && ['createOrder', 'inspectFood'].includes(m))) {
       const reviewed = selectedBatch(),
         current = await req('/api/finance');
       const row = current.rows.find((item) => item.id === pick);
@@ -469,26 +535,60 @@ async function onTx(e) {
     pick = r.id;
     fresh = false;
     syncOperationUrl();
-    items = (await req('/api/foods')).items;
-    const f = items.find((b) => b.id === pick);
+    const latest = await req('/api/foods');
+    const f = latest.items.find((b) => b.id === pick);
+    if (
+      (demo && latest.demoSession !== C.demoSession) ||
+      !f?.history.some((event) => event.txHash === r.txHash)
+    ) {
+      throw Error('The current ledger does not show this transaction.');
+    }
+    items = latest.items;
     if (demo) role = chooseRole(f);
     receipt = {
       ...r,
       msg: label[
         Object.keys(label)[
-          ['registerFood', 'createOrder', 'inspectFood', 'confirmReceipt', 'approvePayable'].indexOf(m)
+          [
+            'registerFood',
+            'createOrder',
+            'inspectFood',
+            'confirmReceipt',
+            'approvePayable',
+          ].indexOf(m)
         ]
       ],
     };
     manage();
   } catch (err) {
-    if (err.txHash || r) {
+    if (err.stale) {
+      main.innerHTML =
+        '<p role="alert">The record changed. <a class="link" href="">Reload the batch</a> and check the details before continuing.</p>';
+      return;
+    }
+    if (r) {
+      main.innerHTML =
+        '<section role="alert" class="stack"><h2>Check the transaction before retrying</h2>' +
+        '<p>The transaction was mined, but this page could not verify the updated batch.</p>' +
+        code(r.txHash) +
+        '<a class="link" href="">Reload the batch</a></section>';
+      return;
+    }
+    if (err.txHash) {
       receipt = {
-        ...(r || err),
-        failed: !r,
-        msg: r ? 'Transaction confirmed. Reload to refresh the index.' : err.message,
+        ...err,
+        failed: true,
+        msg: err.message,
       };
       manage();
+      // Keep the draft on a mined rejection, including a competing registration.
+      const retry = $('#tx');
+      if (retry?.dataset.method === m) {
+        for (const [name, value] of Object.entries(v)) {
+          const field = retry.elements.namedItem(name);
+          if (field) field.value = value;
+        }
+      }
     } else {
       warn(err);
       (e.submitter || form.querySelector('button')).textContent = form.dataset.review
@@ -528,7 +628,8 @@ async function setup() {
     try {
       const w = await wallet(true),
         addr = await w.getAddress();
-      if (state.admin && state.admin !== addr) throw Error('Reconnect the deploying administrator.');
+      if (state.admin && state.admin !== addr)
+        throw Error('Reconnect the deploying administrator.');
       const food = await req('/static/abi/FoodTrace.json');
       if (grant) {
         if (!state.bound) throw Error('Complete all three deployment steps first.');

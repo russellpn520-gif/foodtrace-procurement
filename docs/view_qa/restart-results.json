@@ -1,0 +1,189 @@
+{
+  "chromium": "158.0.8127.108",
+  "distinctSessions": true,
+  "sha256": {
+    "app.py": "9edc3ca67c6b049415797f8d3487ef33177866de450ecd35eddee032c9b70937",
+    "ledger.py": "14b3dcc4ef0aa7ff6736ae66850d3e248dc395e5b90dc353c40f7c6efd243a94",
+    "projection.py": "fff2b990d1931c5d6929ccdf897c5cfdde492d9b6b7ae055024733534f06b1c0",
+    "static/app.js": "de20a0cbb66e13edaea010712cc1f766805836b107a85f23fbfba04162f083c1",
+    "static/style.css": "e482f1e31d7ba468ee10b27b6b0e8a37c88e135e47dfea26ba7598fb385fdb6d"
+  },
+  "cases": [
+    {
+      "case": "before-submit",
+      "batch": 5,
+      "method": "createOrder",
+      "http": [],
+      "visible": [
+        "changed"
+      ],
+      "blocks": 0,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "before-submit",
+      "batch": 6,
+      "method": "inspectFood",
+      "http": [],
+      "visible": [
+        "changed"
+      ],
+      "blocks": 0,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "before-submit",
+      "batch": 7,
+      "method": "confirmReceipt",
+      "http": [],
+      "visible": [
+        "changed"
+      ],
+      "blocks": 0,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "before-submit",
+      "batch": 8,
+      "method": "approvePayable",
+      "http": [],
+      "visible": [
+        "changed"
+      ],
+      "blocks": 0,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "after-read",
+      "batch": 9,
+      "method": "createOrder",
+      "http": [
+        409
+      ],
+      "visible": [
+        "reload"
+      ],
+      "blocks": 0,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "after-read",
+      "batch": 10,
+      "method": "inspectFood",
+      "http": [
+        409
+      ],
+      "visible": [
+        "reload"
+      ],
+      "blocks": 0,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "after-read",
+      "batch": 11,
+      "method": "confirmReceipt",
+      "http": [
+        409
+      ],
+      "visible": [
+        "reload"
+      ],
+      "blocks": 0,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "after-read",
+      "batch": 12,
+      "method": "approvePayable",
+      "http": [
+        409
+      ],
+      "visible": [
+        "reload"
+      ],
+      "blocks": 0,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "concurrent",
+      "batch": 5,
+      "method": "createOrder",
+      "http": [
+        200,
+        409
+      ],
+      "visible": [
+        "confirmed",
+        "reload"
+      ],
+      "blocks": 1,
+      "events": [
+        "OrderCreated"
+      ],
+      "passed": true
+    },
+    {
+      "case": "concurrent",
+      "batch": 6,
+      "method": "inspectFood",
+      "http": [
+        200,
+        409
+      ],
+      "visible": [
+        "confirmed",
+        "reload"
+      ],
+      "blocks": 1,
+      "events": [
+        "FoodInspected"
+      ],
+      "passed": true
+    },
+    {
+      "case": "concurrent",
+      "batch": 7,
+      "method": "confirmReceipt",
+      "http": [
+        200,
+        409
+      ],
+      "visible": [
+        "confirmed",
+        "reload"
+      ],
+      "blocks": 1,
+      "events": [
+        "ReceiptConfirmed"
+      ],
+      "passed": true
+    },
+    {
+      "case": "concurrent",
+      "batch": 8,
+      "method": "approvePayable",
+      "http": [
+        200,
+        409
+      ],
+      "visible": [
+        "confirmed",
+        "reload"
+      ],
+      "blocks": 1,
+      "events": [
+        "PayableApproved"
+      ],
+      "passed": true
+    }
+  ]
+}

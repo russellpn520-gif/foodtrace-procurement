@@ -69,6 +69,11 @@ jobs:
 
       - name: Separate receipt and approval during repeated taps
         run: python docs/view_qa/consent.py
+      - name: Protect old forms and recover from interrupted reads
+        run: |
+          python docs/view_qa/conditional_write.py
+          python docs/view_qa/restart.py
+          python docs/view_qa/recovery.py
       - name: Verify the posting exercise, accounts and printed evidence
         run: |
           python docs/posting_cases/browser.py

@@ -2,6 +2,7 @@
 
 import os
 import threading
+from uuid import uuid4
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -32,6 +33,9 @@ def create_app(overrides=None):
     service.extensions.update(ledger=ledger, projection=projection)
     # PyEVM is shared in demo mode. Also serialize overlapping SQL index refreshes.
     lock = threading.RLock()
+    # A restarted demo can reissue both a batch number and a transaction hash.
+    # A public instance marker separates those ledgers. It is not a credential.
+    demo_session = uuid4().hex if ledger.mode == "demo" else None
 
     @service.get("/")
     @service.get("/manage")
@@ -65,7 +69,10 @@ def create_app(overrides=None):
 
     @service.get("/api/config")
     def public_config():
-        return jsonify(ledger.public_config())
+        config = ledger.public_config()
+        if demo_session is not None:
+            config["demoSession"] = demo_session
+        return jsonify(config)
 
     @service.get("/api/finance")
     def finance_statement():
@@ -81,7 +88,10 @@ def create_app(overrides=None):
         # Preserve the complete classroom ledger unless a page was requested.
         if "limit" not in request.args and "before" not in request.args:
             with lock:
-                return jsonify(items=projection.read())
+                result = {"items": projection.read()}
+                if demo_session is not None:
+                    result["demoSession"] = demo_session
+                return jsonify(result)
 
         def number(key, maximum):
             values = request.args.getlist(key)
@@ -108,12 +118,35 @@ def create_app(overrides=None):
         return jsonify(rows[0])
 
     if ledger.mode == "demo":
+        def still_current(payload):
+            expected = payload.get("expected")
+            if not isinstance(expected, dict) or expected.get("demoSession") != demo_session:
+                return False
+            if payload.get("method") == "registerFood":
+                return expected.get("lastEvent") is None
+            args = payload.get("args")
+            if not isinstance(args, list) or not args or type(args[0]) is not int:
+                return False
+            if not 0 < args[0] <= 2**53 - 1:
+                return False
+            rows = projection.read(args[0])
+            if not rows or not rows[0]["history"]:
+                return False
+            return expected.get("lastEvent") == rows[0]["history"][-1]["txHash"]
+
         @service.post("/api/demo/tx")
         def demo_tx():
             payload = request.get_json(silent=True)
             if not isinstance(payload, dict):
                 raise InvalidRequest("Send a JSON object containing role, method and args.")
             with lock:
+                # Check and submit under the same lock. Direct contract exercises
+                # may omit the precondition. The demo browser sends it on every write.
+                if ("expected" in payload or request.headers.get("Sec-Fetch-Mode")) and not still_current(payload):
+                    return jsonify(
+                        stale=True,
+                        error="The record changed. Reload the batch and check the details.",
+                    ), 409
                 # Commit on the EVM first. The next GET catches up from its receipt.
                 return jsonify(ledger.submit(payload.get("role"), payload.get("method"), payload.get("args")))
 

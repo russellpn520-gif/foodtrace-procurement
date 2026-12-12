@@ -245,8 +245,13 @@ def exercise(browser, server, view, width, output):
         page.locator("#retry").click()
         amounts(page, "0.00", "1,265.00", "0.00")
         assert not blocked and not errors, (blocked, errors)
-        assert writes == [{"role": "buyer", "method": method, "args": [3]}
-                          for method in ("confirmReceipt", "approvePayable")], writes
+        session = app.test_client().get("/api/config").get_json()["demoSession"]
+        history = next(r for r in final["rows"] if r["id"] == 3)["history"]
+        assert writes == [
+            {"role": "buyer", "method": method, "args": [3],
+             "expected": {"demoSession": session, "lastEvent": history[j]["txHash"]}}
+            for j, method in enumerate(("confirmReceipt", "approvePayable"), start=2)
+        ], writes
         assert ledger.w3.eth.block_number == first["scope"]["head"] + 2
         print(f"PASS {key} | {pages} A4 pages | {final['checkedEvents']} transaction hashes", flush=True)
     except Exception:

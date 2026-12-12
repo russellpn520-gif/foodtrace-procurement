@@ -1,0 +1,285 @@
+{
+  "testedCommit": "c6cab91be3fc3d77fe4fbb1dbb6d2a39659e0405",
+  "network": "local Anvil",
+  "chainId": 31337,
+  "contracts": {
+    "registry": "0x700b6A60ce7EaaEA56F065753d8dcB9653dbAD35",
+    "settlement": "0xA15BB66138824a1c7167f5E85b957d04Dd34E468"
+  },
+  "administrator": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+  "setup": [
+    {
+      "block": 1,
+      "method": "deploy FoodTrace",
+      "txHash": "0x7f44207528235ea1b3deafccc287345b81222e14cc73afd602918e96c5ecd04f",
+      "receiptStatus": 1
+    },
+    {
+      "block": 2,
+      "method": "deploy Settlement",
+      "txHash": "0x715d68d47384d71674b64d6a2b3b44a86aa8a1ced718d8f5647858f5d8f32653",
+      "receiptStatus": 1
+    },
+    {
+      "block": 3,
+      "method": "bindSettlement",
+      "txHash": "0x693111aa6807408590053b0570e36cd94ac3cf6662b6dd17ee450a4f3384085b",
+      "receiptStatus": 1,
+      "target": "0xA15BB66138824a1c7167f5E85b957d04Dd34E468"
+    },
+    {
+      "block": 4,
+      "method": "setRole",
+      "txHash": "0x231a846fafdd63cb436c29533c57d8f64baa655fdecb79af6983c024104c2629",
+      "receiptStatus": 1,
+      "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "role": 1
+    },
+    {
+      "block": 5,
+      "method": "setRole",
+      "txHash": "0xac0ce3cc74c94cd4b855bdb6522f97ce21c269e5dbcf6d9f0023046011ce6872",
+      "receiptStatus": 1,
+      "account": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "role": 2
+    },
+    {
+      "block": 6,
+      "method": "setRole",
+      "txHash": "0x2ee86d6d081f93a42336f1ec78da1de8864e03701d74385eef1d34fc5c8dc427",
+      "receiptStatus": 1,
+      "account": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "role": 3
+    },
+    {
+      "block": 7,
+      "method": "setRole",
+      "txHash": "0x82aeb932af3355b848272d0bdfd67e55f96cc7e9831ab9bc20819e24918cc02d",
+      "receiptStatus": 1,
+      "account": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "role": 3
+    }
+  ],
+  "batch": {
+    "id": 1,
+    "name": "Mango",
+    "orderHash": "0x9c8ab370f658200647cd251bb099c27561a512811c9021d2ce30d4c70c7d864a",
+    "producer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "inspector": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "buyer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "amountCents": 50000,
+    "approved": true
+  },
+  "transactions": [
+    {
+      "block": 8,
+      "blockHash": "0xaeda0d6da4b8af68221f13bf148d61f1f5d7339cc71eb4ae0e91f16911eea6c2",
+      "txHash": "0xf018467f4a3702a096e184003421203e7caff89249b6dbfb18e5a8d91e2f2aaa",
+      "role": "producer",
+      "recoveredSigner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "nonce": 0,
+      "to": "0x700b6A60ce7EaaEA56F065753d8dcB9653dbAD35",
+      "method": "registerFood",
+      "receiptStatus": 1,
+      "event": "FoodRegistered",
+      "gasUsed": 256534,
+      "amountTransferredWei": "0",
+      "orderCentsAfter": 0,
+      "approvedAfter": false,
+      "txHashMatchesSignedPayload": true,
+      "recoveredSignerMatchesRole": true,
+      "historyMatchesApiAndBrowser": true,
+      "historyMatchesFinanceExport": true
+    },
+    {
+      "block": 9,
+      "blockHash": "0xb50e6a945d04d7fae9423a3e3ba08f47763d61d3223e5f6dd465f01ca01949ae",
+      "txHash": "0xc0dc9b525634100da41f802045d21bbcafe3940f40c10085185ba6c3592f92ca",
+      "role": "buyer",
+      "recoveredSigner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "nonce": 0,
+      "to": "0xA15BB66138824a1c7167f5E85b957d04Dd34E468",
+      "method": "createOrder",
+      "receiptStatus": 1,
+      "event": "OrderCreated",
+      "gasUsed": 84292,
+      "amountTransferredWei": "0",
+      "orderCentsAfter": 50000,
+      "approvedAfter": false,
+      "txHashMatchesSignedPayload": true,
+      "recoveredSignerMatchesRole": true,
+      "historyMatchesApiAndBrowser": true,
+      "historyMatchesFinanceExport": true
+    },
+    {
+      "block": 10,
+      "blockHash": "0x39c4841614196ba5f023345ba1548c01bb6ccd8a0746ea478f6ddadd98574608",
+      "txHash": "0xe9978aa819013d6cb6ff290ed635d255dafdab592d71839df0e1ead00fee5e84",
+      "role": "inspector",
+      "recoveredSigner": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "nonce": 0,
+      "to": "0x700b6A60ce7EaaEA56F065753d8dcB9653dbAD35",
+      "method": "inspectFood",
+      "receiptStatus": 1,
+      "event": "FoodInspected",
+      "gasUsed": 84414,
+      "amountTransferredWei": "0",
+      "orderCentsAfter": 50000,
+      "approvedAfter": false,
+      "txHashMatchesSignedPayload": true,
+      "recoveredSignerMatchesRole": true,
+      "historyMatchesApiAndBrowser": true,
+      "historyMatchesFinanceExport": true
+    },
+    {
+      "block": 11,
+      "blockHash": "0x6253bc23b66870bfd7972dff6f0493f3d5c3db195d2f0558e15b4c2c67e10deb",
+      "txHash": "0x74779fcee9e3711b5e6a121bb940adfde08d561a880fbee90c643c0aa4ce576a",
+      "role": "buyer",
+      "recoveredSigner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "nonce": 1,
+      "to": "0x700b6A60ce7EaaEA56F065753d8dcB9653dbAD35",
+      "method": "confirmReceipt",
+      "receiptStatus": 1,
+      "event": "ReceiptConfirmed",
+      "gasUsed": 34798,
+      "amountTransferredWei": "0",
+      "orderCentsAfter": 50000,
+      "approvedAfter": false,
+      "txHashMatchesSignedPayload": true,
+      "recoveredSignerMatchesRole": true,
+      "historyMatchesApiAndBrowser": true,
+      "historyMatchesFinanceExport": true
+    },
+    {
+      "block": 12,
+      "blockHash": "0xead6dd9f35f146e8b2bf39495aab11fb0359a125645d235c662ccabffd51b93b",
+      "txHash": "0xf968c4105a6e73f82de3b9562021575f67852280132f980a65875067df9d6fe2",
+      "role": "buyer",
+      "recoveredSigner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "nonce": 2,
+      "to": "0xA15BB66138824a1c7167f5E85b957d04Dd34E468",
+      "method": "approvePayable",
+      "receiptStatus": 1,
+      "event": "PayableApproved",
+      "gasUsed": 87141,
+      "amountTransferredWei": "0",
+      "orderCentsAfter": 50000,
+      "approvedAfter": true,
+      "txHashMatchesSignedPayload": true,
+      "recoveredSignerMatchesRole": true,
+      "historyMatchesApiAndBrowser": true,
+      "historyMatchesFinanceExport": true
+    }
+  ],
+  "totalGasUsed": 547179,
+  "accounts": {
+    "blockNumber": 12,
+    "blockHash": "0xead6dd9f35f146e8b2bf39495aab11fb0359a125645d235c662ccabffd51b93b",
+    "checkedEvents": 5,
+    "currency": "SGD",
+    "approved": {
+      "amountCents": "50000",
+      "count": 1
+    },
+    "postedRow": {
+      "producer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "buyer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "orderHash": "0x9c8ab370f658200647cd251bb099c27561a512811c9021d2ce30d4c70c7d864a",
+      "batch_id": 1,
+      "amountCents": 50000,
+      "txHash": "0xf968c4105a6e73f82de3b9562021575f67852280132f980a65875067df9d6fe2"
+    }
+  },
+  "controls": {
+    "unassignedBuyer": {
+      "unassignedAccount": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "browserFormHidden": true,
+      "ethCall": "execution reverted: Assigned buyer only",
+      "heightBeforeAndAfter": 8
+    },
+    "cancelledWalletRequest": {
+      "method": "createOrder",
+      "retryEnabled": true,
+      "successfulRetryBlock": 9,
+      "unchangedFields": [
+        "block",
+        "count",
+        "orders",
+        "balanceWei",
+        "nonce"
+      ],
+      "block": 8
+    },
+    "consent": {
+      "methods": [
+        "confirmReceipt",
+        "approvePayable"
+      ],
+      "initiallyDisabled": true,
+      "enabledAfterWaitMs": 788,
+      "cancelReceiptBeforeWalletNoChange": true,
+      "cancelAtBlock": 10
+    },
+    "roleRevocation": {
+      "receipt": {
+        "method": "setRole",
+        "actor": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+        "event": "RoleAssigned",
+        "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "role": 0,
+        "block": 13,
+        "txHash": "0x44def9ed5d827e8c4a64141aa1fba15cb9242d4a6f200c5deb7d1f270bd164f9",
+        "status": 1
+      },
+      "firstReconnectRole": "producer",
+      "laterProviderHead": 13,
+      "laterProviderRole": 0,
+      "secondReconnectRole": "none",
+      "registerFormHiddenAfterReconnect": true,
+      "firstPoll": {
+        "elapsedMs": 0,
+        "nodeHead": 13,
+        "nodeRole": 0,
+        "providerHead": 12,
+        "providerRole": 1
+      },
+      "lastPoll": {
+        "elapsedMs": 12016,
+        "nodeHead": 13,
+        "nodeRole": 0,
+        "providerHead": 12,
+        "providerRole": 1
+      }
+    },
+    "separateNodeRevert": {
+      "method": "registerFood",
+      "actor": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "roleBefore": 0,
+      "txHash": "0x669ab575865b396f1f3d1b7493c870b8cfccfee010db83fc5b79d08a60d00a61",
+      "block": 14,
+      "receiptStatus": 0,
+      "logCount": 0,
+      "valueWei": "0",
+      "gasUsed": 27120,
+      "foodCountBefore": 1,
+      "foodCountAfter": 1,
+      "existingApiBatchUnchanged": true,
+      "financeRowsAndTotalsUnchanged": true,
+      "sameCallViaEthCall": "execution reverted: Producer only"
+    }
+  },
+  "separateProviderDouble": {
+    "walletCheckpoints": 14,
+    "assignmentChecks": 4
+  },
+  "sourceSha256": {
+    "contracts/FoodTrace.sol": "a3173bbd598aab3cbacb26df812469df77288022d60cccae5769d79170e489f5",
+    "contracts/Settlement.sol": "76f6f4776715cc7c02375468061e3c0ba9c7b8a2d258c166f2a622f58d24d99f",
+    "static/abi/FoodTrace.json": "29bb85fce3f0b0c748f7a54c2c395438f407a1cc1d136ddc017516f9e0d22037",
+    "static/abi/Settlement.json": "17ba72549f21c5e6cb2348fa73b3306a9a94f64eccc998c24f3fff789b21e5cb",
+    "static/app.js": "1852c0f3f40a9e45d8f0e6c4eb0b5f19490532ddf40e09b59f7caf416d9c0c74",
+    "ledger.py": "14b3dcc4ef0aa7ff6736ae66850d3e248dc395e5b90dc353c40f7c6efd243a94",
+    "finance.py": "3cf5f048ebfd99660525675e70861e665421dcbc2403b1d05624f2905c9cde61"
+  }
+}

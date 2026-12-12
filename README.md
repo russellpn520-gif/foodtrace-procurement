@@ -64,8 +64,11 @@ In **Accounts**, select **Check a list** and download the approved entries for o
 - [Amounts and histories](docs/amounts/README.md) reconcile 30 priced batches and 102 writes against an independent integer-cent calculation, including the upper limit.
 - [Simultaneous requests](docs/concurrent_orders/README.md) test whether eight approvals submitted together create only one payable. The workflow repeats the check on SQLite and a temporary PostgreSQL instance.
 - [Policy checks](docs/policy_checks/README.md) vary the caller across six batch states and check what happens after a role is revoked and restored.
+- [Read the evaluation](docs/evaluation/README.md) for the evidence behind the walkthrough, including the two Mango histories and the local timings.
 - [Control comparison](docs/control_study/README.md) replays seven preselected approval decisions. All six ineligible attempts reverted. The two simplified decision rules are hypothetical.
-- [Wallet integration](docs/wallet_qa/README.md) records five MetaMask signatures from three development accounts per order on Anvil 31337, plus 14 separate browser checkpoints using an EIP-1193 test double.
+- [Follow the S$500 Anvil order](docs/wallet_qa/sprint2/README.md). Three accounts signed five transactions in MetaMask. These local wallet records are separate from the [browser adapter tests](docs/wallet_qa/README.md).
+- [Check what a second tap does](docs/view_qa/receiving.md). A buyer can sign for the blueberries and leave the approval for later.
+- [Test two tabs and a restarted demo](docs/view_qa/restart.md). If the record changes, reload it and check the batch again before continuing. The [API guide](docs/backend.md) explains when a stale form stops without a transaction.
 - [User journey](docs/view_qa/README.md) verifies batch selection, rejection handling and switching views at three viewport sizes.
 - [Read scaling](docs/scale_study/README.md) compares single-batch and full-list responses on 4, 24 and 64 synthetic batches. The [pagination check](docs/scale_study/pages.md) recovers all 64 batches, 192 events and S$8,000 of approved orders across eight pages.
 - [Measurement script](docs/report_src/measure.py) and [archived observations](docs/report_src/observations.json) document 100 paired reads, gas use and six negative writes. Run `python docs/report_src/measure.py` for a fresh replay. The recorded source fingerprints match Git revision `3e11892`, before the optional Anvil adapter. Timings vary by machine.
