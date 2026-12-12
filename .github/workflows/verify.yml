@@ -41,6 +41,19 @@ jobs:
         run: python docs/policy_checks/run.py
       - name: Verify cursor paging across 64 batches and a later append
         run: python docs/scale_study/pages.py
+      - name: Reconcile a range of purchase amounts in integer cents
+        run: python docs/amounts/run.py
+      - name: Check simultaneous approval requests with SQLite and PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          python docs/concurrent_orders/run.py
+          bin="$(pg_config --bindir)"
+          socket="$(mktemp -d /tmp/foodtrace.XXXXXXXX)"
+          "$bin/initdb" --auth-local=peer --auth-host=reject -E UTF8 -D "$socket/db"
+          "$bin/pg_ctl" -D "$socket/db" -l "$socket/db.log" -o "-c listen_addresses='' -k $socket -p 5432" -w start
+          trap '"$bin/pg_ctl" -D "$socket/db" -m fast -w stop' EXIT
+          python docs/concurrent_orders/run.py --pg-socket "$socket"
       - name: Check browser adapter with a local EIP-1193 test double
         run: python docs/wallet_qa/wallet_smoke.py
       - name: Check assigned and unassigned wallet addresses

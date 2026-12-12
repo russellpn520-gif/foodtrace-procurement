@@ -51,6 +51,8 @@ Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.
 
 ## Additional evidence
 
+- [Amounts and histories](docs/amounts/README.md) reconcile 30 priced batches and 102 writes against an independent integer-cent calculation, including the upper limit.
+- [Simultaneous requests](docs/concurrent_orders/README.md) test whether eight approvals submitted together create only one payable. The workflow repeats the check on SQLite and a temporary PostgreSQL instance.
 - [Policy checks](docs/policy_checks/README.md) vary the caller across six batch states and check what happens after a role is revoked and restored.
 - [Control comparison](docs/control_study/README.md) replays seven preselected approval decisions. All six ineligible attempts reverted. The two simplified decision rules are hypothetical.
 - [Wallet integration](docs/wallet_qa/README.md) records five MetaMask signatures from three development accounts per order on Anvil 31337, plus 14 separate browser checkpoints using an EIP-1193 test double.

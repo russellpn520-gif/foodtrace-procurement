@@ -77,7 +77,7 @@ The Solidity contracts decide which actions are allowed. Flask serves lists and 
 
 The network key combines chain ID and both deployment addresses. Each read checks the previous block hash, fetches new logs in windows of up to 500 blocks, verifies receipts and reads changed batches at a fixed block. The cursor, histories and snapshots commit in one SQL transaction. A changed checkpoint hash triggers a rebuild for the affected contract pair. An interruption rolls back the SQL transaction. A subsequent request can retry from the last committed checkpoint.
 
-This design targets a small demonstration dataset. It indexes up to the latest observed block and can revise records after a reorganization. It does not wait for economic finality. Large deployments would need asynchronous indexing, pagination and a finality policy. Public testnet data can be read by third parties, including prices and predictable order references.
+This design targets a small demonstration dataset. It indexes up to the latest observed block and can revise records after a reorganization. It does not wait for economic finality. Large deployments would need asynchronous indexing, a dashboard that uses the paging API and a finality policy. Public testnet data can be read by third parties, including prices and predictable order references.
 
 ## Verification record
 
