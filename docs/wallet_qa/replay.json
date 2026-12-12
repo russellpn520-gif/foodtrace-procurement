@@ -1,0 +1,88 @@
+{
+  "scope": "Local EIP-1193 provider double, Flask test client and PyEVM. No live wallet or public RPC.",
+  "playwright": "1.66.0",
+  "chromium": "158.0.8127.108",
+  "actual_local_chain_id": 131277322940537,
+  "simulated_browser_chain_id": 11155111,
+  "checks": [
+    "Missing wallet is reported before any write",
+    "Wrong reported network blocks connection",
+    "Account permission refusal leaves connection available",
+    "chainChanged clears the active signer and requires reconnection",
+    "Rejected signing request produces no transaction and allows retry",
+    "registerFood mined, receipt displayed and event read back through Flask",
+    "accountsChanged clears prior signer and reconnects as buyer",
+    "createOrder mined, receipt displayed and event read back through Flask",
+    "accountsChanged clears prior signer and reconnects as inspector",
+    "inspectFood mined, receipt displayed and event read back through Flask",
+    "accountsChanged clears prior signer and reconnects as buyer",
+    "confirmReceipt mined, receipt displayed and event read back through Flask",
+    "approvePayable mined, receipt displayed and event read back through Flask",
+    "Correct roles, reference digest, exact cents and all five events verified"
+  ],
+  "forwarded_rpc_counts": {
+    "eth_call": 5,
+    "eth_blockNumber": 4,
+    "eth_estimateGas": 5,
+    "eth_sendTransaction": 5,
+    "eth_getTransactionByHash": 5,
+    "eth_getTransactionReceipt": 5
+  },
+  "browser_errors": [],
+  "outcome": {
+    "amountCents": 12995,
+    "approved": true,
+    "buyer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+    "history": [
+      {
+        "actor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+        "blockNumber": 19,
+        "event": "FoodRegistered",
+        "gasUsed": 239422,
+        "timestamp": 1797091856,
+        "txHash": "0xbf21e0a049c48809f87d6b17b3dafa16954046a221c8ea2b1ba1d6792488c440"
+      },
+      {
+        "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "blockNumber": 20,
+        "event": "OrderCreated",
+        "gasUsed": 84292,
+        "timestamp": 1797091857,
+        "txHash": "0xea4e3ad132c6957f0a148cea35d088f9c31d62a4792f4c14e81b3d72cc66e7e3"
+      },
+      {
+        "actor": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "blockNumber": 21,
+        "event": "FoodInspected",
+        "gasUsed": 84414,
+        "timestamp": 1797091858,
+        "txHash": "0xf0d3d814a198bb295ffd9c9a3f15c8ccc03e2fdb18273a0fd3301d8ae15524f8"
+      },
+      {
+        "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "blockNumber": 22,
+        "event": "ReceiptConfirmed",
+        "gasUsed": 34798,
+        "timestamp": 1797091859,
+        "txHash": "0xa1d93cabf6ef0bfc9add239eab64b0a08e909de96291d362f225410d059b6960"
+      },
+      {
+        "actor": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "blockNumber": 23,
+        "event": "PayableApproved",
+        "gasUsed": 87141,
+        "timestamp": 1797091860,
+        "txHash": "0xfc2edca2a5872aba2fd236326c3d391ce0e13da47fb710ce44f9696973069ca0"
+      }
+    ],
+    "id": 5,
+    "inspector": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+    "name": "Pear",
+    "note": "Sample passed",
+    "orderHash": "0xcaf4e1c6f8038def25fdc4c708fd33d9849e0e38c7b07038179d43675b6b8684",
+    "origin": "Singapore",
+    "producer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+    "productionDate": 1767484800,
+    "status": "Received"
+  }
+}

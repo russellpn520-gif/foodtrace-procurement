@@ -141,6 +141,7 @@ async function onTx(e){
  args=[v.name.trim(),v.origin.trim(),Date.parse(v.date+'T00:00:00Z')/1000,demo?C.accounts.buyer:v.buyer.trim(),demo?C.accounts.inspector:v.inspector.trim(),ethers.id(v.ref.trim().toUpperCase())];
  }else if(m==='createOrder')args.push(Math.round(Number(v.amount)*100));
  else if(m==='inspectFood')args.push(v.result==='pass',v.note.trim());
+ if(form.nextElementSibling?.classList.contains('note'))form.nextElementSibling.remove();
  busy=true;document.querySelectorAll('#main button,#pick').forEach(b=>b.disabled=true);(e.submitter||form.querySelector('button')).textContent='Awaiting confirmation…';
  let r;
  try{

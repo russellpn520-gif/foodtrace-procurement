@@ -14,3 +14,13 @@ node_modules/
 instance/
 *.log
 .DS_Store
+
+# Local coursework, media and editable material
+docs/*.pdf
+docs/*.pptx
+docs/*.srt
+docs/*.mp4
+docs/*.txt
+docs/*.docx
+docs/*.html
+docs/report_src/

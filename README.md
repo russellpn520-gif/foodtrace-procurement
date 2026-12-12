@@ -46,3 +46,8 @@ Built with AI assistance for implementation, debugging, research and documentati
 ## Three views, one ledger
 
 Choose **A** for an expandable [field ledger](https://foodtrace-sc6106.onrender.com/?view=a), **B** for a searchable [event console](https://foodtrace-sc6106.onrender.com/?view=b), or **C** for illustrated [batch passports](https://foodtrace-sc6106.onrender.com/?view=c). All support the same read and write workflows. The choice is per browser tab. When a demo service wakes from idle, allow a minute for startup. Other visitors can change these sample records.
+
+## Additional evidence
+
+- [Control comparison](docs/control_study/README.md) replays seven preselected approval decisions. All six ineligible attempts reverted. The two simplified decision rules are hypothetical.
+- [Wallet integration](docs/wallet_qa/README.md) covers 14 browser checkpoints and five local EVM writes with an EIP-1193 test double. These checks are separate from the 32 pytest cases.

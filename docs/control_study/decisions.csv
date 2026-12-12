@@ -1,0 +1,8 @@
+batch,case,state,actor,order_cents,approved_before,expected_allow,order_only,pass_only,order_with_role_and_repeat_checks,pass_with_role_and_repeat_checks,receipt_status,approval_events,approved_after,ledger_before_cents,ledger_after_cents,delta_cents,revert_reason,block,tx
+1,No order,Pending,buyer,0,0,0,0,0,0,0,0,0,0,50000,50000,0,Order required,29,0x60557445e159090207514f87b53e41ef405fab2218d97de757a0bda76c05191b
+2,Uninspected,Pending,buyer,50000,0,0,1,0,1,0,0,0,0,50000,50000,0,Buyer receipt required,30,0xfaa1af72603e2dfbe3b3d3ca6888fb0900930e0138bddaa2aefd2b4a4f21ed72
+3,Failed inspection,Failed,buyer,50000,0,0,1,0,1,0,0,0,0,50000,50000,0,Buyer receipt required,31,0xa97abb4d9b66e4da6583c4287228cf3112980571719322ef12d4ab3c3665e513
+4,"Passed, no receipt",Passed,buyer,50000,0,0,1,1,1,1,0,0,0,50000,50000,0,Buyer receipt required,32,0x61a855050f41b499877c08284e0a16e8518d15def312ea068009a39e59456d0e
+5,"Received, first approval",Received,buyer,50000,0,1,1,1,1,1,1,1,1,50000,100000,50000,,33,0xcdf079980d81b9452f767ef7c203459bfc5aab440ea6e917f1f464e67d2a7695
+6,Already approved,Received,buyer,50000,1,0,1,1,0,0,0,0,1,100000,100000,0,Already approved,34,0x29f5b0e379438e779849384a2cb33ee7b3b97595f88c510b5cff3b2f3ad069f9
+7,Wrong role,Received,producer,50000,0,0,1,1,0,0,0,0,0,100000,100000,0,Assigned buyer only,35,0x3a56cce7a516f07996286bee173a8a16f9ca9f5adca53497c9902b28c37b6fe3

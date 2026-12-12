@@ -54,7 +54,7 @@ function viewList(list){
    tr.lastElementChild.replaceChildren(b);
    b.onclick=e=>{e.stopPropagation();const open=b.textContent==='+';b.textContent=open?'−':'+';b.setAttribute('aria-expanded',String(open));
     if(!open){tr.nextElementSibling.remove();return}
-    tr.insertAdjacentHTML('afterend',`<tr class="inline"><td colspan="6"><div class="flex">${f.history.map(h=>`<span>${label[h.event]}<small>Block ${h.blockNumber}</small></span>`).join('<i>→</i>')}<a class="link" href="/trace?id=${f.id}">Trace ↗</a></div></td></tr>`)};
+    tr.insertAdjacentHTML('afterend',`<tr class="inline"><td colspan="6"><div class="flex">${f.history.map(h=>`<span>${label[h.event]}<small>Block ${h.blockNumber}</small></span>`).join('<i>→</i>')}<a class="link" href="/trace?id=${f.id}">Trace ↗</a><a class="link" href="/manage?id=${f.id}">Operations ↗</a></div></td></tr>`)};
   })
  }
 }

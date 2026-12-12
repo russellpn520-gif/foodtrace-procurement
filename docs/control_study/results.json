@@ -1,0 +1,237 @@
+{
+  "environment": {
+    "web3": "7.16.0",
+    "py-evm": "0.12.1b1",
+    "eth-tester": "0.13.0b1"
+  },
+  "scope": "Synthetic decision probes on local PyEVM. No currency transferred.",
+  "contracts": {
+    "FoodTrace": {
+      "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+      "tx": "0xb00e66e1eef5be607aa567a97a00e49c5050a3288844c59c9375eaad47433ec6",
+      "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+      "source_sha256_lf": "a3173bbd598aab3cbacb26df812469df77288022d60cccae5769d79170e489f5"
+    },
+    "Settlement": {
+      "address": "0x2946259E0334f33A064106302415aD3391BeD384",
+      "tx": "0x6bdc517a28a9fdf3fe3a07277bea0689c7790923b7e6e73e91e9843e7d8c85ed",
+      "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+      "source_sha256_lf": "76f6f4776715cc7c02375468061e3c0ba9c7b8a2d258c166f2a622f58d24d99f"
+    }
+  },
+  "ledger_initial_cents": 50000,
+  "ledger_final_cents": 100000,
+  "conditions": {
+    "eligible": 1,
+    "ineligible": 6
+  },
+  "decisions": {
+    "order_only": {
+      "false_allows": 5,
+      "false_allow_batches": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "duplicate_allowed": true,
+      "wrong_role_allowed": true,
+      "false_denials": 0
+    },
+    "pass_only": {
+      "false_allows": 3,
+      "false_allow_batches": [
+        4,
+        6,
+        7
+      ],
+      "duplicate_allowed": true,
+      "wrong_role_allowed": true,
+      "false_denials": 0
+    },
+    "order_with_role_and_repeat_checks": {
+      "false_allows": 3,
+      "false_allow_batches": [
+        2,
+        3,
+        4
+      ],
+      "duplicate_allowed": false,
+      "wrong_role_allowed": false,
+      "false_denials": 0
+    },
+    "pass_with_role_and_repeat_checks": {
+      "false_allows": 1,
+      "false_allow_batches": [
+        4
+      ],
+      "duplicate_allowed": false,
+      "wrong_role_allowed": false,
+      "false_denials": 0
+    },
+    "receipt_status": {
+      "false_allows": 0,
+      "false_allow_batches": [],
+      "duplicate_allowed": false,
+      "wrong_role_allowed": false,
+      "false_denials": 0
+    }
+  },
+  "probes": [
+    {
+      "batch": 1,
+      "case": "No order",
+      "state": "Pending",
+      "actor": "buyer",
+      "order_cents": 0,
+      "approved_before": 0,
+      "expected_allow": 0,
+      "order_only": 0,
+      "pass_only": 0,
+      "order_with_role_and_repeat_checks": 0,
+      "pass_with_role_and_repeat_checks": 0,
+      "receipt_status": 0,
+      "approval_events": 0,
+      "approved_after": 0,
+      "ledger_before_cents": 50000,
+      "ledger_after_cents": 50000,
+      "delta_cents": 0,
+      "revert_reason": "Order required",
+      "block": 29,
+      "tx": "0x60557445e159090207514f87b53e41ef405fab2218d97de757a0bda76c05191b"
+    },
+    {
+      "batch": 2,
+      "case": "Uninspected",
+      "state": "Pending",
+      "actor": "buyer",
+      "order_cents": 50000,
+      "approved_before": 0,
+      "expected_allow": 0,
+      "order_only": 1,
+      "pass_only": 0,
+      "order_with_role_and_repeat_checks": 1,
+      "pass_with_role_and_repeat_checks": 0,
+      "receipt_status": 0,
+      "approval_events": 0,
+      "approved_after": 0,
+      "ledger_before_cents": 50000,
+      "ledger_after_cents": 50000,
+      "delta_cents": 0,
+      "revert_reason": "Buyer receipt required",
+      "block": 30,
+      "tx": "0xfaa1af72603e2dfbe3b3d3ca6888fb0900930e0138bddaa2aefd2b4a4f21ed72"
+    },
+    {
+      "batch": 3,
+      "case": "Failed inspection",
+      "state": "Failed",
+      "actor": "buyer",
+      "order_cents": 50000,
+      "approved_before": 0,
+      "expected_allow": 0,
+      "order_only": 1,
+      "pass_only": 0,
+      "order_with_role_and_repeat_checks": 1,
+      "pass_with_role_and_repeat_checks": 0,
+      "receipt_status": 0,
+      "approval_events": 0,
+      "approved_after": 0,
+      "ledger_before_cents": 50000,
+      "ledger_after_cents": 50000,
+      "delta_cents": 0,
+      "revert_reason": "Buyer receipt required",
+      "block": 31,
+      "tx": "0xa97abb4d9b66e4da6583c4287228cf3112980571719322ef12d4ab3c3665e513"
+    },
+    {
+      "batch": 4,
+      "case": "Passed, no receipt",
+      "state": "Passed",
+      "actor": "buyer",
+      "order_cents": 50000,
+      "approved_before": 0,
+      "expected_allow": 0,
+      "order_only": 1,
+      "pass_only": 1,
+      "order_with_role_and_repeat_checks": 1,
+      "pass_with_role_and_repeat_checks": 1,
+      "receipt_status": 0,
+      "approval_events": 0,
+      "approved_after": 0,
+      "ledger_before_cents": 50000,
+      "ledger_after_cents": 50000,
+      "delta_cents": 0,
+      "revert_reason": "Buyer receipt required",
+      "block": 32,
+      "tx": "0x61a855050f41b499877c08284e0a16e8518d15def312ea068009a39e59456d0e"
+    },
+    {
+      "batch": 5,
+      "case": "Received, first approval",
+      "state": "Received",
+      "actor": "buyer",
+      "order_cents": 50000,
+      "approved_before": 0,
+      "expected_allow": 1,
+      "order_only": 1,
+      "pass_only": 1,
+      "order_with_role_and_repeat_checks": 1,
+      "pass_with_role_and_repeat_checks": 1,
+      "receipt_status": 1,
+      "approval_events": 1,
+      "approved_after": 1,
+      "ledger_before_cents": 50000,
+      "ledger_after_cents": 100000,
+      "delta_cents": 50000,
+      "revert_reason": "",
+      "block": 33,
+      "tx": "0xcdf079980d81b9452f767ef7c203459bfc5aab440ea6e917f1f464e67d2a7695"
+    },
+    {
+      "batch": 6,
+      "case": "Already approved",
+      "state": "Received",
+      "actor": "buyer",
+      "order_cents": 50000,
+      "approved_before": 1,
+      "expected_allow": 0,
+      "order_only": 1,
+      "pass_only": 1,
+      "order_with_role_and_repeat_checks": 0,
+      "pass_with_role_and_repeat_checks": 0,
+      "receipt_status": 0,
+      "approval_events": 0,
+      "approved_after": 1,
+      "ledger_before_cents": 100000,
+      "ledger_after_cents": 100000,
+      "delta_cents": 0,
+      "revert_reason": "Already approved",
+      "block": 34,
+      "tx": "0x29f5b0e379438e779849384a2cb33ee7b3b97595f88c510b5cff3b2f3ad069f9"
+    },
+    {
+      "batch": 7,
+      "case": "Wrong role",
+      "state": "Received",
+      "actor": "producer",
+      "order_cents": 50000,
+      "approved_before": 0,
+      "expected_allow": 0,
+      "order_only": 1,
+      "pass_only": 1,
+      "order_with_role_and_repeat_checks": 0,
+      "pass_with_role_and_repeat_checks": 0,
+      "receipt_status": 0,
+      "approval_events": 0,
+      "approved_after": 0,
+      "ledger_before_cents": 100000,
+      "ledger_after_cents": 100000,
+      "delta_cents": 0,
+      "revert_reason": "Assigned buyer only",
+      "block": 35,
+      "tx": "0x3a56cce7a516f07996286bee173a8a16f9ca9f5adca53497c9902b28c37b6fe3"
+    }
+  ]
+}
