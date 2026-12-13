@@ -225,7 +225,7 @@ async function openReview() {
    <span id="count-review" role="status"></span><button class="bare" id="reset-review">Clear filters</button></div>
    <div id="finance-lines"></div>
    <details class="chain-spec"><summary>Verification details</summary>${contracts(s)}
-   <p>The order amounts, decisions and signers in the index match the events from both contracts. A signer’s entry cannot prove what arrived.</p></details>
+   <p>The order amounts, decisions and assigned accounts match events from both contracts. Names, origins and production dates come from the SQL index and are not rechecked on chain for this statement. A signature cannot prove what arrived.</p></details>
    <div class="asof">${headText(s)}</div><p class="explain">Print and export include all batches at the latest verified block.</p></div>
    <div id="paper-copy"></div>`;
     $('#account-search').value = find;

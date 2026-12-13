@@ -17,7 +17,7 @@ Single-batch amounts are integer SGD cents. Aggregate `amountCents` fields are d
 
 ## What the checks cover
 
-The server synchronizes the projection under its existing lock and reads one SQL snapshot. It matches business logs to event positions, transaction hashes, assigned actors, amounts, inspection results, notes and lifecycle state. The actor comes from the contract event. This check does not independently recover signatures. Name, origin, production date, timestamp and gas come from the index and receive consistency checks.
+The server synchronizes the projection under its existing lock and reads one SQL snapshot. It matches business logs to event positions, transaction hashes, assigned actors, amounts, inspection results, notes and lifecycle state. The actor comes from the contract event. This check does not independently recover signatures. Name, origin, production date, timestamp and gas come from the index and receive consistency checks. A valid-looking change to a product name, origin or production date in SQL can pass because the statement does not reread these fields from contract storage.
 
 The first read decodes logs from the configured deployment block in windows of up to 500 blocks. An unchanged cursor reuses those logs and still checks SQL. A newer cursor extends the cache only if the old block hash remains canonical. A rollback or replacement rebuilds the evidence. Failed checks withhold all totals.
 

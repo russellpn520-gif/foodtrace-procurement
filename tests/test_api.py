@@ -12,7 +12,7 @@ from projection import batches, cursors, events
 
 @pytest.fixture(scope="module")
 def demo():
-    service = create_app({"TESTING": True, "CHAIN_MODE": "demo"})
+    service = create_app({"TESTING": True, "CHAIN_MODE": "demo", "ENABLE_SEPOLIA_SETUP": False})
     yield service
     service.extensions["projection"].engine.dispose()
 
@@ -39,6 +39,31 @@ def test_demo_config_and_liveness(client):
     assert set(public["accounts"]) == {"producer", "buyer", "inspector", "admin"}
     assert public["foodAddress"] != public["settlementAddress"]
     assert all(item["gasUsed"] > 0 for item in public["deployments"].values())
+
+
+def test_classroom_has_read_only_contract_details(client):
+    for path in ("/", "/trace", "/manage", "/review"):
+        page = client.get(path)
+        assert page.status_code == 200 and b'id="contracts"' in page.data
+        assert b"/deploy" not in page.data and b"data-local-setup" not in page.data
+    assert client.get("/deploy").status_code == 404
+    assert client.get("/deploy?view=a").status_code == 404
+
+
+def test_setup_requires_explicit_local_development(monkeypatch):
+    monkeypatch.delenv("RENDER", raising=False)
+    service = create_app({"CHAIN_MODE": "demo", "ENABLE_SEPOLIA_SETUP": True, "DATABASE_URL": ""})
+    try:
+        local = service.test_client()
+        page = local.get("/deploy", base_url="http://127.0.0.1:5000")
+        assert page.status_code == 200 and b'data-local-setup="sepolia"' in page.data
+        assert page.headers["Cache-Control"] == "no-store"
+        assert b"data-local-setup" not in local.get("/").data
+        assert local.get("/deploy", base_url="https://classroom.example").status_code == 404
+        assert local.get("/deploy", headers={"X-Forwarded-For": "192.0.2.8"}).status_code == 404
+        assert local.get("/deploy", environ_base={"REMOTE_ADDR": "192.0.2.8"}).status_code == 404
+    finally:
+        service.extensions["projection"].engine.dispose()
 
 
 def test_seeded_cases_and_sql_replay(client, demo):

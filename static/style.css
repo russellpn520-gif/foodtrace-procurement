@@ -377,9 +377,19 @@ footer {
   color: var(--muted);
   font-size: 13px;
 }
-footer a {
+footer #contracts {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-weight: 550;
   color: var(--type);
+}
+.result-note.bad:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 [hidden] {
   display: none !important;

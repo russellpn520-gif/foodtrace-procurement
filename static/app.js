@@ -107,13 +107,14 @@ async function req(path, data) {
   if (!r.ok) throw Object.assign(new Error(j.error || 'Request failed.'), j);
   return j;
 }
+const localSetup = location.pathname === '/deploy' && document.body.dataset.localSetup === 'sepolia';
 function showNetwork() {
   const d = $('#modal');
   d.className = '';
   d.setAttribute('aria-label', 'Network and contracts');
   d.innerHTML =
     `<div class="row"><h2>${networkName()} · ${C.chainId}</h2><button id="close">Close</button></div>
- <p>${demo ? 'Each role uses a disposable test account on this instance. A restart resets this ledger.' : C.mode === 'anvil' ? 'Use only a disposable local test account on chain 31337.' : 'Writes require a Sepolia wallet signature. Anyone can read the ledger.'}</p>` +
+ <p>${demo ? 'Shared test accounts reset on restart. No wallet is needed for this demo.' : C.mode === 'anvil' ? 'Use only a disposable local test account on chain 31337.' : 'Writes require a Sepolia wallet signature. Anyone can read the ledger.'}</p>` +
     ['FoodTrace', 'Settlement']
       .map((x, i) =>
         kv(
@@ -127,8 +128,7 @@ function showNetwork() {
               : ''),
         ),
       )
-      .join('') +
-    '<a class="btn spaced" href="/deploy">Sepolia setup ↗</a>';
+      .join('');
   d.showModal();
   $('#close').onclick = () => d.close();
 }
@@ -179,6 +179,8 @@ function syncOperationUrl() {
   syncSwitcher();
 }
 async function wallet(forDeployment = false) {
+  if (forDeployment ? !localSetup : !['anvil', 'sepolia'].includes(C.mode))
+    throw Error('Wallet access is unavailable here.');
   if (!window.ethereum) throw Error('Install or enable MetaMask in this browser.');
   const provider = new ethers.BrowserProvider(window.ethereum);
   await provider.send('eth_requestAccounts', []);
@@ -618,6 +620,13 @@ async function onTx(e) {
         msg: err.message,
       };
       manage();
+      const rejection = $('.result-note.bad');
+      if (rejection) {
+        rejection.setAttribute('role', 'alert');
+        rejection.tabIndex = -1;
+        rejection.focus({ preventScroll: true });
+        rejection.scrollIntoView({ block: 'nearest' });
+      }
       // Keep the draft on a mined rejection, including a competing registration.
       const retry = $('#tx');
       if (retry?.dataset.method === m) {
@@ -638,6 +647,7 @@ async function onTx(e) {
   }
 }
 async function setup() {
+  if (!localSetup) throw Error('Setup is disabled.');
   const state = JSON.parse(localStorage.getItem('foodtrace.deploy') || '{}');
   main.innerHTML =
     title(
@@ -727,14 +737,18 @@ async function start() {
   document.title = ($('nav a.active')?.textContent || 'Contracts') + ' · FoodTrace';
   $('#network').innerHTML = '<span class="dot"></span>' + networkName() + glyph('down');
   $('#network').onclick = showNetwork;
-  $('#mode').textContent = demo
-    ? 'Demo records reset on restart. No funds move.'
-    : C.mode === 'anvil'
-      ? 'Anvil · Local development chain · Test accounts only'
-      : 'Sepolia · Public testnet · No funds move';
+  $('#contracts').onclick = showNetwork;
+  $('#contracts').disabled = false;
+  $('#mode').textContent = localSetup
+    ? 'Local deployment tool · Sepolia test network'
+    : demo
+      ? 'Shared demo · No wallet needed · Records reset on restart.'
+      : C.mode === 'anvil'
+        ? 'Anvil · Local development chain · Test accounts only'
+        : 'Sepolia · Public testnet · No funds move';
   if (path === '/review') return openReview();
   if (path === '/trace') return trace();
-  if (path === '/deploy') return setup();
+  if (localSetup) return setup();
   items = (await req('/api/foods')).items;
   if (path === '/manage') {
     if (demo && !q.has('role')) role = chooseRole(selectedBatch());

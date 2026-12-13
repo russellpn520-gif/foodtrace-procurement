@@ -91,6 +91,12 @@ def run_viewport(browser, service, width, height):
         for view in "abc":
             home = f"/?view={view}"
             go(home, ".samples")
+            assert not loc('a[href="/deploy"]').count()
+            press("#contracts")
+            loc("#modal[open]").wait_for()
+            assert "No wallet is needed" in loc("#modal").inner_text()
+            assert not loc('#modal a[href="/deploy"]').count()
+            press("#close")
             check(f"Shared examples in {view}",
                   loc("body").get_attribute("data-view") == view
                   and "Shared demo" in loc(".samples").inner_text()
@@ -152,7 +158,12 @@ def run_viewport(browser, service, width, height):
         press("#tx button:last-child")
         loc(".work > .result-note.bad").wait_for()
         tomato = batch(4)
-        check("Blocked approval", len(tomato["history"]) == 3 and not tomato["approved"])
+        visible = loc(".work > .result-note.bad").evaluate(
+            """el => { const r = el.getBoundingClientRect();
+              return el === document.activeElement && r.top >= 0 && r.bottom <= innerHeight + 1;
+            }""")
+        check("Blocked approval with visible receipt",
+              visible and len(tomato["history"]) == 3 and not tomato["approved"])
 
         go("/manage?new=1&role=producer&view=c", "input[name=name]")
         for key, value in [("name", "Kiwi"), ("origin", "SG"), ("ref", "PO-FIRST-USER-02")]:

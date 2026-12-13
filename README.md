@@ -4,6 +4,8 @@ An educational procurement DApp for fresh produce. An assigned buyer can approve
 
 [Open the classroom demo](https://foodtrace-sc6106.onrender.com/) · [Sign on a disposable local chain with MetaMask](docs/local_wallet.md) · [Read the API guide](docs/backend.md)
 
+The classroom demo uses shared test accounts. Do not connect a wallet there. If a browser or wallet displays a warning, stop and use the offline video or a local copy. Allow about a minute for a cold start. The network dialog shows contract addresses and deployment receipts for inspection only.
+
 ## Run locally
 
 Use 64-bit CPython 3.10–3.12 and a clean environment. Precompiled contract artifacts and the ethers browser library are included. No RPC token, extension or database server is needed for the demo.
@@ -40,7 +42,7 @@ On Trace, use **Print batch record** to check the current state before printing.
 - [Solidity source, build and deployment](contracts/README.md). FoodTrace checks the linked order before inspection. Settlement reads the registry before creating orders or approving payables. The reference fingerprint is scoped to the producer/buyer pair. A predictable identifier can be guessed.
 - [Flask, SQL indexing and deployment](docs/backend.md). Web3.py verifies events and transaction receipts, then SQLAlchemy maintains a derived read model in SQLite or PostgreSQL.
 - [Browser](static/app.js). MetaMask signs in local Anvil and Sepolia modes. Local demo accounts are disposable, shared by visitors, and deliberately selectable. They demonstrate contract transitions, not user authentication. Only use these accounts on this temporary chain.
-- For Sepolia, follow the contract guide or use /deploy with a separate test-only wallet. The deployment tool stores public deployment notes in the browser. Set the server variables listed in .env.example and restart. The server signing route does not exist in Sepolia mode. Never commit an RPC key or share a private key.
+- For Sepolia, follow the contract guide. The optional browser setup tool is disabled by default. On a private development machine, run `python app.py` with `CHAIN_MODE=demo` and `ENABLE_SEPOLIA_SETUP=1`, then open `http://127.0.0.1:5000/deploy` directly. Use a separate test-only wallet. Public deployment notes stay in that browser. Disable setup when finished, set the Sepolia variables in `.env.example` and restart. Never commit an RPC key or share a private key.
 - The public classroom demo is for synthetic data. Information, amounts and wallet addresses can be read by other users. A signed result is an assertion by an account, not verification of the delivered goods. The buyer sets the amount. There is no supplier price countersignature, invoice matching, dispute handling or off-chain payment integration.
 
 ## Reproduce tests
@@ -79,7 +81,7 @@ In **Accounts**, select **Check a list** and download the approved entries for o
 
 ## Browser signing on a local network
 
-The [Anvil guide](docs/local_wallet.md) uses development chain 31337 and a dedicated test profile. Anvil and Sepolia modes both disable the demo signing endpoint. For the local mode, start a loopback node and use `python tools/setup_anvil.py --port 8545` with the public addresses of the three development accounts as described in the guide. Use `/deploy` only for Sepolia. The hosted classroom instance stays in demo mode.
+The [Anvil guide](docs/local_wallet.md) uses development chain 31337 and a dedicated test profile. Anvil and Sepolia modes both disable the demo signing endpoint and deployment page. For the local mode, start a loopback node and use `python tools/setup_anvil.py --port 8545` with the public addresses of the three development accounts as described in the guide. The hosted classroom instance stays in demo mode with deployment disabled.
 
 ## Design credits
 

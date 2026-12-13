@@ -29,7 +29,7 @@ The initial approved total is SGD 500.00. A listed price by itself creates no ap
 | `GET /health` | Process liveness and mode. This endpoint does not probe the chain. |
 | `GET /ready` | Synchronise the index and read one batch through SQL. Returns 200 even on a valid empty ledger, or 503 on an unavailable dependency. |
 | `GET /api/config` | Mode, chain ID, contract addresses and any demo accounts and deployment receipts. In demo mode, `demoSession` identifies this temporary ledger. |
-| `GET /api/finance` | A complete [SGD statement](finance_qa/README.md) at one verified block. Unverified rows or an unavailable chain return 503 and no balances. |
+| `GET /api/finance` | A complete [SGD statement](finance_qa/README.md) at one block. Failed financial checks or an unavailable chain return 503 and no balances. Product names, origins and production dates come from SQL. |
 | `GET /example/entries.json` | A saved seven-batch teaching example, independent of the running chain. |
 | `GET /api/foods` | An `items` array, newest batch first, with ordered business events. |
 | `GET /api/foods?limit=2` | Return up to two rows with full event histories. Continue with `?limit=2&before=3` if `nextBefore` is 3. Stop at null. |

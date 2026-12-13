@@ -4,9 +4,10 @@ import os
 import threading
 from uuid import uuid4
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request, send_file
+from flask import Flask, abort, jsonify, render_template, request, send_file
 from werkzeug.exceptions import HTTPException
 from web3 import Web3
 
@@ -25,6 +26,7 @@ def create_app(overrides=None):
         SETTLEMENT_ADDRESS=os.getenv("SETTLEMENT_ADDRESS"),
         DEPLOY_BLOCK=os.getenv("DEPLOY_BLOCK"),
         DATABASE_URL=os.getenv("DATABASE_URL", ""),
+        ENABLE_SEPOLIA_SETUP=os.getenv("ENABLE_SEPOLIA_SETUP", "") == "1",
         MAX_CONTENT_LENGTH=8192,
     )
     service.config.update(overrides or {})
@@ -41,9 +43,21 @@ def create_app(overrides=None):
     @service.get("/manage")
     @service.get("/trace")
     @service.get("/review")
-    @service.get("/deploy")
     def page():
         return render_template("index.html")
+
+    # The public service has no deployment route. A developer may explicitly
+    # enable the separate setup screen on a direct loopback connection.
+    if service.config["ENABLE_SEPOLIA_SETUP"] and ledger.mode == "demo" and not os.getenv("RENDER"):
+        @service.get("/deploy")
+        def local_setup():
+            if (request.remote_addr not in ("127.0.0.1", "::1")
+                    or urlsplit(request.host_url).hostname not in ("127.0.0.1", "::1", "localhost")
+                    or any(h in request.headers for h in ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host"))):
+                abort(404)
+            return render_template("index.html", local_setup=True), 200, {
+                "Cache-Control": "no-store", "Content-Security-Policy": "frame-ancestors 'none'"
+            }
 
     @service.get("/example")
     def example():
