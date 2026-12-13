@@ -1,26 +1,13 @@
 'use strict';
 
-// Each view answers a different question about the same batches.
-const viewNames = { a: 'Receiving', b: 'Activity', c: 'Passports' };
-let lastView;
-try {
-  lastView = sessionStorage.getItem('ft-view');
-} catch {}
-const chosen = q.get('view');
-const view = Object.hasOwn(viewNames, chosen)
-  ? chosen
-  : Object.hasOwn(viewNames, lastView)
-    ? lastView
-    : 'a';
-try {
-  sessionStorage.setItem('ft-view', view);
-} catch {}
-document.body.dataset.view = view;
+// Retain the batch, filters and account records in older bookmarks.
+if (q.has('view')) {
+  const bookmark = new URL(location.href);
+  bookmark.searchParams.delete('view');
+  history.replaceState(history.state, '', bookmark);
+}
 document.body.dataset.page = location.pathname.slice(1) || 'home';
 const icons = {
-  a: 'M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11',
-  b: 'M2 12h5l3-9 4 18 3-9h5',
-  c: 'M5 2.5h12a2 2 0 0 1 2 2v17H5zM8 2.5v19M11 8h5M11 11h4',
   down: 'M6 9l6 6 6-6',
   go: 'M4 12h15m-6-6 6 6-6 6',
   plus: 'M4 12h16M12 4v16',
@@ -37,56 +24,12 @@ const icons = {
 function glyph(id) {
   return `<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]}"/></svg>`;
 }
-const switcher = document.createElement('div');
-switcher.className = 'switcher';
-switcher.setAttribute('role', 'group');
-switcher.setAttribute('aria-label', 'Workspace view');
 function linkBatch(id) {
   const suffix = id == null ? '' : '?id=' + (Number.isSafeInteger(id) && id > 0 ? id : 'invalid');
   for (const a of document.querySelectorAll('nav a')) {
     if (a.pathname === '/manage' || a.pathname === '/trace') a.href = a.pathname + suffix;
   }
 }
-const viewPicker = document.createElement('button');
-viewPicker.className = 'view-picker';
-viewPicker.id = 'choose-view';
-switcher.id = 'view-menu';
-viewPicker.setAttribute('aria-controls', 'view-menu');
-viewPicker.setAttribute('aria-expanded', 'false');
-viewPicker.setAttribute('aria-label', 'Change view. Current view: ' + viewNames[view]);
-viewPicker.innerHTML = glyph(view) + '<span>' + viewNames[view] + '</span>' + glyph('down');
-function closeViews() {
-  switcher.classList.remove('is-open');
-  viewPicker.setAttribute('aria-expanded', 'false');
-}
-viewPicker.onclick = () => {
-  const expanded = switcher.classList.toggle('is-open');
-  viewPicker.setAttribute('aria-expanded', String(expanded));
-};
-document.addEventListener('click', (e) => {
-  if (!switcher.contains(e.target) && !viewPicker.contains(e.target)) closeViews();
-});
-document.addEventListener('focusin', (e) => {
-  if (!switcher.contains(e.target) && !viewPicker.contains(e.target)) closeViews();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && switcher.classList.contains('is-open')) {
-    closeViews();
-    viewPicker.focus();
-  }
-});
-function syncSwitcher() {
-  const url = new URL(location.href);
-  switcher.innerHTML = Object.entries(viewNames)
-    .map(([key, name]) => {
-      url.searchParams.set('view', key);
-      return `<a href="${esc(url.pathname + url.search + url.hash)}" ${key === view ? 'class="chosen" aria-current="true"' : ''} title="${name}" aria-label="${name}">${glyph(key)}<span>${name}</span></a>`;
-    })
-    .join('');
-}
-syncSwitcher();
-$('#network').before(viewPicker, switcher);
-
 const phase = (f) =>
   f.approved
     ? 'Approved'
@@ -174,7 +117,7 @@ function detail(f) {
     Inspection: 'The inspector needs to record a result.',
   }[state];
   return `<section class="panel dossier">
- <div class="produce-heading"><div><span class="serial">${fmt(f.id)}</span><h2>${esc(f.name)}</h2><p>${esc(f.origin)}</p></div>${view === 'b' ? '' : art(f)}</div>
+ <div class="produce-heading"><div><span class="serial">${fmt(f.id)}</span><h2>${esc(f.name)}</h2><p>${esc(f.origin)}</p></div>${art(f)}</div>
  <div class="factline ${outcomes[state][3]}"><b>${note}</b>${f.note ? `<p>Inspector’s note · ${esc(f.note)}</p>` : ''}</div>
  <div class="facts">${kv('Production date', day(f.productionDate))}${kv('Order amount', f.amountCents ? money(f.amountCents) : 'No order')}${kv('Inspection', check(f))}${kv('Buyer receipt', f.status === 'Received' ? 'Confirmed' : 'Not confirmed')}${kv('Approved amount', money(f.approved ? f.amountCents : 0))}</div>
  <details class="parties"><summary>Participants &amp; order reference</summary>Producer${code(f.producer, 'address')}Buyer${code(f.buyer, 'address')}Inspector${code(f.inspector, 'address')}Order reference hash<span class="hash">${esc(f.orderHash)}</span></details></section>`;
@@ -208,7 +151,6 @@ function adaptDetail(f) {
         'afterend',
         `<div class="verify-line"><strong>${esc(f.origin)}</strong> · ${day(f.productionDate)}<br>${f.status === 'Passed' ? '<span>Inspection passed</span>' : resultLabel(f)}${f.note ? '<br>Inspector’s note · ' + esc(f.note) : ''}${f.amountCents ? `<b>${money(f.amountCents)}</b>` : ''}</div>`,
       );
-    if (view === 'b') pane.lastElementChild.insertAdjacentHTML('beforeend', historyPanel(f));
   } else {
     document.title = fmt(f.id) + ' · ' + f.name + ' · FoodTrace';
     const btn = pane.querySelector('.btn');
@@ -238,50 +180,11 @@ function adaptDetail(f) {
     );
   }
 }
-function auditStream(list) {
-  const events = list
-    .flatMap((f) => f.history.map((h) => ({ ...h, food: f })))
-    .sort((a, b) => b.blockNumber - a.blockNumber || b.logIndex - a.logIndex);
-  return `<aside class="audit"><h2>Activity <small>${events.length} events</small></h2>${
-    events
-      .slice(0, 30)
-      .map(
-        (
-          h,
-        ) => `<button class="logrow ${h.event === 'FoodInspected' && h.food.status === 'Failed' ? 'fault' : ''}" data-audit="${h.food.id}">
- <span>#${h.blockNumber}</span><span><b>${caption(h, h.food)}</b><small>${fmt(h.food.id)} · ${esc(h.food.name)}</small></span>
- <code>${short(h.txHash)}</code></button>`,
-      )
-      .join('') || '<p>No events to show.</p>'
-  }${events.length > 30 ? '<p>Latest 30 events. Select a batch for the full history.</p>' : ''}</aside>`;
-}
-function routeList(list) {
-  return list
-    .map((f) => {
-      const [a, b, c] = [
-        f.status === 'Failed'
-          ? 'Failed'
-          : f.status === 'Pending'
-            ? f.amountCents
-              ? 'Inspection due'
-              : 'No order yet'
-            : 'Passed',
-        f.status === 'Received' ? 'Received' : 'No receipt',
-        f.approved ? 'Approved' : f.status === 'Failed' ? 'Blocked' : 'Not approved',
-      ];
-      return `<tr data-id="${f.id}"><td><div class="passport">
-  <div class="plate">${art(f)}<span class="serial">${fmt(f.id)}</span></div>
-  <div class="origin-text">${traceName(f)}<p>${esc(f.origin)}</p><small>Produced ${day(f.productionDate)}</small></div>
-  <div class="stage ${f.status === 'Failed' ? 'bad' : ''}"><b>${a}</b> · ${b} · ${c}${f.note ? `<small>${esc(f.note)}</small>` : ''}</div>
-  <div class="passport-actions"><b>${f.amountCents ? money(f.amountCents) : '—'}</b>${actionLink(f)}<button class="bare" data-audit="${f.id}" aria-label="History for ${fmt(f.id)}">History</button></div></div></td></tr>`;
-    })
-    .join('');
-}
 function rowList(list) {
   return list
     .map(
       (f) => `<tr data-id="${f.id}">
- <th scope="row"><div class="lot">${view === 'a' ? art(f) : ''}<div>${traceName(f)}<button class="expand" data-expand="${f.id}" aria-expanded="false" aria-label="Expand ${fmt(f.id)}">${fmt(f.id)} ${glyph('down')}</button></div></div></th>
+ <th scope="row"><div class="lot">${art(f)}<div>${traceName(f)}<button class="expand" data-expand="${f.id}" aria-expanded="false" aria-label="Expand ${fmt(f.id)}">${fmt(f.id)} ${glyph('down')}</button></div></div></th>
  <td class="origin">${esc(f.origin)}<small>${day(f.productionDate)}</small></td>
  <td class="num">${f.amountCents ? money(f.amountCents) : '—'}</td>
  <td class="verdict">${resultLabel(f)}${['Delivery', 'Blocked', 'Ready'].includes(phase(f)) ? `<small>${esc(f.note)}</small>` : ''}</td>
@@ -313,7 +216,6 @@ document.addEventListener('click', (e) => {
   if (expand) toggleLine(expand);
 });
 function overview() {
-  const names = { a: 'Receiving', b: 'Event log', c: 'Produce passports' };
   const sums = (key) => sumCents(items.filter((f) => phase(f) === key));
   const selOptions = [
     'All statuses',
@@ -357,15 +259,15 @@ function overview() {
   const totals = `<div class="totals"><a href="/review?show=ready"><span>Ready for approval</span><b>${money(sums('Ready'))}</b></a>
  <a href="/review?show=approved"><span class="kicker">Approved · all batches</span><b class="amt">${money(sums('Approved'))}</b></a>
  <a class="account-link" href="/review">View accounts ${glyph('go')}</a></div>`;
-  main.innerHTML = `<div class="head-row"><h1>${names[view]}</h1><div class="flex"><button id="reload" title="Refresh batches" aria-label="Refresh batches">${glyph('refresh')}</button>
+  main.innerHTML = `<div class="head-row"><h1>Receiving</h1><div class="flex"><button id="reload" title="Refresh batches" aria-label="Refresh batches">${glyph('refresh')}</button>
  <a class="btn add" href="/manage?new=1&role=producer">${glyph('plus')} New batch</a></div></div>
- <div class="workgrid"><aside class="side"><h2>${view === 'b' ? 'Filter activity' : 'Batches'}</h2>
+ <div class="workgrid"><aside class="side"><h2>Batches</h2>
  <div class="queues" role="group" aria-label="Work lists">${visibleFilters.map((k) => `<button data-show="${k}" aria-pressed="false">${menu[k]} <span>${items.filter((f) => matches(f, k)).length}</span></button>`).join('')}</div>
  ${totals}</aside><div class="ledger">
  <div class="toolbar"><label class="find">${glyph('search')}<input type="search" id="search" autocomplete="off" placeholder="Search batches" aria-label="Search batches"></label>
  <select id="filter" aria-label="Filter batches">${selOptions.map((s) => `<option value="${s}">${menu[s]} (${items.filter((f) => matches(f, s)).length})</option>`).join('')}</select></div>
  <div id="results" hidden><span id="match-count" role="status"></span><button type="button" id="clear-filters" class="bare">Clear filters</button></div>
- <div id="workspace"><div class="table"><table aria-label="Produce batches"><thead>${view === 'c' ? '<tr><th>Batch records</th></tr>' : '<tr><th scope="col">Produce</th><th scope="col">Origin &amp; date</th><th class="num" scope="col">Order</th><th scope="col">Status</th><th scope="col" class="act">Next step</th></tr>'}</thead><tbody></tbody></table><div id="none" class="empty" hidden>No matching batches.</div></div></div>
+ <div id="workspace"><div class="table"><table aria-label="Produce batches"><thead><tr><th scope="col">Produce</th><th scope="col">Origin &amp; date</th><th class="num" scope="col">Order</th><th scope="col">Status</th><th scope="col" class="act">Next step</th></tr></thead><tbody></tbody></table><div id="none" class="empty" hidden>No matching batches.</div></div></div>
  <div class="under">${samples}<span>${head ? 'Last event · Block ' + head : 'No events'}</span></div></div></div>`;
   $('#search').value = q.get('find') || '';
   $('#filter').value = initial;
@@ -383,17 +285,12 @@ function overview() {
     if (sel !== 'All statuses') url.searchParams.set('show', sel);
     else url.searchParams.delete('show');
     history.replaceState(null, '', url);
-    syncSwitcher();
     document
       .querySelectorAll('[data-show]')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === sel)));
     $('#results').hidden = !text && sel === 'All statuses';
     $('#match-count').textContent = 'Showing ' + list.length + ' of ' + items.length + ' batches';
-    $('tbody').innerHTML = view === 'c' ? routeList(list) : rowList(list);
-    if (view === 'b') {
-      $('.audit')?.remove();
-      $('#workspace').insertAdjacentHTML('afterbegin', auditStream(list));
-    }
+    $('tbody').innerHTML = rowList(list);
     $('#none').hidden = !!list.length;
   }
   filter();

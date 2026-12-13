@@ -25,6 +25,7 @@ def run_viewport(browser, service, width, height):
         service_workers="block", viewport={"width": width, "height": height},
         is_mobile=mobile, has_touch=mobile,
     )
+    context.add_init_script("sessionStorage.setItem('ft-view', 'c')")
     errors = []
 
     def intercept(route):
@@ -69,14 +70,16 @@ def run_viewport(browser, service, width, height):
         return (loc("#pick").input_value() == str(number)
                 and parse_qs(urlsplit(page.url).query).get("id") == [str(number)])
 
-    def switch_views(number):
+    def single_layout():
+        return ("view" not in parse_qs(urlsplit(page.url).query)
+                and not loc("#choose-view, #view-menu, [data-view]").count())
+
+    def check_bookmarks(number):
+        assert selected(number)
         for view in "cba":
-            if loc("#choose-view").is_visible():
-                press("#choose-view")
-            press(f'.switcher a[href*="view={view}"]')
-            loc("#pick").wait_for()
-            check(f"Retain batch {number} in {view}",
-                  loc("body").get_attribute("data-view") == view and selected(number))
+            go(f"/manage?id={number}&view={view}", "#pick")
+            check(f"Retain batch {number} in bookmark {view}",
+                  single_layout() and selected(number))
 
     def record_order():
         loc("[name=amount]").fill("182.50")
@@ -89,7 +92,7 @@ def run_viewport(browser, service, width, height):
 
     try:
         for view in "abc":
-            home = f"/?view={view}"
+            home = "/" if view == "a" else f"/?view={view}"
             go(home, ".samples")
             assert not loc('a[href="/deploy"]').count()
             press("#contracts")
@@ -98,7 +101,7 @@ def run_viewport(browser, service, width, height):
             assert not loc('#modal a[href="/deploy"]').count()
             press("#close")
             check(f"Shared examples in {view}",
-                  loc("body").get_attribute("data-view") == view
+                  single_layout() and loc("main h1").inner_text() == "Receiving"
                   and "Shared demo" in loc(".samples").inner_text()
                   and loc(".samples a").count() == 2)
             if loc("#filter").is_visible():
@@ -129,7 +132,7 @@ def run_viewport(browser, service, width, height):
 
         go("/manage?id=1&view=a", "#pick")
         loc("#pick").select_option("4")
-        switch_views(4)
+        check_bookmarks(4)
         page.reload()
         loc("#pick").wait_for()
         check("Selection after reload", selected(4))
@@ -170,7 +173,7 @@ def run_viewport(browser, service, width, height):
             loc(f"input[name={key}]").fill(value)
         press("#tx button")
         loc("#pick").wait_for()
-        switch_views(5)
+        check_bookmarks(5)
         record_order()
         result.select_option("pass")
         note.fill("Synthetic pass")

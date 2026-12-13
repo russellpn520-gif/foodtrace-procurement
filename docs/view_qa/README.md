@@ -28,10 +28,10 @@ The script prints JSON on success and exits with a nonzero status on the first f
 
 | Checks | Expected outcome |
 | --- | --- |
-| 1–33 | In each of views A, B and C, shared demo links open the approved and blocked examples. Filters preserve the global total and show the match count. Clearing filters restores all four batches. Missing, duplicate or invalid IDs keep the transaction form closed. |
-| 34–37 | Selecting FT-004 updates the URL. The selected batch survives switching views and reloading. |
+| 1–33 | On the main route and both legacy bookmarks, shared demo links open the approved and blocked examples. Filters preserve the global total and show the match count. Clearing filters restores all four batches. Missing, duplicate or invalid IDs keep the transaction form closed. |
+| 34–37 | Selecting FT-004 updates the URL. The selected batch survives opening older bookmarks and reloading. |
 | 38–43 | The inspector must choose a result and enter a nonblank note in the browser. A failed tomato inspection blocks approval. Attempting approval adds no event. |
-| 44–49 | A new kiwi batch keeps its ID across views. A passing inspection leaves approval pending until receipt. One S$182.50 approval brings the total to S$682.50. No uncaught page error occurs. |
+| 44–49 | A new kiwi batch keeps its ID across bookmarked routes. A passing inspection leaves approval pending until receipt. One S$182.50 approval brings the total to S$682.50. No uncaught page error occurs. |
 
 Each checkpoint also checks for horizontal page overflow. The results describe browser behaviour on synthetic examples. They do not establish usability on physical phones, extension signing or performance on a public network.
 

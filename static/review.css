@@ -205,23 +205,6 @@
   margin-top: 4px;
   font-size: 13px;
 }
-[data-view='b'] #subtotals b {
-  font-family: var(--mono);
-  font-weight: 520;
-}
-[data-view='b'] .statement-row th a {
-  font: 15px var(--mono);
-}
-[data-view='b'] .proof-entry {
-  border-left: 2px solid var(--edge);
-  padding-left: 18px;
-}
-[data-view='c'] #subtotals b {
-  font-family: var(--serif);
-}
-[data-view='c'] .statement-row th a {
-  font: 550 23px var(--serif);
-}
 @media (max-width: 920px) {
   #statement .head-row {
     align-items: flex-start;

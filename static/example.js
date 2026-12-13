@@ -3,10 +3,10 @@
 // This page cannot write to a ledger. Every comparison runs on the same saved block.
 const el = (s) => document.querySelector(s);
 const url = new URL(location.href);
-let layout = url.searchParams.get('view');
-if (!['a', 'b', 'c'].includes(layout)) layout = 'a';
-document.body.dataset.view = layout;
-el('#live').href = '/review?view=' + layout;
+if (url.searchParams.has('view')) {
+  url.searchParams.delete('view');
+  history.replaceState(history.state, '', url);
+}
 const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,

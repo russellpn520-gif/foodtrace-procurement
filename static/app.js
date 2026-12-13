@@ -176,7 +176,6 @@ function syncOperationUrl() {
   url.searchParams.delete('new');
   url.searchParams.delete('role');
   history.replaceState(null, '', url);
-  syncSwitcher();
 }
 async function wallet(forDeployment = false) {
   if (forDeployment ? !localSetup : !['anvil', 'sepolia'].includes(C.mode))
@@ -734,7 +733,7 @@ async function start() {
   });
   C = await req('/api/config');
   demo = C.mode === 'demo';
-  document.title = ($('nav a.active')?.textContent || 'Contracts') + ' · FoodTrace';
+  document.title = ($('nav a.active')?.textContent || 'Contracts') + ' · FoodTrace · Accounts payable';
   $('#network').innerHTML = '<span class="dot"></span>' + networkName() + glyph('down');
   $('#network').onclick = showNetwork;
   $('#contracts').onclick = showNetwork;

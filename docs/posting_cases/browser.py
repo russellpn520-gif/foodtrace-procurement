@@ -41,9 +41,10 @@ def verify(browser, view, width):
         page = context.new_page()
         page.set_default_timeout(5000)
         page.on("pageerror", lambda e: failures.append(str(e)))
-        page.goto(f"{ROOT_URL}/example?view={view}")
+        page.goto(f"{ROOT_URL}/example" if view == "a" else f"{ROOT_URL}/example?view={view}")
         loc = page.locator
         loc("#check").wait_for()
+        assert "view=" not in page.url and not loc("[data-view], #view-menu").count()
         page.evaluate("document.fonts.ready")
 
         def inspect(name):

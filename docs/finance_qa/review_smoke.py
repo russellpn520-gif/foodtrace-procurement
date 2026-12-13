@@ -165,9 +165,10 @@ def exercise(browser, server, view, width, output):
 
     context.route("**/*", guard)
     try:
-        ops.goto(f"{base}/manage?id=3&view={view}")
-        page.goto(f"{base}/review?view={view}")
-        expect(page.locator("body")).to_have_attribute("data-view", view)
+        ops.goto(f"{base}/manage?id=3" if view == "a" else f"{base}/manage?id=3&view={view}")
+        page.goto(f"{base}/review" if view == "a" else f"{base}/review?view={view}")
+        expect(page.locator("#choose-view, #view-menu, [data-view]")).to_have_count(0)
+        assert "view=" not in page.url
         amounts(page, "0.00", "500.00", "765.00")
         expect(page.locator("#finance-lines .statement-row")).to_have_count(4)
         page.evaluate("document.fonts.ready")

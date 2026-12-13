@@ -57,8 +57,9 @@ def exercise(ctx, url, host, b, hashes, folder):
     for view in "abc":
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(f"{url}/trace?id=5&view={view}")
-        expect(page.locator("body")).to_have_attribute("data-view", view)
+        page.goto(f"{url}/trace?id=5" if view == "a" else f"{url}/trace?id=5&view={view}")
+        expect(page.locator("#choose-view, #view-menu, [data-view]")).to_have_count(0)
+        assert "view=" not in page.url
         expect(page.locator(".event")).to_have_count(3)
         pages[view] = page
 
@@ -107,7 +108,8 @@ def exercise(ctx, url, host, b, hashes, folder):
                 with page.expect_response(lambda r: r.request.resource_type == "document"):
                     link.click()
                 expect(alert).to_be_hidden()
-                expect(page.locator("body")).to_have_attribute("data-view", view)
+                expect(page.locator("#choose-view, #view-menu, [data-view]")).to_have_count(0)
+                assert "view=" not in page.url
                 expect(page.locator(".event")).to_have_count(4 if case == "changed" else 3)
             row = dict(case=case, view=view, reads=host.reads, prints=calls, passed=True)
             if case in ("normal", "reloaded"):

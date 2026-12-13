@@ -169,25 +169,6 @@ details code {
   margin: 7px 0 13px;
   color: var(--type);
 }
-[data-view='b'] .sum strong,
-[data-view='b'] .slip li b {
-  font-family: var(--mono);
-}
-[data-view='b'] .slip .specimen {
-  display: none;
-}
-[data-view='b'] .slip li {
-  padding-block: 18px;
-}
-[data-view='c'] .slip h2 {
-  font: 550 26px var(--serif);
-}
-[data-view='c'] .slip li strong {
-  font: 520 24px var(--serif);
-}
-[data-view='c'] .sum strong {
-  font: 520 28px var(--serif);
-}
 @media (max-width: 870px) {
   .bar {
     display: flex;
@@ -237,22 +218,19 @@ details code {
     order: 3;
     flex-basis: 100%;
   }
-  .page-head h1,
-  [data-view='b'] .page-head h1 {
+  .page-head h1 {
     font-size: 30px;
   }
   #sheets {
     margin-top: 24px;
   }
-  .slip h2,
-  [data-view='c'] .slip h2 {
+  .slip h2 {
     font: 600 14px var(--sans);
     min-height: 51px;
     padding: 13px 0;
     letter-spacing: 0;
   }
-  .slip li,
-  [data-view='b'] .slip li {
+  .slip li {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 3px;
@@ -262,8 +240,7 @@ details code {
   .slip .specimen {
     display: none;
   }
-  .slip li strong,
-  [data-view='c'] .slip li strong {
+  .slip li strong {
     font: 550 15px var(--sans);
   }
   .slip li div span {
@@ -278,8 +255,7 @@ details code {
     font-size: 13px;
     padding: 10px 0;
   }
-  .sum strong,
-  [data-view='c'] .sum strong {
+  .sum strong {
     display: block;
     margin-top: 3px;
     font-size: 17px;

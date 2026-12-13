@@ -1,5 +1,7 @@
 # Receiving FT-003 without approving it by accident
 
+This is a historical comparison of prototypes. The released application uses Receiving (A) for every visit. The other two layouts have been retired.
+
 A buyer checking **FT-003 Blueberry, S$765.00** must be able to cancel, confirm receipt and leave the approval for later. On revision `c6cab91be3fc3d77fe4fbb1dbb6d2a39659e0405`, the repeated opening gesture left the review open. Only separate, deliberate confirmations produced the two writes. The [selected measurements](receiving.json) keep that result separate from earlier design trials.
 
 ## What changed on a small screen

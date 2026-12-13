@@ -103,7 +103,6 @@ async function openReview() {
     if (!find) here.searchParams.delete('find');
     else here.searchParams.set('find', find);
     history.replaceState(null, '', here);
-    syncSwitcher();
   }
   function compareOutput() {
     const area = $('#matched');
@@ -160,7 +159,7 @@ async function openReview() {
    <small>Use the downloaded JSON format. Files stay in this tab. Limit 1 MB.</small>`
        : '<p>File comparison is unavailable. Check the accounts and the 1,000-batch limit.</p>'
    }
-   <p><a class="link" href="/example?view=${view}">Open a saved example</a></p></div>
+   <p><a class="link" href="/example">Open a saved example</a></p></div>
    <div id="matched" aria-live="polite"></div>`;
     if (!enabled) {
       proposal = null;

@@ -1,6 +1,6 @@
 # FoodTrace
 
-An educational procurement DApp for fresh produce. An assigned buyer can approve an SGD payable once, after an independent inspection has passed and the buyer has recorded receipt. The contracts neither hold nor move funds. Use only synthetic data.
+An educational DApp for accounts payable control and reconciliation in fresh produce procurement. An assigned buyer can approve an SGD payable once, after an independent inspection has passed and the buyer has recorded receipt. The contracts neither hold nor move funds. Use only synthetic data.
 
 [Open the classroom demo](https://foodtrace-sc6106.onrender.com/) · [Sign on a disposable local chain with MetaMask](docs/local_wallet.md) · [Read the API guide](docs/backend.md)
 
@@ -24,7 +24,7 @@ Open http://127.0.0.1:5000. If Python is installed as python3 on your system use
 
 ## Try the buyer’s workflow
 
-- [Receiving](https://foodtrace-sc6106.onrender.com/?view=a) shows the next step for each batch. Select **Check delivery** on FT-003. The blueberries passed inspection. Only confirm receipt after checking the label.
+- [Receiving](https://foodtrace-sc6106.onrender.com/) shows the next step for each batch. Select **Check delivery** on FT-003. The blueberries passed inspection. Only confirm receipt after checking the label.
 - In [Accounts](https://foodtrace-sc6106.onrender.com/review), S$765 moves from Waiting to Ready to approve. Approval needs a separate decision. It records an obligation and moves no money.
 - In the [saved posting exercise](https://foodtrace-sc6106.onrender.com/example), compare two lists for S$1,182.50. Can you spot the unreceived peaches? This exercise uses its own seven-batch snapshot and cannot change the live site.
 
@@ -53,9 +53,11 @@ Run `python -m pytest -q` with the virtual environment active. The tests exercis
 
 Deploy the repository root as a Python web service. Use Python 3.12, `python -m pip install -r requirements.txt` and `gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app`. Set CHAIN_MODE=demo, leave connection secrets unset, and probe /health for liveness. Check /ready to verify EVM and SQL access before a demonstration. See render.yaml. Cold starts may take time. Keep a local copy for class. This configuration is not appropriate for live purchase orders.
 
-## Three views, one ledger
+## From delivery to accounts payable
 
-Choose [Receiving](https://foodtrace-sc6106.onrender.com/?view=a) to check a delivery, [Activity](https://foodtrace-sc6106.onrender.com/?view=b) to follow events, or [Passports](https://foodtrace-sc6106.onrender.com/?view=c) to look up the origin, inspection and receipt. All support the same read and write workflows. The choice is per browser tab. When a demo service wakes from idle, allow a minute for startup. Other visitors can change these sample records.
+Start in [Receiving](https://foodtrace-sc6106.onrender.com/). Open **Operations** to check a delivery and review the amount before approval. **Trace** shows the inspection, receipt and approval history for that batch. In **Accounts**, compare each proposed posting with the approved orders. SGD payments stay with the buyer’s bank.
+
+The shared demo may take a minute to wake up. Other visitors can change the sample records. Use the [saved example](https://foodtrace-sc6106.onrender.com/example) for a repeatable comparison.
 
 ## Checking individual entries
 

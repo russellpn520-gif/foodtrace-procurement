@@ -6,7 +6,7 @@ Open FT-003 in Trace, then confirm delivery from another tab. The first tab stil
 
 In the classroom demo, the full list and the current session are read together. This catches a restarted demonstration even if the batch number and event hashes repeat. In wallet mode the app checks the individual batch. The read is a point-in-time check. It cannot prevent later activity. Browser shortcuts and the browser's own Print menu print the displayed page directly.
 
-The [observed results](print-results.json) cover seven cases in each of the three views. The print button opens once for a valid record. The test interrupts a read, reconnects, checks a repeated click while the first read is still pending, then changes the session or adds a receipt. Both changes stop printing until the operator reloads. Six one-page PDFs show the correct status, and all three or four transaction hashes match the ledger in order.
+The [original study](print-results.json) compared three prototypes. The current script repeats all seven cases on the main route and two old bookmarks, each of which opens the same interface. The print button opens once for a valid record. The test interrupts a read, reconnects, checks a repeated click while the first read is still pending, then changes the session or adds a receipt. Both changes stop printing until the operator reloads. Six one-page PDFs show the correct status, and all three or four transaction hashes match the ledger in order.
 
 ## Reproduce the check
 
